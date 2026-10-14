@@ -6,6 +6,9 @@ on:
       ai_sample:
         description: "Number of images to run through Real-ESRGAN (CPU / lavapipe)"
         default: "30"
+      mgba_frames:
+        description: "Frames to emulate in mGBA (60 = 1s, real-time)"
+        default: "9000"
   push:
     branches: [main]
     paths:
@@ -22,6 +25,7 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       AI_SAMPLE: ${{ github.event.inputs.ai_sample || '30' }}
+      MGBA_FRAMES: ${{ github.event.inputs.mgba_frames || '9000' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -39,15 +43,41 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends imagemagick mesa-vulkan-drivers libvulkan1 vulkan-tools libgomp1 unzip
+          sudo apt-get install -y --no-install-recommends imagemagick mesa-vulkan-drivers libvulkan1 vulkan-tools libgomp1 unzip \
+            mgba-qt mgba-sdl xvfb xauth
           pip install pillow numpy
           pip install xbrz.py || echo "xbrz.py install failed, will fall back to ImageMagick Scale2x"
 
       - name: Extract (LZ77 scan + tile render + palettes)
         run: python tools/extract.py rom/sf_rotdd.gba --out out/raw
 
+      - name: mGBA capture (auto-input, screenshots + VRAM/palette/OAM dumps)
+        continue-on-error: true
+        env:
+          MGBA_OUT: ${{ github.workspace }}/out/mgba_dump
+          SDL_AUDIODRIVER: dummy
+        run: |
+          mkdir -p "$MGBA_OUT"
+          (mgba-qt --help 2>&1 || true) | head -40
+          (mgba --help 2>&1 || true) | head -40
+          LIMIT=$((MGBA_FRAMES / 60 + 120))
+          xvfb-run -a -s "-screen 0 1280x1024x24" timeout "$LIMIT" mgba-qt --script tools/mgba_dump.lua rom/sf_rotdd.gba > mgba-qt.log 2>&1 || true
+          tail -n 30 mgba-qt.log || true
+          if ! ls "$MGBA_OUT"/vram_*.bin >/dev/null 2>&1; then
+            echo "Qt frontend produced no dumps; trying SDL frontend"
+            xvfb-run -a timeout "$LIMIT" mgba --script tools/mgba_dump.lua rom/sf_rotdd.gba > mgba-sdl.log 2>&1 || true
+            tail -n 30 mgba-sdl.log || true
+          fi
+          ls "$MGBA_OUT" | wc -l
+
+      - name: Render VRAM dumps (OBJ sprites / BG layers)
+        continue-on-error: true
+        run: python tools/vram_render.py --src out/mgba_dump --out out/raw/mgba
+
       - name: Upscale (nearest 4x + xBRZ)
-        run: python tools/upscale.py --src out/raw/lz77_4bpp --out out --ai-sample "$AI_SAMPLE"
+        run: |
+          python tools/upscale.py --out out --ai-sample "$AI_SAMPLE" --src \
+            obj=out/raw/mgba/obj screen=out/raw/mgba/screens bg=out/raw/mgba/bg lz77=out/raw/lz77_4bpp
 
       - name: Upscale (Real-ESRGAN ncnn-vulkan on software Vulkan, small sample)
         continue-on-error: true
@@ -60,14 +90,16 @@ jobs:
           chmod +x "$BIN"
           MODELS=$(dirname "$(find /tmp/resr -name 'realesrgan-x4plus-anime.param' | head -n1)")
           mkdir -p out/ai
-          timeout 3000 "$BIN" -i out/ai_input -o out/ai -n realesrgan-x4plus-anime -m "$MODELS" -s 4 -t 64 -f png -g 0 || \
-            echo "Real-ESRGAN failed or timed out"
+          if [ -n "$(ls out/ai_input 2>/dev/null)" ]; then
+            timeout 3000 "$BIN" -i out/ai_input -o out/ai -n realesrgan-x4plus-anime -m "$MODELS" -s 4 -t 64 -f png -g 0 || \
+              echo "Real-ESRGAN failed or timed out"
+          fi
           ls out/ai | wc -l
 
       - name: Contact sheets
         run: |
           python tools/contact.py --out out
-          du -sh out/* || true
+          du -sh out/* out/raw/* || true
 
       - name: Upload preview
         uses: actions/upload-artifact@v4
@@ -81,16 +113,20 @@ jobs:
           path: |
             out/raw
             !out/raw/lz77_bin
-      - name: Upload raw bins
+      - name: Upload mGBA dumps
         uses: actions/upload-artifact@v4
         with:
-          name: raw-bin
-          path: out/raw/lz77_bin
+          name: mgba-dump
+          path: |
+            out/mgba_dump
+            mgba-*.log
+          if-no-files-found: warn
       - name: Upload nearest4x
         uses: actions/upload-artifact@v4
         with:
           name: nearest4x
           path: out/nearest4x
+          if-no-files-found: warn
       - name: Upload xbrz
         uses: actions/upload-artifact@v4
         with:

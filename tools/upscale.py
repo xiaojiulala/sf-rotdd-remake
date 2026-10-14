@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Upscale extracted sheets: nearest-neighbour 4x and xBRZ 4x (fallbacks: ImageMagick Scale2x)."""
+"""Upscale extracted images: nearest-neighbour 4x and xBRZ 4x (fallback: ImageMagick Scale2x x2)."""
 import argparse
 import glob
 import os
@@ -10,7 +10,7 @@ import sys
 from PIL import Image
 
 
-def xbrz_backend():
+def pixel_art_backend():
     try:
         import xbrz  # type: ignore  # pip install xbrz.py
 
@@ -26,48 +26,50 @@ def xbrz_backend():
             subprocess.run([_m, tmp_in, "-magnify", "-magnify", tmp_out], check=True)
             return Image.open(tmp_out).copy()
 
-        return "scale2x", run
+        return "scale2x(EPX) x2 via ImageMagick -magnify", run
     return None, None
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--src", default="out/raw/lz77_4bpp")
+    ap.add_argument("--src", nargs="+", default=["out/raw/lz77_4bpp"],
+                    help="label=dir pairs, in priority order for the AI sample")
     ap.add_argument("--out", default="out")
-    ap.add_argument("--limit", type=int, default=600)
+    ap.add_argument("--limit", type=int, default=400, help="max images per source")
     ap.add_argument("--ai-sample", type=int, default=30)
     args = ap.parse_args()
 
-    files = sorted(glob.glob(os.path.join(args.src, "*.png")))[: args.limit]
-    print(f"{len(files)} images to upscale")
+    files = []
+    for spec in args.src:
+        label, _, d = spec.partition("=") if "=" in spec else (os.path.basename(spec), "", spec)
+        got = sorted(glob.glob(os.path.join(d, "*.png")))[: args.limit]
+        print(f"{label}: {len(got)} images from {d}")
+        files += [(label, p) for p in got]
+
     dn = os.path.join(args.out, "nearest4x")
     dx = os.path.join(args.out, "xbrz")
     da = os.path.join(args.out, "ai_input")
     for d in (dn, dx, da):
         os.makedirs(d, exist_ok=True)
 
-    name, fn = xbrz_backend()
+    name, fn = pixel_art_backend()
     print(f"pixel-art scaler: {name}")
     with open(os.path.join(dx, "SCALER.txt"), "w") as f:
         f.write(f"{name}\n")
 
-    # Small sheets are preferred for the AI sample to keep CPU/lavapipe runtime sane.
-    small = []
-    for p in files:
-        img = Image.open(p)
-        base = os.path.basename(p)
-        img.convert("RGBA").resize((img.width * 4, img.height * 4), Image.NEAREST).save(os.path.join(dn, base))
+    sample = []
+    for label, p in files:
+        img = Image.open(p).convert("RGBA")
+        base = f"{label}__{os.path.basename(p)}"
+        img.resize((img.width * 4, img.height * 4), Image.NEAREST).save(os.path.join(dn, base))
         if fn is not None:
             try:
                 fn(img).save(os.path.join(dx, base))
             except Exception as e:  # noqa: BLE001
-                print(f"  xbrz failed on {base}: {e}")
-        if img.width * img.height <= 128 * 128:
-            small.append(p)
-
-    sample = (small + [f for f in files if f not in small])[: args.ai_sample]
-    for p in sample:
-        Image.open(p).convert("RGB").save(os.path.join(da, os.path.basename(p)))
+                print(f"  pixel-art scaler failed on {base}: {e}")
+        if len(sample) < args.ai_sample and img.width * img.height <= 256 * 256:
+            img.save(os.path.join(da, base))
+            sample.append(base)
     print(f"AI sample: {len(sample)} images")
     return 0
 
