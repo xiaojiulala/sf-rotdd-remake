@@ -54,11 +54,11 @@ jobs:
       - name: Build mGBA from source (Lua scripting + headless/SDL frontends)
         continue-on-error: true
         run: |
-          sudo apt-get install -y --no-install-recommends cmake ninja-build pkg-config liblua5.4-dev libsdl2-dev libpng-dev zlib1g-dev libzip-dev libsqlite3-dev libelf-dev libedit-dev
+          sudo apt-get install -y --no-install-recommends cmake ninja-build pkg-config liblua5.4-dev libsdl2-dev libpng-dev zlib1g-dev libsqlite3-dev libelf-dev libedit-dev
           git clone --depth 1 https://github.com/mgba-emu/mgba.git /tmp/mgba
           git -C /tmp/mgba log -1 --oneline
           cmake -S /tmp/mgba -B /tmp/mgba/build -G Ninja -DCMAKE_BUILD_TYPE=Release \
-            -DBUILD_QT=OFF -DBUILD_SDL=ON -DBUILD_HEADLESS=ON -DUSE_LUA=ON -DUSE_FFMPEG=OFF -DUSE_DISCORD_RPC=OFF \
+            -DBUILD_QT=OFF -DBUILD_SDL=ON -DBUILD_HEADLESS=ON -DUSE_LUA=ON -DUSE_FFMPEG=OFF -DUSE_LIBZIP=OFF -DUSE_DISCORD_RPC=OFF \
             -DBUILD_GL=OFF -DBUILD_GLES2=OFF -DBUILD_GLES3=OFF -DUSE_EPOXY=OFF 2>&1 | tail -n 40
           cmake --build /tmp/mgba/build -j"$(nproc)" 2>&1 | tail -n 20
           find /tmp/mgba/build -maxdepth 3 -type f -perm -u+x -name 'mgba*' -print
