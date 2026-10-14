@@ -1,0 +1,82 @@
+name: build-game
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "game/**"
+      - ".github/workflows/build-game.yml"
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: "4.3"
+  GODOT_RELEASE: "stable"
+
+jobs:
+  export-windows:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Godot
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-${{ env.GODOT_RELEASE }}
+
+      - name: Download Godot + export templates
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          V="${GODOT_VERSION}-${GODOT_RELEASE}"
+          BASE="https://github.com/godotengine/godot/releases/download/${V}"
+          mkdir -p ~/godot
+          curl -sSL -o /tmp/godot.zip "${BASE}/Godot_v${V}_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d ~/godot
+          mv ~/godot/Godot_v${V}_linux.x86_64 ~/godot/godot
+          chmod +x ~/godot/godot
+          curl -sSL -o /tmp/templates.tpz "${BASE}/Godot_v${V}_export_templates.tpz"
+          TDIR=~/.local/share/godot/export_templates/${GODOT_VERSION}.${GODOT_RELEASE}
+          mkdir -p "$TDIR"
+          unzip -q /tmp/templates.tpz -d /tmp/tpl
+          mv /tmp/tpl/templates/* "$TDIR"/
+          ls "$TDIR"
+
+      - name: Import project
+        run: |
+          ~/godot/godot --version
+          ~/godot/godot --headless --path game --editor --quit 2>&1 | tee import.log || true
+
+      - name: Smoke test (run main scene headless for a few frames)
+        run: |
+          timeout 60 ~/godot/godot --headless --path game --quit-after 120 2>&1 | tee run.log || true
+          if grep -E "SCRIPT ERROR|Parse Error|Failed to load script" run.log; then
+            echo "::error::Script errors detected"; exit 1
+          fi
+
+      - name: Export Windows
+        run: |
+          mkdir -p build/windows
+          ~/godot/godot --headless --path game --export-release "Windows Desktop" ../build/windows/sf_tactics_demo.exe 2>&1 | tee export.log
+          ls -la build/windows
+          test -s build/windows/sf_tactics_demo.exe
+
+      - name: Package
+        run: |
+          cd build/windows
+          cat > 运行说明.txt <<'EOF'
+          双击 sf_tactics_demo.exe 运行。
+          左键：选择单位 / 移动 / 攻击；右键或 Esc：取消；「结束回合」按钮结束我方回合。
+          sf_tactics_demo.console.exe 会额外打开控制台窗口显示日志，用于排错。
+          EOF
+          ls -la
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sf_tactics_demo_windows
+          path: build/windows

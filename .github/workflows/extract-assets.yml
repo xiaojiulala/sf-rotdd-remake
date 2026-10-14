@@ -1,0 +1,103 @@
+name: extract-assets
+
+on:
+  workflow_dispatch:
+    inputs:
+      ai_sample:
+        description: "Number of images to run through Real-ESRGAN (CPU / lavapipe)"
+        default: "30"
+  push:
+    paths:
+      - "tools/**"
+      - ".github/workflows/extract-assets.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  extract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      AI_SAMPLE: ${{ github.event.inputs.ai_sample || '30' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download ROM from private release
+        run: |
+          mkdir -p rom
+          gh release download rom --repo "${{ github.repository }}" -p sf_rotdd.gba -D rom
+          ls -la rom
+          sha1sum rom/sf_rotdd.gba
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends imagemagick mesa-vulkan-drivers libvulkan1 vulkan-tools libgomp1 unzip
+          pip install pillow numpy
+          pip install xbrz.py || echo "xbrz.py install failed, will fall back to ImageMagick Scale2x"
+
+      - name: Extract (LZ77 scan + tile render + palettes)
+        run: python tools/extract.py rom/sf_rotdd.gba --out out/raw
+
+      - name: Upscale (nearest 4x + xBRZ)
+        run: python tools/upscale.py --src out/raw/lz77_4bpp --out out --ai-sample "$AI_SAMPLE"
+
+      - name: Upscale (Real-ESRGAN ncnn-vulkan on software Vulkan, small sample)
+        continue-on-error: true
+        run: |
+          set -x
+          vulkaninfo --summary || true
+          curl -sSL -o /tmp/resr.zip https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-ubuntu.zip
+          mkdir -p /tmp/resr && unzip -q -o /tmp/resr.zip -d /tmp/resr
+          BIN=$(find /tmp/resr -name realesrgan-ncnn-vulkan -type f | head -n1)
+          chmod +x "$BIN"
+          MODELS=$(dirname "$(find /tmp/resr -name 'realesrgan-x4plus-anime.param' | head -n1)")
+          mkdir -p out/ai
+          timeout 3000 "$BIN" -i out/ai_input -o out/ai -n realesrgan-x4plus-anime -m "$MODELS" -s 4 -t 64 -f png -g 0 || \
+            echo "Real-ESRGAN failed or timed out"
+          ls out/ai | wc -l
+
+      - name: Contact sheets
+        run: |
+          python tools/contact.py --out out
+          du -sh out/* || true
+
+      - name: Upload preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview
+          path: out/preview
+      - name: Upload raw
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw
+          path: |
+            out/raw
+            !out/raw/lz77_bin
+      - name: Upload raw bins
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw-bin
+          path: out/raw/lz77_bin
+      - name: Upload nearest4x
+        uses: actions/upload-artifact@v4
+        with:
+          name: nearest4x
+          path: out/nearest4x
+      - name: Upload xbrz
+        uses: actions/upload-artifact@v4
+        with:
+          name: xbrz
+          path: out/xbrz
+      - name: Upload ai
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai
+          path: out/ai
+          if-no-files-found: warn

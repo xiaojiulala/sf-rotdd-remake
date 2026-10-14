@@ -1,0 +1,9 @@
+*.gba
+*.GBA
+*.sav
+downloads/
+out/
+rom/
+build/
+game/.godot/
+__pycache__/
