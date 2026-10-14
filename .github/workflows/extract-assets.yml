@@ -8,7 +8,7 @@ on:
         default: "30"
       mgba_frames:
         description: "Frames to emulate in mGBA (60 = 1s, real-time)"
-        default: "9000"
+        default: "18000"
   push:
     branches: [main]
     paths:
@@ -25,7 +25,7 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       AI_SAMPLE: ${{ github.event.inputs.ai_sample || '30' }}
-      MGBA_FRAMES: ${{ github.event.inputs.mgba_frames || '9000' }}
+      MGBA_FRAMES: ${{ github.event.inputs.mgba_frames || '18000' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -44,32 +44,49 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends imagemagick mesa-vulkan-drivers libvulkan1 vulkan-tools libgomp1 unzip \
-            mgba-qt mgba-sdl xvfb xauth
+            xvfb xauth
           pip install pillow numpy
           pip install xbrz.py || echo "xbrz.py install failed, will fall back to ImageMagick Scale2x"
 
       - name: Extract (LZ77 scan + tile render + palettes)
         run: python tools/extract.py rom/sf_rotdd.gba --out out/raw
 
+      - name: Build mGBA from source (Lua scripting + headless/SDL frontends)
+        continue-on-error: true
+        run: |
+          sudo apt-get install -y --no-install-recommends cmake ninja-build pkg-config liblua5.4-dev libsdl2-dev libpng-dev zlib1g-dev libzip-dev libsqlite3-dev libelf-dev libedit-dev
+          git clone --depth 1 https://github.com/mgba-emu/mgba.git /tmp/mgba
+          git -C /tmp/mgba log -1 --oneline
+          cmake -S /tmp/mgba -B /tmp/mgba/build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DBUILD_QT=OFF -DBUILD_SDL=ON -DBUILD_HEADLESS=ON -DUSE_LUA=ON -DUSE_FFMPEG=OFF -DUSE_DISCORD_RPC=OFF \
+            -DBUILD_GL=OFF -DBUILD_GLES2=OFF -DBUILD_GLES3=OFF -DUSE_EPOXY=OFF 2>&1 | tail -n 40
+          cmake --build /tmp/mgba/build -j"$(nproc)" 2>&1 | tail -n 20
+          find /tmp/mgba/build -maxdepth 3 -type f -perm -u+x -name 'mgba*' -print
+
       - name: mGBA capture (auto-input, screenshots + VRAM/palette/OAM dumps)
         continue-on-error: true
         env:
           MGBA_OUT: ${{ github.workspace }}/out/mgba_dump
+          MGBA_EVERY: "300"
           SDL_AUDIODRIVER: dummy
+          LD_LIBRARY_PATH: /tmp/mgba/build
         run: |
           mkdir -p "$MGBA_OUT"
-          (mgba-qt --help 2>&1 || true) | head -40
-          (mgba --help 2>&1 || true) | head -40
-          LIMIT=$((MGBA_FRAMES / 60 + 120))
-          xvfb-run -a -s "-screen 0 1280x1024x24" timeout "$LIMIT" mgba-qt --script tools/mgba_dump.lua rom/sf_rotdd.gba > mgba-qt.log 2>&1 || true
-          tail -n 30 mgba-qt.log || true
-          if ! ls "$MGBA_OUT"/vram_*.bin >/dev/null 2>&1; then
-            echo "Qt frontend produced no dumps; trying SDL frontend"
-            xvfb-run -a timeout "$LIMIT" mgba --script tools/mgba_dump.lua rom/sf_rotdd.gba > mgba-sdl.log 2>&1 || true
-            tail -n 30 mgba-sdl.log || true
+          for b in $(find /tmp/mgba/build -maxdepth 3 -type f -perm -u+x -name 'mgba*' ! -name '*.so*'); do
+            echo "== $b"; ("$b" --help 2>&1 || true) | grep -iE "script|usage" || true
+          done
+          HEADLESS=$(find /tmp/mgba/build -maxdepth 3 -type f -perm -u+x -name 'mgba-headless' | head -n1)
+          SDL=$(find /tmp/mgba/build -maxdepth 3 -type f -perm -u+x -name 'mgba' | head -n1)
+          if [ -n "$HEADLESS" ]; then
+            timeout 900 "$HEADLESS" --script tools/mgba_dump.lua rom/sf_rotdd.gba > mgba-headless.log 2>&1 || true
+            tail -n 30 mgba-headless.log
+          fi
+          if ! ls "$MGBA_OUT"/vram_*.bin >/dev/null 2>&1 && [ -n "$SDL" ]; then
+            echo "Trying SDL frontend under Xvfb (real-time)"
+            xvfb-run -a timeout $((MGBA_FRAMES / 60 + 120)) "$SDL" --script tools/mgba_dump.lua rom/sf_rotdd.gba > mgba-sdl.log 2>&1 || true
+            tail -n 30 mgba-sdl.log
           fi
           ls "$MGBA_OUT" | wc -l
-
       - name: Render VRAM dumps (OBJ sprites / BG layers)
         continue-on-error: true
         run: python tools/vram_render.py --src out/mgba_dump --out out/raw/mgba
