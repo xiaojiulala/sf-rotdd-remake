@@ -2,6 +2,7 @@ extends Node2D
 ## A playable vertical slice. Dialogue, collision and battle values are demo-authored.
 
 const Controls = preload("res://scripts/demo_input.gd")
+const ArtTheme = preload("res://scripts/demo_theme.gd")
 const BattleScene = preload("res://scenes/main.tscn")
 const SCREEN := Vector2(816, 560)
 const GRID := 16
@@ -42,6 +43,9 @@ var bg0: Texture2D
 var roof: Texture2D
 var portrait: Texture2D
 var hd_portrait: Texture2D
+var painted := false
+var exterior: Texture2D
+var npc_portraits: Dictionary = {}
 var camera := Vector2.ZERO
 var font: SystemFont
 var ui_root: Control
@@ -82,13 +86,27 @@ func _load_assets() -> void:
 		push_error("Demo asset manifest is invalid")
 		return
 	pack = parsed
+	painted = pack.get("art_edition", "") == "hd-painted-v1"
+	if painted:
+		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	bg0 = load("res://assets/demo/castle_bg0.png") as Texture2D
 	roof = load("res://assets/demo/castle_bg1.png") as Texture2D
+	if painted:
+		bg0 = load("res://assets/demo/hd/castle-interior.png") as Texture2D
+		exterior = load("res://assets/demo/hd/castle-exterior.png") as Texture2D
+		roof = null
+		var gallery := load("res://assets/demo/hd/portraits.png") as Texture2D
+		for i in 3:
+			var face := AtlasTexture.new()
+			face.atlas = gallery
+			face.region = Rect2(float(i)*gallery.get_width()/3.0, 0, gallery.get_width()/3.0, gallery.get_height())
+			npc_portraits[["mentor", "knight", "guard"][i]] = face
 	for name in pack.get("sprites", {}):
 		var frames: Array[Texture2D] = []
 		var count: int = pack["sprites"][name]["form_count"]
 		for i in count:
-			frames.append(load("res://assets/demo/%s/form_%04d.png" % [name, i]) as Texture2D)
+			var asset_path: String = pack["sprites"][name].get("asset_path", name)
+			frames.append(load("res://assets/demo/%s/form_%04d.png" % [asset_path, i]) as Texture2D)
 		sprites[name] = frames
 	if sprites.has("portrait"):
 		portrait = sprites["portrait"][0]
@@ -102,15 +120,7 @@ func _panel(position_value: Vector2, size_value: Vector2) -> PanelContainer:
 	var panel := PanelContainer.new()
 	panel.position = position_value
 	panel.size = size_value
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("172536")
-	style.border_color = Color("bc9b61")
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(8)
-	style.content_margin_left = 18
-	style.content_margin_top = 12
-	style.content_margin_right = 18
-	style.content_margin_bottom = 12
+	var style := ArtTheme.panel()
 	panel.add_theme_stylebox_override("panel", style)
 	ui_root.add_child(panel)
 	return panel
@@ -132,9 +142,7 @@ func _build_ui() -> void:
 	ui_root = Control.new()
 	ui_root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	ui_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var theme := Theme.new()
-	theme.default_font = font
-	theme.default_font_size = 18
+	var theme := ArtTheme.create(font)
 	ui_root.theme = theme
 	layer.add_child(ui_root)
 	var header := ColorRect.new()
@@ -201,7 +209,7 @@ func _refresh_ui() -> void:
 	if mode == Mode.COMPLETE:
 		title_label.text = "试玩完成 · 战斗胜利"
 	else:
-		title_label.text = "光明力量 · 第一章试玩"
+		title_label.text = "光明力量 · 高清试玩" if painted else "光明力量 · 第一章试玩"
 	var names: Array[String] = ["开始新游戏", "继续存档", "操作说明", "退出游戏"]
 	if mode == Mode.COMPLETE:
 		names = ["回到城堡", "再次挑战战斗", "操作说明", "回到标题"]
@@ -228,8 +236,14 @@ func _refresh_ui() -> void:
 	if notice_seconds > 0:
 		hint.text = notice
 	if mode == Mode.DIALOGUE and not dialogue_lines.is_empty():
+		portrait_view.visible = not painted or portrait_hd
 		dialogue_label.text = dialogue_lines[dialogue_index]
 		portrait_view.texture = hd_portrait if portrait_hd and hd_portrait else portrait
+		if painted and portrait_hd:
+			var speaker := dialogue_lines[dialogue_index].get_slice("\n", 0)
+			var person := "mentor" if speaker == "城堡长者" else ("knight" if speaker == "骑士伙伴" else ("guard" if speaker == "城门守卫" else ""))
+			if npc_portraits.has(person):
+				portrait_view.texture = npc_portraits[person]
 		portrait_view.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if portrait_hd and hd_portrait else CanvasItem.TEXTURE_FILTER_NEAREST
 	if mode == Mode.MENU:
 		var choices := _menu_choices()
@@ -240,7 +254,8 @@ func _refresh_ui() -> void:
 
 
 func _menu_choices() -> Array[String]:
-	return ["继续探索", "保存探索进度", "读取存档", "头像：" + ("高清试作" if portrait_hd else "原作像素"), "回到标题"]
+	var portrait_choice := ("显示" if portrait_hd else "隐藏") if painted else ("高清试作" if portrait_hd else "原作像素")
+	return ["继续探索", "保存探索进度", "读取存档", "头像：" + portrait_choice, "回到标题"]
 
 
 func _title_action(index: int) -> void:
@@ -612,7 +627,15 @@ func _draw_sprite(name: String, feet: Vector2, index: int) -> void:
 	var canvas: Dictionary = pack["sprites"][name]["canvas"]
 	var anchor_data: Array = canvas["anchor"]
 	var anchor := Vector2(float(anchor_data[0]), float(anchor_data[1]))
-	draw_texture(frames[index % frames.size()], feet - anchor)
+	var scale_value: float = pack["sprites"][name].get("world_scale", 1.0)
+	var texture: Texture2D = frames[index % frames.size()]
+	draw_ellipse_shadow(feet)
+	draw_texture_rect(texture, Rect2(feet-anchor*scale_value, Vector2(texture.get_size())*scale_value), false)
+
+func draw_ellipse_shadow(feet: Vector2) -> void:
+	if painted:
+		draw_set_transform(Vector2(0, 48) - camera * ZOOM, 0, Vector2(ZOOM, ZOOM))
+		draw_colored_polygon(PackedVector2Array([feet+Vector2(-8,-1),feet+Vector2(-5,-3),feet+Vector2(5,-3),feet+Vector2(8,-1),feet+Vector2(5,1),feet+Vector2(-5,1)]), Color(0.05,0.1,0.08,0.22))
 
 
 func _draw() -> void:
@@ -621,9 +644,13 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, SCREEN), Color("0c1724"))
 	if bg0:
 		draw_set_transform(Vector2(0, 48) - camera * ZOOM, 0, Vector2(ZOOM, ZOOM))
-		draw_texture(bg0, Vector2.ZERO)
+		var inside := Rect2i(25, 10, 12, 12).has_point(player_cell)
+		var background: Texture2D = exterior if painted and not inside else bg0
+		draw_texture_rect(background, Rect2(Vector2.ZERO, Vector2(pack["scene"]["width"],pack["scene"]["height"])), false)
 		var actors: Array[Dictionary] = []
 		for npc in NPCS:
+			if painted and npc["id"] == "mentor" and not inside:
+				continue
 			actors.append({"sprite": npc["sprite"], "feet": _feet(npc["cell"]), "frame": 0, "npc": npc})
 		actors.append({"sprite": "hero", "feet": draw_position, "frame": _frame_index()})
 		actors.sort_custom(func(a, b): return a["feet"].y < b["feet"].y)

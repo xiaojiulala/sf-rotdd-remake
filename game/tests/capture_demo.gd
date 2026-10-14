@@ -14,7 +14,7 @@ func _capture() -> void:
 	chapter.queue_redraw()
 	await process_frame
 	await RenderingServer.frame_post_draw
-	var directory := ProjectSettings.globalize_path("res://../out/demo-screens")
+	var directory := ProjectSettings.globalize_path("res://../out/hd-demo-screens" if chapter.painted else "res://../out/demo-screens")
 	DirAccess.make_dir_recursive_absolute(directory)
 	root.get_texture().get_image().save_png(directory.path_join("castle.png"))
 	var lines: Array[String] = ["队长\n先去城堡向长者了解任务，再带伙伴出城。"]
@@ -22,6 +22,19 @@ func _capture() -> void:
 	await process_frame
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png(directory.path_join("dialogue.png"))
+	chapter.mode = chapter.Mode.EXPLORE
+	chapter.player_cell = Vector2i(30,13)
+	chapter.draw_position = chapter._feet(chapter.player_cell)
+	chapter._update_camera()
+	chapter._refresh_ui()
+	chapter.queue_redraw()
+	await process_frame
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png(directory.path_join("interior.png"))
+	chapter._interact()
+	await process_frame
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png(directory.path_join("mentor.png"))
 	chapter._start_battle()
 	await process_frame
 	await RenderingServer.frame_post_draw

@@ -5,8 +5,9 @@ extends Node2D
 signal battle_finished(win: bool)
 signal leave_requested
 const Controls = preload("res://scripts/demo_input.gd")
+const ArtTheme = preload("res://scripts/demo_theme.gd")
 const DEMO_SPRITES := {"max": "hero", "ken": "knight", "hans": "archer",
-	"goblin": "enemy", "dwarf": "guard", "dark_knight": "guard"}
+	"goblin": "enemy", "dwarf": "dwarf", "dark_knight": "dark_knight"}
 
 const COLS := 12
 const ROWS := 10
@@ -75,6 +76,9 @@ class Unit:
 	var draw_pos: Vector2
 	var done := false
 	var tex: Texture2D
+	var frames: Array[Texture2D] = []
+	var facing := Vector2i.DOWN
+	var walking := false
 
 
 var terrain: Array = []  # terrain[y][x]
@@ -108,11 +112,17 @@ var battle_menu_open := false
 var battle_menu_index := 0
 var battle_menu: PanelContainer
 var battle_menu_buttons: Array[Button] = []
+var painted := false
+var battlefield: Texture2D
 
 
 func _ready() -> void:
 	Controls.setup()
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	painted = ResourceLoader.exists("res://assets/demo/hd/battle-ground.png")
+	if painted:
+		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		battlefield = load("res://assets/demo/hd/battle-ground.png") as Texture2D
 	font = SystemFont.new()
 	font.font_names = PackedStringArray(["Microsoft YaHei", "微软雅黑", "SimHei", "PingFang SC", "Noto Sans CJK SC", "WenQuanYi Micro Hei", "sans-serif"])
 	for t in TERRAIN_TEX:
@@ -155,7 +165,13 @@ func _new_game() -> void:
 		u.draw_pos = _cell_center(u.cell)
 		u.tex = _try_load("res://assets/units/%s.png" % u.sprite_key)
 		if campaign_mode:
-			u.tex = _try_load("res://assets/demo/%s/form_0000.png" % DEMO_SPRITES[u.sprite_key])
+			var sprite_name: String = DEMO_SPRITES[u.sprite_key]
+			if not painted and sprite_name in ["dwarf", "dark_knight"]:
+				sprite_name = "guard"
+			u.tex = _try_load("res://assets/demo/%s%s/form_0000.png" % ["hd/" if painted else "", sprite_name])
+			if painted:
+				for i in 12:
+					u.frames.append(_try_load("res://assets/demo/hd/%s/form_%04d.png" % [sprite_name,i]))
 		units.append(u)
 	turn = 1
 	log_lines.clear()
@@ -179,14 +195,13 @@ func _build_ui() -> void:
 	var root := Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var theme := Theme.new()
-	theme.default_font = font
+	var theme := ArtTheme.create(font)
 	theme.default_font_size = 16
 	root.theme = theme
 	layer.add_child(root)
 
 	var panel := ColorRect.new()
-	panel.color = Color("1d2033")
+	panel.color = Color("152a30")
 	panel.position = Vector2(MAP_W, 0)
 	panel.size = Vector2(PANEL_W, MAP_H + 80)
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -226,7 +241,7 @@ func _build_ui() -> void:
 	box.add_child(help)
 
 	var log_bg := ColorRect.new()
-	log_bg.color = Color("10121e")
+	log_bg.color = Color("102125")
 	log_bg.position = Vector2(0, MAP_H)
 	log_bg.size = Vector2(MAP_W, 80)
 	log_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -622,13 +637,18 @@ func _finish_unit() -> void:
 func _animate_move(u: Unit, path: Array[Vector2i]) -> void:
 	if path.is_empty():
 		return
-	var tw := create_tween()
 	var from := u.draw_pos
+	u.walking = true
+	var previous := u.cell
 	for step in path:
+		u.facing = step - previous
 		var to := _cell_center(step)
-		tw.tween_method(_set_draw_pos.bind(u), from, to, 0.08)
+		var tw := create_tween()
+		tw.tween_method(_set_draw_pos.bind(u), from, to, 0.12)
+		await tw.finished
 		from = to
-	await tw.finished
+		previous = step
+	u.walking = false
 	u.cell = path[path.size() - 1]
 	u.draw_pos = _cell_center(u.cell)
 
@@ -639,6 +659,8 @@ func _set_draw_pos(v: Vector2, u: Unit) -> void:
 
 
 func _attack(a: Unit, t: Unit) -> void:
+	var face_delta := t.cell - a.cell
+	a.facing = Vector2i(signi(face_delta.x), 0) if absi(face_delta.x) > absi(face_delta.y) else Vector2i(0, signi(face_delta.y))
 	var tdef: int = TERRAIN_DEF[_terrain_at(t.cell)]
 	var dmg := maxi(1, a.atk - t.def - tdef + randi_range(-1, 2))
 	var crit := randf() < 0.1
@@ -767,13 +789,16 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	for y in ROWS:
-		for x in COLS:
-			_draw_tile(Vector2i(x, y))
+	if painted:
+		draw_texture_rect(battlefield, Rect2(0,0,MAP_W,MAP_H), false)
+	else:
+		for y in ROWS:
+			for x in COLS:
+				_draw_tile(Vector2i(x, y))
 	for y in ROWS + 1:
-		draw_line(Vector2(0, y * TILE), Vector2(MAP_W, y * TILE), Color(0, 0, 0, 0.18))
+		draw_line(Vector2(0, y * TILE), Vector2(MAP_W, y * TILE), Color(0.1, 0.2, 0.15, 0.12))
 	for x in COLS + 1:
-		draw_line(Vector2(x * TILE, 0), Vector2(x * TILE, MAP_H), Color(0, 0, 0, 0.18))
+		draw_line(Vector2(x * TILE, 0), Vector2(x * TILE, MAP_H), Color(0.1, 0.2, 0.15, 0.12))
 
 	for c in move_range:
 		draw_rect(_cell_rect(c), Color(0.3, 0.6, 1.0, 0.38))
@@ -829,10 +854,19 @@ func _draw_unit(u: Unit) -> void:
 	var center := u.draw_pos
 	var dim := u.done and u.team == 0
 	if u.tex:
-		var source_size := Vector2(u.tex.get_size())
+		var texture := u.tex
+		if not u.frames.is_empty():
+			var row := 3 if u.facing == Vector2i.RIGHT else (2 if u.facing == Vector2i.LEFT else (1 if u.facing == Vector2i.UP else 0))
+			texture = u.frames[row*3+(int(Time.get_ticks_msec()/120)%3 if u.walking else 0)]
+		var source_size := Vector2(texture.get_size())
 		var factor := minf((TILE - 4.0) / source_size.x, (TILE - 4.0) / source_size.y)
 		var size := source_size * factor
-		draw_texture_rect(u.tex, Rect2(center - size / 2, size), false, Color(0.55, 0.55, 0.55) if dim else Color.WHITE)
+		if painted:
+			size = Vector2(48,48)
+			draw_circle(center+Vector2(0,15), 10, Color(0.05,0.1,0.08,0.2))
+			draw_texture_rect(texture, Rect2(center+Vector2(-24,-27),size), false, Color(0.55,0.55,0.55) if dim else Color.WHITE)
+		else:
+			draw_texture_rect(texture, Rect2(center-size/2,size), false, Color(0.55,0.55,0.55) if dim else Color.WHITE)
 	else:
 		var body := Color("3f7fe0") if u.team == 0 else Color("d64545")
 		if dim:

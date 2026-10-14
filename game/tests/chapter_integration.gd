@@ -37,7 +37,13 @@ func _run() -> void:
 		DirAccess.remove_absolute(chapter.save_path)
 	root.add_child(chapter)
 	await process_frame
-	_check(chapter.bg0 != null and chapter.sprites.has("hero"), "original castle and sprite assets loaded")
+	_check(chapter.bg0 != null and chapter.sprites.has("hero"), "castle and sprite assets loaded")
+	if chapter.painted:
+		_check(chapter.exterior != null and chapter.npc_portraits.size() == 3, "painted exterior and three NPC portraits loaded")
+		for name in ["hero","knight","archer","mentor","guard","enemy","dwarf","dark_knight"]:
+			var frames: Array = chapter.sprites.get(name, [])
+			_check(frames.size() == 12 and frames.all(func(texture): return texture != null and texture.get_size() == Vector2(256,256)), "HD 12-frame atlas loaded: "+name)
+		_check(chapter.pack.get("terrain_layout", []) == load("res://scripts/main.gd").MAP_LAYOUT, "painted battle terrain matches movement rules")
 	_check(chapter.mode == chapter.Mode.TITLE, "title screen is initial state")
 	await _key(KEY_DOWN)
 	_check(chapter.menu_index == 1, "keyboard navigates title choices")
@@ -91,7 +97,10 @@ func _run() -> void:
 		return
 	var checkpoint := FileAccess.get_file_as_string(chapter.save_path)
 	var battle: Node2D = chapter.battle
-	_check(battle.units.size() == 7 and battle.units[0].tex != null, "battle loads party, enemies and original sprites")
+	_check(battle.units.size() == 7 and battle.units[0].tex != null, "battle loads party, enemies and sprites")
+	if chapter.painted:
+		_check(battle.units.all(func(unit): return unit.frames.size() == 12 and unit.frames.all(func(texture): return texture != null)), "battle loads all directional animation frames")
+		_check(battle.units[5].tex != battle.units[6].tex, "dwarf and dark knight use distinct HD designs")
 	await _key(KEY_Z)
 	_check(battle.state == battle.State.UNIT_SELECTED, "keyboard selects an ally")
 	await _key(KEY_RIGHT)

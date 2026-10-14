@@ -12,6 +12,7 @@ on:
       - "tools/rotdd_compression.py"
       - "tools/requirements*.txt"
       - "art/portraits/**"
+      - "art/hd-demo/**"
       - ".github/workflows/build-game.yml"
 
 permissions:
@@ -68,6 +69,13 @@ jobs:
           mv /tmp/tpl/templates/* "$TDIR"/
           ls "$TDIR"
 
+      - name: Package aligned HD artwork
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --path game --script res://tests/prepare_hd_assets.gd 2>&1 | tee hd-assets.log
+          if grep -E "SCRIPT ERROR|^ERROR:" hd-assets.log; then exit 1; fi
+          grep -q "HD_ASSET_PACK: PASSED" hd-assets.log
+
       - name: Import project
         run: |
           set -o pipefail
@@ -98,9 +106,9 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p build/windows
-          ~/godot/godot --headless --path game --export-release "Windows Desktop" ../build/windows/sf_tactics_demo.exe 2>&1 | tee export.log
+          ~/godot/godot --headless --path game --export-release "Windows Desktop" ../build/windows/sf_rotdd_hd_demo.exe 2>&1 | tee export.log
           ls -la build/windows
-          test -s build/windows/sf_tactics_demo.exe
+          test -s build/windows/sf_rotdd_hd_demo.exe
 
       - name: Upload build logs
         if: always()
@@ -112,22 +120,23 @@ jobs:
             run.log
             export.log
             chapter-integration.log
+            hd-assets.log
           if-no-files-found: warn
 
       - name: Package
         run: |
           cd build/windows
           cat > 运行说明.txt <<'EOF'
-          双击 sf_tactics_demo.exe 运行。
+          双击 sf_rotdd_hd_demo.exe 运行（日式 2D 全素材翻新版）。
           方向键 / WASD：行走或移动战斗光标。Enter / Z：对话、确认、选择。
           Esc / X：返回、取消。Tab：菜单。战斗中 Space：待机，也可使用鼠标。
           向北进入城堡与长者交谈，再沿南侧道路出城开始战斗。
           探索菜单可保存/读取。进入战斗时自动保存检查点，读档会从战斗开局重新开始。
-          本版是流程试玩：采用原作地图和素材，碰撞、对白和战斗参数为演示编排，尚未完整还原第一章。
+          本版已翻新城堡、人物、敌人、头像、战斗地形和界面；碰撞、对白和战斗参数为演示编排，尚未完整还原第一章。
           EOF
           ls -la
 
       - uses: actions/upload-artifact@v4
         with:
-          name: sf_tactics_demo_windows
+          name: sf_rotdd_hd_demo_windows
           path: build/windows
