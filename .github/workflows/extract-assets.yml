@@ -57,6 +57,16 @@ jobs:
           sudo apt-get install -y --no-install-recommends cmake ninja-build pkg-config liblua5.4-dev libsdl2-dev libpng-dev zlib1g-dev libsqlite3-dev libelf-dev libedit-dev
           git clone --depth 1 https://github.com/mgba-emu/mgba.git /tmp/mgba
           git -C /tmp/mgba log -1 --oneline
+          # mgba-headless never sets a video buffer, so emu:screenshot() crashes; give it one.
+          python3 - <<'PYEOF'
+          p = "/tmp/mgba/src/platform/headless-main.c"
+          s = open(p).read()
+          inj = ("\tcore->init(core);\n\t{\n\t\tunsigned _w, _h;\n\t\tcore->baseVideoSize(core, &_w, &_h);\n"
+                 "\t\tcolor_t* _vb = calloc(256 * 256, BYTES_PER_PIXEL);\n\t\tcore->setVideoBuffer(core, _vb, _w);\n\t}\n")
+          assert "\tcore->init(core);\n" in s
+          open(p, "w").write(s.replace("\tcore->init(core);\n", inj, 1))
+          print("patched headless-main.c")
+          PYEOF
           cmake -S /tmp/mgba -B /tmp/mgba/build -G Ninja -DCMAKE_BUILD_TYPE=Release \
             -DBUILD_QT=OFF -DBUILD_SDL=ON -DBUILD_HEADLESS=ON -DUSE_LUA=ON -DUSE_FFMPEG=OFF -DUSE_LIBZIP=OFF -DUSE_DISCORD_RPC=OFF \
             -DBUILD_GL=OFF -DBUILD_GLES2=OFF -DBUILD_GLES3=OFF -DUSE_EPOXY=OFF 2>&1 | tail -n 40
