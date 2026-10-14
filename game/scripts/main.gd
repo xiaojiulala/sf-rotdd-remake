@@ -2,6 +2,12 @@ extends Node2D
 ## Minimal Shining Force-like tactics prototype.
 ## Graphics are placeholders; drop PNGs into res://assets/tiles and res://assets/units to replace them.
 
+signal battle_finished(win: bool)
+signal leave_requested
+const Controls = preload("res://scripts/demo_input.gd")
+const DEMO_SPRITES := {"max": "hero", "ken": "knight", "hans": "archer",
+	"goblin": "enemy", "dwarf": "guard", "dark_knight": "guard"}
+
 const COLS := 12
 const ROWS := 10
 const TILE := 48
@@ -96,14 +102,24 @@ var btn_wait: Button
 var btn_cancel: Button
 var btn_end: Button
 var btn_restart: Button
+var campaign_mode := false
+var last_result := false
+var battle_menu_open := false
+var battle_menu_index := 0
+var battle_menu: PanelContainer
+var battle_menu_buttons: Array[Button] = []
 
 
 func _ready() -> void:
+	Controls.setup()
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	font = SystemFont.new()
 	font.font_names = PackedStringArray(["Microsoft YaHei", "微软雅黑", "SimHei", "PingFang SC", "Noto Sans CJK SC", "WenQuanYi Micro Hei", "sans-serif"])
 	for t in TERRAIN_TEX:
 		tile_tex[t] = _try_load(TERRAIN_TEX[t])
+		if campaign_mode:
+			var names: Array[String] = ["grass", "forest", "hill", "water", "mountain"]
+			tile_tex[t] = _try_load("res://assets/demo/terrain_%s.png" % names[t])
 	_build_ui()
 	_new_game()
 
@@ -138,14 +154,20 @@ func _new_game() -> void:
 		u.cell = d[10]
 		u.draw_pos = _cell_center(u.cell)
 		u.tex = _try_load("res://assets/units/%s.png" % u.sprite_key)
+		if campaign_mode:
+			u.tex = _try_load("res://assets/demo/%s/form_0000.png" % DEMO_SPRITES[u.sprite_key])
 		units.append(u)
 	turn = 1
 	log_lines.clear()
 	popups.clear()
 	busy = false
+	battle_menu_open = false
+	if battle_menu:
+		battle_menu.visible = false
+	hover = units[0].cell
 	ui_banner.visible = false
 	btn_restart.visible = false
-	_log("第 1 回合开始。点击我方单位（蓝色）进行行动。")
+	_log("第 1 回合开始。方向键移动光标，Enter / Z 选择单位。")
 	_set_state(State.PLAYER_IDLE)
 
 
@@ -177,7 +199,7 @@ func _build_ui() -> void:
 	root.add_child(box)
 
 	var title := Label.new()
-	title.text = "光明力量 战棋 Demo"
+	title.text = "南侧道路 · 试玩战斗"
 	title.add_theme_font_size_override("font_size", 20)
 	title.add_theme_color_override("font_color", Color("ffd86b"))
 	box.add_child(title)
@@ -189,6 +211,8 @@ func _build_ui() -> void:
 	ui_info.custom_minimum_size = Vector2(PANEL_W - 24, 150)
 	box.add_child(ui_info)
 	ui_terrain = Label.new()
+	ui_terrain.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	ui_terrain.custom_minimum_size = Vector2(PANEL_W - 24, 40)
 	box.add_child(ui_terrain)
 
 	btn_wait = _button(box, "待机", _on_wait)
@@ -196,7 +220,7 @@ func _build_ui() -> void:
 	btn_end = _button(box, "结束回合", _on_end_turn)
 
 	var help := Label.new()
-	help.text = "左键：选择 / 移动 / 攻击\n右键或 Esc：取消\n红色格子：可攻击目标"
+	help.text = "方向键 / WASD：光标\nEnter / Z：确认\nEsc / X：取消  Tab：菜单\nSpace：待机；支持鼠标\n数值与敌军为试玩编排"
 	help.add_theme_font_size_override("font_size", 13)
 	help.add_theme_color_override("font_color", Color("a9b0c8"))
 	box.add_child(help)
@@ -228,14 +252,43 @@ func _build_ui() -> void:
 	btn_restart.text = "重新开始"
 	btn_restart.position = Vector2(MAP_W / 2 - 60, MAP_H / 2 + 30)
 	btn_restart.size = Vector2(120, 36)
-	btn_restart.pressed.connect(_new_game)
+	btn_restart.focus_mode = Control.FOCUS_NONE
+	btn_restart.pressed.connect(_on_restart_requested)
 	btn_restart.visible = false
 	root.add_child(btn_restart)
+
+	battle_menu = PanelContainer.new()
+	battle_menu.position = Vector2(128, 140)
+	battle_menu.size = Vector2(320, 230)
+	var menu_style := StyleBoxFlat.new()
+	menu_style.bg_color = Color("172536")
+	menu_style.border_color = Color("bc9b61")
+	menu_style.set_border_width_all(2)
+	menu_style.content_margin_left = 16
+	menu_style.content_margin_right = 16
+	menu_style.content_margin_top = 12
+	menu_style.content_margin_bottom = 12
+	battle_menu.add_theme_stylebox_override("panel", menu_style)
+	root.add_child(battle_menu)
+	var menu_box := VBoxContainer.new()
+	menu_box.add_theme_constant_override("separation", 10)
+	battle_menu.add_child(menu_box)
+	var menu_title := Label.new()
+	menu_title.text = "战斗菜单"
+	menu_box.add_child(menu_title)
+	for i in 3:
+		var button := Button.new()
+		button.focus_mode = Control.FOCUS_NONE
+		button.pressed.connect(_choose_battle_menu.bind(i))
+		menu_box.add_child(button)
+		battle_menu_buttons.append(button)
+	battle_menu.visible = false
 
 
 func _button(parent: Control, text: String, cb: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
+	b.focus_mode = Control.FOCUS_NONE
 	b.custom_minimum_size = Vector2(0, 34)
 	b.pressed.connect(cb)
 	parent.add_child(b)
@@ -383,6 +436,46 @@ func _mouse_cell() -> Vector2i:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("demo_menu") and not busy:
+		battle_menu_open = not battle_menu_open
+		battle_menu_index = 0
+		_update_battle_menu()
+		get_viewport().set_input_as_handled()
+		return
+	var direction_value: Vector2i = Controls.direction(event)
+	if battle_menu_open:
+		if direction_value == Vector2i.UP or direction_value == Vector2i.DOWN:
+			battle_menu_index = posmod(battle_menu_index + direction_value.y, 3)
+			_update_battle_menu()
+		elif event.is_action_pressed("demo_confirm"):
+			_choose_battle_menu(battle_menu_index)
+		elif event.is_action_pressed("demo_cancel"):
+			battle_menu_open = false
+			_update_battle_menu()
+		get_viewport().set_input_as_handled()
+		return
+	if direction_value != Vector2i.ZERO:
+		if not busy and state != State.GAME_OVER:
+			hover = Vector2i(clampi(hover.x + direction_value.x, 0, COLS - 1), clampi(hover.y + direction_value.y, 0, ROWS - 1))
+			_refresh_ui()
+			queue_redraw()
+		get_viewport().set_input_as_handled()
+		return
+	if event.is_action_pressed("demo_confirm"):
+		if state == State.GAME_OVER:
+			_on_restart_requested()
+		else:
+			_on_click(hover)
+		get_viewport().set_input_as_handled()
+		return
+	if event.is_action_pressed("demo_wait"):
+		_on_wait()
+		get_viewport().set_input_as_handled()
+		return
+	if event.is_action_pressed("demo_cancel"):
+		_cancel()
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventMouseMotion:
 		var c := _mouse_cell()
 		if c != hover:
@@ -404,7 +497,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_click(c: Vector2i) -> void:
-	if busy or not _in_bounds(c):
+	if busy or battle_menu_open or not _in_bounds(c):
 		return
 	var clicked := _unit_at(c)
 	match state:
@@ -421,6 +514,39 @@ func _on_click(c: Vector2i) -> void:
 				_player_attack(clicked)
 			elif c == selected.cell:
 				_on_wait()
+
+
+func _update_battle_menu() -> void:
+	battle_menu.visible = battle_menu_open
+	var choices: Array[String] = ["结束我方回合", "返回城堡" if campaign_mode else "重新开始", "继续战斗"]
+	for i in battle_menu_buttons.size():
+		battle_menu_buttons[i].text = ("▶ " if i == battle_menu_index else "   ") + choices[i]
+
+
+func _choose_battle_menu(index: int) -> void:
+	if busy:
+		return
+	battle_menu_open = false
+	_update_battle_menu()
+	match index:
+		0:
+			if state == State.CHOOSE_ACTION:
+				_cancel()
+			_on_end_turn()
+		1:
+			if campaign_mode:
+				leave_requested.emit()
+			else:
+				_new_game()
+
+
+func _on_restart_requested() -> void:
+	if busy:
+		return
+	if campaign_mode and state == State.GAME_OVER and last_result:
+		leave_requested.emit()
+	else:
+		_new_game()
 
 
 func _select(u: Unit) -> void:
@@ -549,6 +675,7 @@ func _check_end() -> void:
 
 
 func _game_over(win: bool) -> void:
+	last_result = win
 	selected = null
 	move_range.clear()
 	attack_cells.clear()
@@ -560,6 +687,8 @@ func _game_over(win: bool) -> void:
 		_banner("失败……%s 倒下了" % LEADER if units.filter(func(x): return x.team == 0).size() > 0 else "失败……全军覆没", Color("ff6b6b"), true)
 		_log("战斗失败。")
 	btn_restart.visible = true
+	btn_restart.text = "结束试玩（Enter / Z）" if campaign_mode and win else "重新挑战（Enter / Z）"
+	battle_finished.emit(win)
 
 
 func _enemy_turn() -> void:
@@ -700,7 +829,9 @@ func _draw_unit(u: Unit) -> void:
 	var center := u.draw_pos
 	var dim := u.done and u.team == 0
 	if u.tex:
-		var size := Vector2(TILE - 4, TILE - 4)
+		var source_size := Vector2(u.tex.get_size())
+		var factor := minf((TILE - 4.0) / source_size.x, (TILE - 4.0) / source_size.y)
+		var size := source_size * factor
 		draw_texture_rect(u.tex, Rect2(center - size / 2, size), false, Color(0.55, 0.55, 0.55) if dim else Color.WHITE)
 	else:
 		var body := Color("3f7fe0") if u.team == 0 else Color("d64545")

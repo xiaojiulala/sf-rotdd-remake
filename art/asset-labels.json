@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "labels": {
+    "0057DBF8_CHAS": {
+      "name": "绿头带剑士头像",
+      "category": "头像",
+      "evidence": "人工观察提取的 PNG；正式角色名称尚未与游戏角色表关联"
+    },
+    "scene_000": {
+      "name": "城堡与庭院",
+      "category": "场景",
+      "evidence": "人工观察重组图；场景 ID 来自 ROM 选择器，正式地图名称待核实"
+    }
+  }
+}

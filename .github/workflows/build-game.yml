@@ -6,6 +6,12 @@ on:
     branches: [main]
     paths:
       - "game/**"
+      - "tools/prepare_demo_assets.py"
+      - "tools/extract_rotdd.py"
+      - "tools/assemble_rotdd.py"
+      - "tools/rotdd_compression.py"
+      - "tools/requirements*.txt"
+      - "art/portraits/**"
       - ".github/workflows/build-game.yml"
 
 permissions:
@@ -22,6 +28,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Prepare original demo assets from existing ROM release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          python -m pip install -r tools/requirements-reverse.txt
+          mkdir -p rom
+          gh release download rom --repo "$REPOSITORY" -p sf_rotdd.gba -D rom
+          python tools/prepare_demo_assets.py rom/sf_rotdd.gba
+
       - name: Cache Godot
         id: cache-godot
         uses: actions/cache@v4
@@ -37,11 +57,11 @@ jobs:
           V="${GODOT_VERSION}-${GODOT_RELEASE}"
           BASE="https://github.com/godotengine/godot/releases/download/${V}"
           mkdir -p ~/godot
-          curl -sSL -o /tmp/godot.zip "${BASE}/Godot_v${V}_linux.x86_64.zip"
+          curl --fail -sSL -o /tmp/godot.zip "${BASE}/Godot_v${V}_linux.x86_64.zip"
           unzip -q /tmp/godot.zip -d ~/godot
           mv ~/godot/Godot_v${V}_linux.x86_64 ~/godot/godot
           chmod +x ~/godot/godot
-          curl -sSL -o /tmp/templates.tpz "${BASE}/Godot_v${V}_export_templates.tpz"
+          curl --fail -sSL -o /tmp/templates.tpz "${BASE}/Godot_v${V}_export_templates.tpz"
           TDIR=~/.local/share/godot/export_templates/${GODOT_VERSION}.${GODOT_RELEASE}
           mkdir -p "$TDIR"
           unzip -q /tmp/templates.tpz -d /tmp/tpl
@@ -50,30 +70,60 @@ jobs:
 
       - name: Import project
         run: |
+          set -o pipefail
           ~/godot/godot --version
-          ~/godot/godot --headless --path game --editor --quit 2>&1 | tee import.log || true
+          ~/godot/godot --headless --path game --editor --quit 2>&1 | tee import.log
+          if grep -E "SCRIPT ERROR|Parse Error|Failed to load script" import.log; then
+            echo "::error::Project import errors detected"; exit 1
+          fi
 
       - name: Smoke test (run main scene headless for a few frames)
         run: |
-          timeout 60 ~/godot/godot --headless --path game --quit-after 120 2>&1 | tee run.log || true
+          set -o pipefail
+          timeout 60 ~/godot/godot --headless --path game --quit-after 120 2>&1 | tee run.log
           if grep -E "SCRIPT ERROR|Parse Error|Failed to load script" run.log; then
             echo "::error::Script errors detected"; exit 1
           fi
 
+      - name: Chapter flow and keyboard integration
+        run: |
+          set -o pipefail
+          timeout 90 ~/godot/godot --headless --path game --script res://tests/chapter_integration.gd 2>&1 | tee chapter-integration.log
+          if grep -E "SCRIPT ERROR|Parse Error|FAIL:" chapter-integration.log; then
+            echo "::error::Chapter integration failed"; exit 1
+          fi
+          grep -q "CHAPTER_INTEGRATION: PASSED" chapter-integration.log
+
       - name: Export Windows
         run: |
+          set -o pipefail
           mkdir -p build/windows
           ~/godot/godot --headless --path game --export-release "Windows Desktop" ../build/windows/sf_tactics_demo.exe 2>&1 | tee export.log
           ls -la build/windows
           test -s build/windows/sf_tactics_demo.exe
+
+      - name: Upload build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-build-logs
+          path: |
+            import.log
+            run.log
+            export.log
+            chapter-integration.log
+          if-no-files-found: warn
 
       - name: Package
         run: |
           cd build/windows
           cat > 运行说明.txt <<'EOF'
           双击 sf_tactics_demo.exe 运行。
-          左键：选择单位 / 移动 / 攻击；右键或 Esc：取消；「结束回合」按钮结束我方回合。
-          首次启动若被 Windows SmartScreen 拦截，点「更多信息」->「仍要运行」。
+          方向键 / WASD：行走或移动战斗光标。Enter / Z：对话、确认、选择。
+          Esc / X：返回、取消。Tab：菜单。战斗中 Space：待机，也可使用鼠标。
+          向北进入城堡与长者交谈，再沿南侧道路出城开始战斗。
+          探索菜单可保存/读取。进入战斗时自动保存检查点，读档会从战斗开局重新开始。
+          本版是流程试玩：采用原作地图和素材，碰撞、对白和战斗参数为演示编排，尚未完整还原第一章。
           EOF
           ls -la
 

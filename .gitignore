@@ -6,4 +6,5 @@ out/
 rom/
 build/
 game/.godot/
+game/assets/demo/
 __pycache__/

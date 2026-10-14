@@ -1,0 +1,53 @@
+name: rom-inventory
+
+on:
+  workflow_dispatch:
+    inputs:
+      alignment:
+        description: "Scan alignment (1 includes unaligned candidates)"
+        type: choice
+        options: ["4", "2", "1"]
+        default: "4"
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify binary decoders
+        run: python -m unittest discover -s tests -v
+      - name: Download existing ROM release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          mkdir -p rom
+          gh release download rom --repo "$REPOSITORY" -p sf_rotdd.gba -D rom
+      - name: Install preview dependencies
+        run: python -m pip install -r tools/requirements.txt
+      - name: Inventory standard compressed streams
+        env:
+          SCAN_ALIGNMENT: ${{ inputs.alignment }}
+        run: |
+          python tools/rom_inventory.py rom/sf_rotdd.gba --out out/inventory \
+            --alignment "$SCAN_ALIGNMENT" --time-budget 300 --preview-limit 80
+      - name: Write job summary
+        if: always()
+        run: |
+          if [ -f out/inventory/report.md ]; then
+            cat out/inventory/report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rom-inventory
+          path: out/inventory
+          if-no-files-found: error
+          retention-days: 7

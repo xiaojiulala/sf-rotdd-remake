@@ -5,14 +5,16 @@ config_version=5
 
 [application]
 
-config/name="光明力量 战棋 Demo"
-run/main_scene="res://scenes/main.tscn"
+config/name="光明力量 第一章试玩"
+run/main_scene="res://scenes/chapter.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 
 [display]
 
 window/size/viewport_width=816
 window/size/viewport_height=560
+window/size/window_width_override=1224
+window/size/window_height_override=840
 window/stretch/mode="canvas_items"
 window/stretch/aspect="keep"
 
