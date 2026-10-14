@@ -22,6 +22,10 @@ callbacks:add("frame", function()
   if frame > 240 then
     press(C.GBA_KEY.START, f >= 0 and f < 4 and (frame // 90) % 4 == 0)
     press(C.GBA_KEY.A, f >= 30 and f < 34)
+    -- Back out of menus now and then so the script keeps advancing dialogue instead of idling in status screens.
+    press(C.GBA_KEY.B, f >= 60 and f < 64 and (frame // 90) % 3 == 0)
+    press(C.GBA_KEY.RIGHT, f >= 70 and f < 76 and (frame // 90) % 5 == 1)
+    press(C.GBA_KEY.DOWN, f >= 70 and f < 76 and (frame // 90) % 5 == 3)
   end
   if frame % every == 0 then
     local tag = string.format("%06d", frame)

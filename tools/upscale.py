@@ -57,7 +57,7 @@ def main():
     with open(os.path.join(dx, "SCALER.txt"), "w") as f:
         f.write(f"{name}\n")
 
-    sample = []
+    candidates = []
     for label, p in files:
         img = Image.open(p).convert("RGBA")
         base = f"{label}__{os.path.basename(p)}"
@@ -67,10 +67,14 @@ def main():
                 fn(img).save(os.path.join(dx, base))
             except Exception as e:  # noqa: BLE001
                 print(f"  pixel-art scaler failed on {base}: {e}")
-        if len(sample) < args.ai_sample and img.width * img.height <= 256 * 256:
-            img.save(os.path.join(da, base))
-            sample.append(base)
-    print(f"AI sample: {len(sample)} images")
+        if 16 * 16 <= img.width * img.height <= 256 * 256:
+            candidates.append((base, img))
+    # Spread the AI sample across all frames/sources instead of taking the first N (title-screen logo pieces).
+    step = max(1, len(candidates) / max(1, args.ai_sample))
+    picked = [candidates[int(i * step)] for i in range(min(args.ai_sample, len(candidates)))]
+    for base, img in picked:
+        img.save(os.path.join(da, base))
+    print(f"AI sample: {len(picked)} of {len(candidates)} candidates")
     return 0
 
 
