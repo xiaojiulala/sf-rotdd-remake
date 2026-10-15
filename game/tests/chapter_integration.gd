@@ -43,7 +43,8 @@ func _run() -> void:
 		for name in ["hero","knight","archer","mentor","guard","enemy","dwarf","dark_knight"]:
 			var frames: Array = chapter.sprites.get(name, [])
 			_check(frames.size() == 12 and frames.all(func(texture): return texture != null and texture.get_size() == Vector2(256,256)), "HD 12-frame atlas loaded: "+name)
-		_check(chapter.pack.get("terrain_layout", []) == load("res://scripts/main.gd").MAP_LAYOUT, "painted battle terrain matches movement rules")
+		var definition: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/maps/south-road-demo.json"))
+		_check(chapter.pack.get("terrain_layout", []) == definition["layout"], "painted battle terrain matches movement rules")
 	_check(chapter.mode == chapter.Mode.TITLE, "title screen is initial state")
 	await _key(KEY_DOWN)
 	_check(chapter.menu_index == 1, "keyboard navigates title choices")
@@ -53,6 +54,12 @@ func _run() -> void:
 	await _key(KEY_Z)
 	await _key(KEY_Z)
 	_check(chapter.mode == chapter.Mode.EXPLORE, "confirm advances dialogue into exploration")
+	await _key(KEY_F3)
+	_check(chapter.debug_boundaries,"F3 enables boundary overlay")
+	await _key(KEY_F3)
+	_check(not chapter.debug_boundaries,"F3 disables boundary overlay")
+	_check(not chapter._is_walkable(Vector2i(-1,0)) and not chapter._is_walkable(Vector2i(60,44)),"world boundaries block out-of-range movement")
+	_check(chapter._is_walkable(Vector2i(30,30)) and not chapter._is_walkable(Vector2i(32,30)) and not chapter._is_walkable(Vector2i(31,20)),"door openings stay passable while adjacent east walls block movement")
 	await _key(KEY_A)
 	await create_timer(0.22).timeout
 	_check(chapter.player_cell == Vector2i(29, 25), "WASD held input moves one exploration step")

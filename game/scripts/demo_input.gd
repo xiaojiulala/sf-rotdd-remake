@@ -6,6 +6,7 @@ const KEYS := {
 	"demo_confirm": [KEY_ENTER, KEY_KP_ENTER, KEY_Z],
 	"demo_cancel": [KEY_ESCAPE, KEY_X], "demo_menu": [KEY_TAB],
 	"demo_wait": [KEY_SPACE],
+	"demo_debug": [KEY_F3],
 }
 
 static func setup() -> void:

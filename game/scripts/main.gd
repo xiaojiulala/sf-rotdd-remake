@@ -6,8 +6,10 @@ signal battle_finished(win: bool)
 signal leave_requested
 const Controls = preload("res://scripts/demo_input.gd")
 const ArtTheme = preload("res://scripts/demo_theme.gd")
-const DEMO_SPRITES := {"max": "hero", "ken": "knight", "hans": "archer",
-	"goblin": "enemy", "dwarf": "dwarf", "dark_knight": "dark_knight"}
+const DataContract = preload("res://scripts/data_contract.gd")
+var DEMO_SPRITES: Dictionary = {}
+var map_definition: Dictionary = {}
+var art_spec: Dictionary = {}
 
 const COLS := 12
 const ROWS := 10
@@ -21,8 +23,8 @@ enum Terrain { GRASS, FOREST, HILL, WATER, MOUNTAIN }
 enum State { PLAYER_IDLE, UNIT_SELECTED, CHOOSE_ACTION, ENEMY_TURN, GAME_OVER }
 
 const TERRAIN_CHARS := {".": Terrain.GRASS, "f": Terrain.FOREST, "h": Terrain.HILL, "w": Terrain.WATER, "m": Terrain.MOUNTAIN}
-const TERRAIN_COST := {Terrain.GRASS: 1, Terrain.FOREST: 2, Terrain.HILL: 2, Terrain.WATER: 99, Terrain.MOUNTAIN: 99}
-const TERRAIN_DEF := {Terrain.GRASS: 0, Terrain.FOREST: 1, Terrain.HILL: 2, Terrain.WATER: 0, Terrain.MOUNTAIN: 0}
+var TERRAIN_COST := {Terrain.GRASS: 1, Terrain.FOREST: 2, Terrain.HILL: 2, Terrain.WATER: 99, Terrain.MOUNTAIN: 99}
+var TERRAIN_DEF := {Terrain.GRASS: 0, Terrain.FOREST: 1, Terrain.HILL: 2, Terrain.WATER: 0, Terrain.MOUNTAIN: 0}
 const TERRAIN_NAME := {Terrain.GRASS: "草地", Terrain.FOREST: "森林", Terrain.HILL: "丘陵", Terrain.WATER: "水域", Terrain.MOUNTAIN: "山地"}
 const TERRAIN_COLOR := {
 	Terrain.GRASS: Color("5fa04e"), Terrain.FOREST: Color("2f6b34"), Terrain.HILL: Color("9c8a52"),
@@ -34,29 +36,8 @@ const TERRAIN_TEX := {
 	Terrain.MOUNTAIN: "res://assets/tiles/mountain.png",
 }
 
-const MAP_LAYOUT := [
-	"..f.....mm..",
-	"..f..h...m..",
-	"......ff....",
-	".ww....f..h.",
-	".ww.........",
-	"....h...ww..",
-	"..ff....ww..",
-	"........f...",
-	".m...h....f.",
-	"mm..........",
-]
-
-# name, job, sprite_key, team, hp, atk, def, mov, rmin, rmax, cell
-const UNIT_DEFS := [
-	["麦克斯", "剑士", "max", 0, 20, 9, 4, 5, 1, 1, Vector2i(2, 8)],
-	["肯", "骑士", "ken", 0, 22, 8, 6, 6, 1, 1, Vector2i(1, 7)],
-	["汉斯", "弓箭手", "hans", 0, 15, 7, 3, 4, 2, 2, Vector2i(3, 7)],
-	["哥布林", "步兵", "goblin", 1, 12, 7, 2, 4, 1, 1, Vector2i(8, 2)],
-	["哥布林", "步兵", "goblin", 1, 12, 7, 2, 4, 1, 1, Vector2i(10, 1)],
-	["黑暗矮人", "斧兵", "dwarf", 1, 16, 8, 4, 3, 1, 1, Vector2i(10, 3)],
-	["暗黑骑士", "骑士", "dark_knight", 1, 20, 9, 5, 5, 1, 1, Vector2i(11, 0)],
-]
+var MAP_LAYOUT: Array[String] = []
+var UNIT_DEFS: Array = []
 const LEADER := "麦克斯"
 
 
@@ -118,6 +99,9 @@ var battlefield: Texture2D
 
 func _ready() -> void:
 	Controls.setup()
+	if not _load_map_definition():
+		get_tree().quit(1)
+		return
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	painted = ResourceLoader.exists("res://assets/demo/hd/battle-ground.png")
 	if painted:
@@ -132,6 +116,25 @@ func _ready() -> void:
 			tile_tex[t] = _try_load("res://assets/demo/terrain_%s.png" % names[t])
 	_build_ui()
 	_new_game()
+
+
+func _load_map_definition() -> bool:
+	map_definition = DataContract.read("res://data/maps/south-road-demo.json")
+	art_spec = DataContract.read("res://data/art-spec.json")
+	if map_definition.is_empty() or art_spec.is_empty():
+		return false
+	if DataContract.cell(map_definition["grid_size"]) != Vector2i(COLS,ROWS) or int(map_definition["render_cell_size"]) != TILE:
+		push_error("Battle adapter requires 12x10 grid and 48 logical pixels per cell")
+		return false
+	MAP_LAYOUT.assign(map_definition["layout"])
+	DEMO_SPRITES = map_definition["sprite_bindings"]
+	for symbol in map_definition["legend"]:
+		var entry: Dictionary = map_definition["legend"][symbol]
+		TERRAIN_COST[TERRAIN_CHARS[symbol]] = int(entry["movement_cost"])
+		TERRAIN_DEF[TERRAIN_CHARS[symbol]] = int(entry["defense"])
+	for unit in map_definition["units"]:
+		UNIT_DEFS.append([unit["name"],unit["job"],unit["sprite_key"],int(unit["team"]),int(unit["hp"]),int(unit["attack"]),int(unit["defense"]),int(unit["movement"]),int(unit["range"][0]),int(unit["range"][1]),DataContract.cell(unit["cell"])])
+	return true
 
 
 func _try_load(path: String) -> Texture2D:
@@ -857,14 +860,14 @@ func _draw_unit(u: Unit) -> void:
 		var texture := u.tex
 		if not u.frames.is_empty():
 			var row := 3 if u.facing == Vector2i.RIGHT else (2 if u.facing == Vector2i.LEFT else (1 if u.facing == Vector2i.UP else 0))
-			texture = u.frames[row*3+(int(Time.get_ticks_msec()/120)%3 if u.walking else 0)]
+			texture = u.frames[row*3+(int(Time.get_ticks_msec()/(float(art_spec["sprite"]["frame_seconds"])*1000.0))%3 if u.walking else 0)]
 		var source_size := Vector2(texture.get_size())
 		var factor := minf((TILE - 4.0) / source_size.x, (TILE - 4.0) / source_size.y)
 		var size := source_size * factor
 		if painted:
-			size = Vector2(48,48)
+			size = Vector2(DataContract.cell(art_spec["sprite"]["battle_draw_size"]))
 			draw_circle(center+Vector2(0,15), 10, Color(0.05,0.1,0.08,0.2))
-			draw_texture_rect(texture, Rect2(center+Vector2(-24,-27),size), false, Color(0.55,0.55,0.55) if dim else Color.WHITE)
+			draw_texture_rect(texture, Rect2(center+Vector2(DataContract.cell(art_spec["sprite"]["battle_draw_offset"])),size), false, Color(0.55,0.55,0.55) if dim else Color.WHITE)
 		else:
 			draw_texture_rect(texture, Rect2(center-size/2,size), false, Color(0.55,0.55,0.55) if dim else Color.WHITE)
 	else:

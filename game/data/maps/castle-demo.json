@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "id": "map.castle.demo",
+  "kind": "exploration",
+  "world_size": [
+    960,
+    704
+  ],
+  "cell_size": 16,
+  "spawn": [
+    30,
+    25
+  ],
+  "walk_regions": [
+    [
+      27,
+      30,
+      7,
+      14
+    ],
+    [
+      28,
+      27,
+      5,
+      5
+    ],
+    [
+      18,
+      22,
+      30,
+      7
+    ],
+    [
+      25,
+      10,
+      12,
+      10
+    ],
+    [
+      29,
+      20,
+      4,
+      3
+    ]
+  ],
+  "blocked_regions": [
+    [
+      31,
+      29,
+      3,
+      3
+    ],
+    [
+      31,
+      20,
+      2,
+      2
+    ]
+  ],
+  "interior_regions": [
+    [
+      25,
+      10,
+      12,
+      12
+    ]
+  ],
+  "actors": [
+    {
+      "id": "mentor",
+      "name": "城堡长者",
+      "sprite": "mentor",
+      "asset_id": "chr.mentor.walk",
+      "cell": [
+        30,
+        12
+      ],
+      "interior_only": true
+    },
+    {
+      "id": "knight",
+      "name": "骑士伙伴",
+      "sprite": "knight",
+      "asset_id": "chr.knight.walk",
+      "cell": [
+        35,
+        24
+      ],
+      "interior_only": false
+    },
+    {
+      "id": "guard",
+      "name": "城门守卫",
+      "sprite": "guard",
+      "asset_id": "chr.guard.walk",
+      "cell": [
+        32,
+        33
+      ],
+      "interior_only": false
+    }
+  ],
+  "exits": [
+    {
+      "id": "south_road",
+      "kind": "battle",
+      "target": "map.south-road.demo",
+      "cell": [
+        30,
+        41
+      ],
+      "trigger_rect": [
+        28,
+        41,
+        5,
+        3
+      ],
+      "requires": "quest_accepted",
+      "return_offset": [
+        0,
+        -1
+      ]
+    }
+  ],
+  "art": {
+    "interior": "map.castle.interior",
+    "exterior": "map.castle.exterior",
+    "mode": "whole_scene_swap",
+    "review_status": "visual_pending"
+  },
+  "landmarks": [
+    {
+      "id": "hall_entry",
+      "world_rect": [
+        432,
+        320,
+        64,
+        32
+      ],
+      "purpose": "original map entrance reference; compare HD outline manually"
+    },
+    {
+      "id": "south_gate",
+      "world_rect": [
+        432,
+        464,
+        64,
+        32
+      ],
+      "purpose": "original map entrance reference; compare HD outline manually"
+    }
+  ],
+  "provenance": {
+    "collision": "demo_authored",
+    "layout": "ROM scene 0 reference",
+    "identity_mapping": "unverified",
+    "visual_alignment": "pending_manual_review",
+    "occlusion": "whole scene swap only; no per-object occlusion polygons"
+  },
+  "review_notes": [
+    "Conservative blocks now stop crossing the east wall beside the south gate and hall doorway.",
+    "Other wall outlines remain demo-authored and need manual tracing before acceptance.",
+    "Interior/exterior paintings differ slightly; verify portal landmarks at final display scale."
+  ]
+}

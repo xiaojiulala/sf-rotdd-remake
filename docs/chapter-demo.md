@@ -72,7 +72,9 @@ godot --headless --path game --script res://tests/chapter_integration.gd
 
 本段试玩现在默认使用日式手绘高清素材：城堡内外背景、八类人物的 96 帧四方向动画、主角及三位 NPC 头像、五种战斗地形与草地变体，并统一界面主题。源图和提示词见 [art/hd-demo](../art/hd-demo/README.md)。这是第一版美术翻新，帧间细节和部分人物比例仍可继续修整。
 
-原 ROM 准备步骤之后，必须执行 Godot `--headless --path game --script res://tests/prepare_hd_assets.gd`，再导入项目。该步骤装配地形和动画，不调用图片接口；GitHub Actions 已包含它。战斗地图严格取自 `main.gd` 的 `MAP_LAYOUT`，画面与移动规则同步；整幅 AI 战场概念图未直接投入使用。
+原 ROM 准备步骤之后，必须执行 Godot `--headless --path game --script res://tests/prepare_hd_assets.gd`，再导入项目。该步骤装配地形和动画，不调用图片接口；GitHub Actions 已包含它。战斗地图严格取自 `game/data/maps/south-road-demo.json`，画面与移动规则同步；整幅 AI 战场概念图未直接投入使用。
 
 原有键盘流程、任务、存档检查点与演示对白继续适用。应用名称改为“光明力量 高清翻新试玩”，旧版存档位置独立保留。
+
+城堡通行、NPC、室内和出口事件已迁移到 `game/data/maps/castle-demo.json`；探索中按 F3 可显示边界。两个门口东侧已增加明确阻挡，其余演示范围的墙体贴合仍待检查。美术规格、检查工具及交接包见 [制作标准](art-pipeline/README.md)。
 

@@ -3,19 +3,21 @@ extends Node2D
 
 const Controls = preload("res://scripts/demo_input.gd")
 const ArtTheme = preload("res://scripts/demo_theme.gd")
+const DataContract = preload("res://scripts/data_contract.gd")
 const BattleScene = preload("res://scenes/main.tscn")
 const SCREEN := Vector2(816, 560)
 const GRID := 16
 const ZOOM := 2.0
-const SPAWN := Vector2i(30, 25)
-const EXIT := Vector2i(30, 41)
-const NPCS := [
-	{"id": "mentor", "name": "城堡长者", "sprite": "mentor", "cell": Vector2i(30, 12)},
-	{"id": "knight", "name": "骑士伙伴", "sprite": "knight", "cell": Vector2i(35, 24)},
-	{"id": "guard", "name": "城门守卫", "sprite": "guard", "cell": Vector2i(32, 33)},
-]
-const WALK_REGIONS := [Rect2i(27, 30, 7, 14), Rect2i(28, 27, 5, 5),
-	Rect2i(18, 22, 30, 7), Rect2i(25, 10, 12, 10), Rect2i(29, 20, 4, 3)]
+var SPAWN := Vector2i.ZERO
+var EXIT := Vector2i.ZERO
+var NPCS: Array[Dictionary] = []
+var WALK_REGIONS: Array[Rect2i] = []
+var blocked_regions: Array[Rect2i] = []
+var interior_regions: Array[Rect2i] = []
+var exit_trigger := Rect2i()
+var world_size := Vector2.ZERO
+var map_definition: Dictionary = {}
+var debug_boundaries := false
 enum Mode { TITLE, EXPLORE, DIALOGUE, MENU, BATTLE, COMPLETE }
 
 var mode: Mode = Mode.TITLE
@@ -65,6 +67,9 @@ var notice_seconds := 0.0
 
 func _ready() -> void:
 	Controls.setup()
+	if not _load_map_definition():
+		get_tree().quit(1)
+		return
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	font = SystemFont.new()
 	font.font_names = PackedStringArray(["Microsoft YaHei", "SimHei", "Noto Sans CJK SC", "sans-serif"])
@@ -74,6 +79,37 @@ func _ready() -> void:
 	_update_camera()
 	_refresh_ui()
 	queue_redraw()
+
+
+func _load_map_definition() -> bool:
+	map_definition = DataContract.read("res://data/maps/castle-demo.json")
+	if map_definition.is_empty() or int(map_definition.get("cell_size",0)) != GRID:
+		push_error("Castle map requires art-spec v1 grid")
+		return false
+	world_size = Vector2(DataContract.cell(map_definition["world_size"]))
+	SPAWN = DataContract.cell(map_definition["spawn"])
+	player_cell = SPAWN
+	var south_exit: Dictionary = map_definition["exits"][0]
+	EXIT = DataContract.cell(south_exit["cell"])
+	exit_trigger = DataContract.rectangle(south_exit["trigger_rect"])
+	for value in map_definition["walk_regions"]:
+		WALK_REGIONS.append(DataContract.rectangle(value))
+	for value in map_definition["blocked_regions"]:
+		blocked_regions.append(DataContract.rectangle(value))
+	for value in map_definition["interior_regions"]:
+		interior_regions.append(DataContract.rectangle(value))
+	for value in map_definition["actors"]:
+		var actor: Dictionary = value.duplicate(true)
+		actor["cell"] = DataContract.cell(value["cell"])
+		NPCS.append(actor)
+	return true
+
+
+func _inside_interior(cell: Vector2i) -> bool:
+	for region in interior_regions:
+		if region.has_point(cell):
+			return true
+	return false
 
 
 func _load_assets() -> void:
@@ -370,6 +406,11 @@ func _accept_quest() -> void:
 
 
 func _is_walkable(cell: Vector2i) -> bool:
+	if cell.x < 0 or cell.y < 0 or cell.x * GRID >= world_size.x or cell.y * GRID >= world_size.y:
+		return false
+	for region in blocked_regions:
+		if region.has_point(cell):
+			return false
 	var allowed := false
 	for region in WALK_REGIONS:
 		if region.has_point(cell):
@@ -399,7 +440,7 @@ func _try_step(direction_value: Vector2i) -> bool:
 
 
 func _arrival() -> void:
-	if player_cell.y >= EXIT.y and absi(player_cell.x - EXIT.x) <= 2:
+	if exit_trigger.has_point(player_cell):
 		if quest_accepted:
 			_show_dialogue(["南侧道路\n敌人的侦察兵正在逼近。伙伴已经集结，准备迎战！"], _start_battle)
 		else:
@@ -414,10 +455,9 @@ func _feet(cell: Vector2i) -> Vector2:
 
 
 func _update_camera() -> void:
-	var world_size := Vector2(960, 704)
 	camera = draw_position - Vector2(408, 260) / ZOOM
-	camera.x = clampf(camera.x, 0, world_size.x - SCREEN.x / ZOOM)
-	camera.y = clampf(camera.y, 0, world_size.y - 472.0 / ZOOM)
+	camera.x = clampf(camera.x, 0, maxf(0, world_size.x - SCREEN.x / ZOOM))
+	camera.y = clampf(camera.y, 0, maxf(0, world_size.y - 472.0 / ZOOM))
 
 
 func _physics_process(delta: float) -> void:
@@ -447,6 +487,11 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("demo_debug") and mode != Mode.BATTLE:
+		debug_boundaries = not debug_boundaries
+		get_viewport().set_input_as_handled()
+		queue_redraw()
+		return
 	if mode == Mode.BATTLE:
 		return
 	var direction_value: Vector2i = Controls.direction(event)
@@ -617,7 +662,8 @@ func _frame_index() -> int:
 		base = 6
 	elif facing == Vector2i.RIGHT:
 		base = 9
-	return base + (int(walk_clock / 0.12) % 3 if move_remaining > 0 else 0)
+	var frame_seconds: float = pack.get("sprite_spec",{}).get("frame_seconds",0.12)
+	return base + (int(walk_clock / frame_seconds) % 3 if move_remaining > 0 else 0)
 
 
 func _draw_sprite(name: String, feet: Vector2, index: int) -> void:
@@ -644,12 +690,12 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, SCREEN), Color("0c1724"))
 	if bg0:
 		draw_set_transform(Vector2(0, 48) - camera * ZOOM, 0, Vector2(ZOOM, ZOOM))
-		var inside := Rect2i(25, 10, 12, 12).has_point(player_cell)
+		var inside := _inside_interior(player_cell)
 		var background: Texture2D = exterior if painted and not inside else bg0
-		draw_texture_rect(background, Rect2(Vector2.ZERO, Vector2(pack["scene"]["width"],pack["scene"]["height"])), false)
+		draw_texture_rect(background, Rect2(Vector2.ZERO, world_size), false)
 		var actors: Array[Dictionary] = []
 		for npc in NPCS:
-			if painted and npc["id"] == "mentor" and not inside:
+			if painted and npc.get("interior_only",false) and not inside:
 				continue
 			actors.append({"sprite": npc["sprite"], "feet": _feet(npc["cell"]), "frame": 0, "npc": npc})
 		actors.append({"sprite": "hero", "feet": draw_position, "frame": _frame_index()})
@@ -658,8 +704,29 @@ func _draw() -> void:
 			_draw_sprite(actor["sprite"], actor["feet"], actor["frame"])
 			if actor.has("npc") and actor["npc"]["id"] == "mentor" and not quest_accepted:
 				draw_string(font, actor["feet"] + Vector2(-3, -36), "!", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("ffe07b"))
-		if roof and not Rect2i(25, 10, 12, 12).has_point(player_cell):
+		if roof and not inside:
 			draw_texture(roof, Vector2.ZERO)
+		if debug_boundaries:
+			_draw_boundary_overlay()
 		draw_set_transform(Vector2.ZERO)
 	if mode == Mode.TITLE or mode == Mode.COMPLETE:
 		draw_rect(Rect2(Vector2.ZERO, SCREEN), Color(0.02, 0.06, 0.1, 0.6))
+	if debug_boundaries:
+		draw_rect(Rect2(0,48,816,25),Color(0.02,0.08,0.1,0.9))
+		draw_string(font,Vector2(12,65),"F3  GREEN: walk  RED: blocked  BLUE: interior  GOLD: event",HORIZONTAL_ALIGNMENT_LEFT,-1,13,Color.WHITE)
+
+func _draw_boundary_overlay() -> void:
+	for y in int(world_size.y / GRID):
+		for x in int(world_size.x / GRID):
+			var cell := Vector2i(x,y)
+			var rectangle := Rect2(Vector2(cell*GRID),Vector2(GRID,GRID))
+			draw_rect(rectangle,Color(0.1,0.9,0.4,0.14) if _is_walkable(cell) else Color(1,0.12,0.1,0.14))
+			draw_rect(rectangle,Color(0,0,0,0.15),false,0.35)
+	for region in interior_regions:
+		draw_rect(Rect2(Vector2(region.position*GRID),Vector2(region.size*GRID)),Color("58b8ff"),false,1)
+	draw_rect(Rect2(Vector2(exit_trigger.position*GRID),Vector2(exit_trigger.size*GRID)),Color("ffce66"),false,2)
+	for marker in map_definition.get("landmarks",[]):
+		var rectangle := DataContract.rectangle(marker["world_rect"])
+		draw_rect(Rect2(rectangle),Color("ff97ed"),false,1)
+	for actor in NPCS:
+		draw_string(font,_feet(actor["cell"])+Vector2(-12,-36),actor["id"],HORIZONTAL_ALIGNMENT_LEFT,-1,8,Color.WHITE)

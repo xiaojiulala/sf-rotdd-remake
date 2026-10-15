@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "rotdd.demo.art.v1",
+  "scope": "current castle and south-road demo; provisional project baseline",
+  "style": {
+    "medium": "Japanese 2D ink and gouache",
+    "proportions": "compact approximately three heads tall",
+    "palette": [
+      "warm limestone",
+      "ochre paths",
+      "sage green",
+      "navy and brushed gold"
+    ],
+    "review": "human_visual_review_required"
+  },
+  "sprite": {
+    "atlas_columns": 3,
+    "atlas_rows": 4,
+    "direction_order": [
+      "down",
+      "up",
+      "left",
+      "right"
+    ],
+    "pose_order": [
+      "idle",
+      "step_a",
+      "step_b"
+    ],
+    "frame_size": [
+      256,
+      256
+    ],
+    "anchor": [
+      128,
+      244
+    ],
+    "max_visible_size": [
+      236,
+      224
+    ],
+    "alpha_threshold": 0.12,
+    "frame_seconds": 0.12,
+    "exploration_world_scale": 0.14,
+    "battle_draw_size": [
+      48,
+      48
+    ],
+    "battle_draw_offset": [
+      -24,
+      -27
+    ]
+  },
+  "coordinates": {
+    "origin": "top_left",
+    "x_positive": "right",
+    "y_positive": "down",
+    "rectangles": "[x,y,width,height], right and bottom exclusive",
+    "exploration_cell_size": 16,
+    "position": "feet at center of logical cell",
+    "world_and_image_pixels": "independent; explicitly scale art to logical world size"
+  },
+  "review_states": [
+    "draft",
+    "generated",
+    "technical_pass",
+    "visual_pending",
+    "integration_pending",
+    "accepted",
+    "rejected"
+  ],
+  "acceptance": {
+    "technical": "files, alpha, layout, anchors, hashes and references pass",
+    "visual": "style, silhouette, frame consistency and landmark alignment reviewed",
+    "integration": "movement, entrance, collision, occlusion and event route verified",
+    "accepted_requires": [
+      "technical",
+      "visual",
+      "integration"
+    ]
+  }
+}

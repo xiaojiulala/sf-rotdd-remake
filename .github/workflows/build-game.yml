@@ -7,12 +7,17 @@ on:
     paths:
       - "game/**"
       - "tools/prepare_demo_assets.py"
+      - "tools/validate_art.py"
+      - "tools/templates/art-review.html"
+      - "tests/**"
       - "tools/extract_rotdd.py"
       - "tools/assemble_rotdd.py"
       - "tools/rotdd_compression.py"
       - "tools/requirements*.txt"
       - "art/portraits/**"
       - "art/hd-demo/**"
+      - "art/asset-registry.json"
+      - "docs/art-pipeline/**"
       - ".github/workflows/build-game.yml"
 
 permissions:
@@ -42,6 +47,11 @@ jobs:
           mkdir -p rom
           gh release download rom --repo "$REPOSITORY" -p sf_rotdd.gba -D rom
           python tools/prepare_demo_assets.py rom/sf_rotdd.gba
+
+      - name: Check source art contracts and map rules
+        run: |
+          python tools/validate_art.py
+          python -m unittest discover -s tests
 
       - name: Cache Godot
         id: cache-godot
@@ -75,6 +85,9 @@ jobs:
           ~/godot/godot --headless --path game --script res://tests/prepare_hd_assets.gd 2>&1 | tee hd-assets.log
           if grep -E "SCRIPT ERROR|^ERROR:" hd-assets.log; then exit 1; fi
           grep -q "HD_ASSET_PACK: PASSED" hd-assets.log
+
+      - name: Validate normalized frames and package art handoff
+        run: python tools/validate_art.py --require-generated --handoff build/art-handoff.zip
 
       - name: Import project
         run: |
@@ -121,6 +134,7 @@ jobs:
             export.log
             chapter-integration.log
             hd-assets.log
+            out/art-validation.json
           if-no-files-found: warn
 
       - name: Package
@@ -140,3 +154,8 @@ jobs:
         with:
           name: sf_rotdd_hd_demo_windows
           path: build/windows
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: art-handoff-demo-v1
+          path: build/art-handoff.zip

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>试玩素材与地图验收</title>
+<style>
+:root{color-scheme:dark;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;background:#101d23;color:#eee6d4}body{margin:24px auto;max-width:1480px;padding:0 20px}h1{font-size:26px;margin-bottom:4px}h2{font-size:19px;color:#e7c584}p{color:#bac7cc}button,select{font:inherit;background:#233b43;color:#f4ead6;border:1px solid #6b796a;border-radius:5px;padding:6px 12px;cursor:pointer}button:hover{background:#35525b}.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:12px 0}.status{padding:9px 14px;background:#243c36;border-left:3px solid #c5aa72}.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);gap:24px}.map{position:relative;width:100%;line-height:0;background:#151515}.map img{width:100%;aspect-ratio:960/704;display:block}.map svg{position:absolute;inset:0;width:100%;height:100%}.notes{padding-left:20px;color:#d9bf8d}.cards{display:flex;gap:8px;flex-wrap:wrap}.cards button{font-size:12px;padding:4px 8px}#preview{max-height:470px;max-width:100%;display:block;margin:14px auto;background:repeating-conic-gradient(#293a40 0 25%,#1e2b31 0 50%) 0/20px 20px}code{word-break:break-all;color:#b7dfd4}small{color:#aabac1}.legend span{display:inline-block;padding:2px 7px;border:1px solid;margin-right:6px}footer{margin:24px 0;color:#aabac1}@media(max-width:900px){.layout{grid-template-columns:1fr}}
+</style>
+<h1>当前 Demo · 素材与地图验收</h1>
+<p>离线交接样板。图片规格、路线连通性由工具检查；画风、动画自然程度和墙体贴合需要人工验收。</p>
+<div class="status" id="summary"></div>
+<div class="layout"><section><h2>城堡边界叠加</h2>
+<div class="bar"><select id="view"><option value="exterior">室外</option><option value="interior">室内剖面</option></select><label><input type="checkbox" id="overlay" checked>显示规则层</label><label><input type="checkbox" id="grid">16 单位网格</label></div>
+<div class="legend"><span style="color:#5fe296">通行</span><span style="color:#ff7979">阻挡</span><span style="color:#72bdff">室内</span><span style="color:#ffd374">事件</span><span style="color:#f399ea">门口参考框</span></div>
+<div class="map"><img id="map" alt="高清城堡地图"><svg id="rules" viewBox="0 0 960 704" aria-label="地图通行、碰撞及事件边界"></svg></div>
+<p id="metrics"></p><ul class="notes" id="notes"></ul>
+</section><section><h2>素材台账</h2><div class="cards" id="assets"></div><img id="preview" alt="选中的素材源图"><div id="detail"></div>
+<h2>验收顺序</h2><ol><li>检查造型、比例、颜色和朝向。</li><li>在地图叠加层中检查门口和墙体。</li><li>进入游戏，按 F3，沿任务路线实际行走。</li><li>确认遮挡、触发范围和读档位置。</li><li>分别更新视觉、接入验收记录；技术通过不代表全部通过。</li></ol>
+</section></div><footer>当前只覆盖这一段 Demo，尚未完成全游戏素材清点。地图碰撞为演示编排；逐物件遮挡仍待制作。</footer>
+<script>
+const data=__ART_REVIEW_DATA__;
+const map=data.castle, registry=data.registry.assets, prefix=data.asset_prefix;
+const $=id=>document.getElementById(id), ns="http://www.w3.org/2000/svg";
+function shape(tag,attrs,text){const el=document.createElementNS(ns,tag);for(const [k,v]of Object.entries(attrs))el.setAttribute(k,v);if(text)el.textContent=text;$('rules').append(el);return el}
+function rect(r,color,opacity,scale=16){shape('rect',{x:r[0]*scale,y:r[1]*scale,width:r[2]*scale,height:r[3]*scale,fill:color,'fill-opacity':opacity,stroke:color,'stroke-width':1})}
+function render(){const entry=registry.find(a=>a.id===map.art[$('view').value]);$('map').src=prefix+entry.source;$('rules').replaceChildren();if(!$('overlay').checked)return;rect([0,0,...map.world_size],'#ff6161',.09,1);map.walk_regions.forEach(r=>rect(r,'#42e990',.19));map.blocked_regions.forEach(r=>rect(r,'#ff4343',.35));map.interior_regions.forEach(r=>rect(r,'#70bbff',.04));map.exits.forEach(e=>rect(e.trigger_rect,'#ffd05d',.25));map.landmarks.forEach(m=>rect(m.world_rect,'#f399ea',.07,1));for(const actor of map.actors){const [x,y]=actor.cell.map(v=>v*16+8);shape('circle',{cx:x,cy:y,r:6,fill:'#e35959',stroke:'white'});shape('text',{x:x+8,y:y-8,fill:'white',stroke:'#152d31','stroke-width':2,'paint-order':'stroke','font-size':12},actor.id)}const [sx,sy]=map.spawn.map(v=>v*16+8);shape('circle',{cx:sx,cy:sy,r:5,fill:'white',stroke:'#17242b'});if($('grid').checked){for(let x=0;x<=960;x+=16)shape('line',{x1:x,x2:x,y1:0,y2:704,stroke:'#142c32','stroke-opacity':.3,'stroke-width':.5});for(let y=0;y<=704;y+=16)shape('line',{x1:0,x2:960,y1:y,y2:y,stroke:'#142c32','stroke-opacity':.3,'stroke-width':.5})}}
+function select(asset){$('preview').src=prefix+asset.source;$('detail').replaceChildren();for(const text of [asset.id,asset.source,`版本 ${asset.revision} · ${asset.image_size.join(' × ')} · ${asset.image_mode}`,`视觉：${asset.review.visual}；接入：${asset.review.integration}`]){const p=document.createElement('p');p.textContent=text;$('detail').append(p)}}
+for(const asset of registry){const button=document.createElement('button');button.textContent=asset.id;button.onclick=()=>select(asset);$('assets').append(button)}
+const result=data.report.maps.find(m=>m.id===map.id);$('summary').textContent=`规格检查：${data.report.technical}；生成成品已检查：${data.report.generated_checked}。视觉与接入验收仍待确认。`;$('metrics').textContent=`通行格 ${result.walkable_cells}；从出生点可到达 ${result.reachable_cells}。坐标原点为左上角，矩形右边和下边不包含在内。`;for(const text of map.review_notes){const item=document.createElement('li');item.textContent=text;$('notes').append(item)}
+for(const id of ['view','overlay','grid'])$(id).onchange=render;render();select(registry[0]);
+</script></html>

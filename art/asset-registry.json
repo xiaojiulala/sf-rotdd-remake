@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "spec": "game/data/art-spec.json",
+  "scope": "current_demo_only",
+  "coverage": {
+    "whole_game": "not_inventoried",
+    "current_demo": "registered; visual acceptance pending"
+  },
+  "assets": [
+    {
+      "id": "chr.hero.walk",
+      "kind": "character",
+      "revision": 1,
+      "source": "art/hd-demo/hero-sheet.png",
+      "sha256": "e0feea35c60b6768753d83b4ddfd9926be411e303e6a13fb77ddca2bf88fbba5",
+      "image_size": [
+        1086,
+        1448
+      ],
+      "image_mode": "RGBA",
+      "review": {
+        "technical": "pending_validation",
+        "visual": "pending",
+        "integration": "pending"
+      },
+      "identity_status": "demo_design_unverified",
+      "runtime_key": "hero",
+      "spec_id": "rotdd.demo.art.v1",
+      "atlas": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "chr.knight.walk",
+      "kind": "character",
+      "revision": 1,
+      "source": "art/hd-demo/knight-sheet.png",
+      "sha256": "b1289dc35fbbb9d6bc84bf8531292cd8c1c6e925a5e8a717f25d7a060b5441e6",
+      "image_size": [
+        1086,
+        1448
+      ],
+      "image_mode": "RGBA",
+      "review": {
+        "technical": "pending_validation",
+        "visual": "pending",
+        "integration": "pending"
+      },
+      "identity_status": "demo_design_unverified",
+      "runtime_key": "knight",
+      "spec_id": "rotdd.demo.art.v1",
+      "atlas": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "chr.archer.walk",
+      "kind": "character",
+      "revision": 1,
+      "source": "art/hd-demo/archer-sheet.png",
+      "sha256": "e8a98492ad0c785df5f04bea7f78ddf8d886d28e7c80b022ac43939800483036",
+      "image_size": [
+        1086,
+        1448
+      ],
+      "image_mode": "RGBA",
+      "review": {
+        "technical": "pending_validation",
+        "visual": "pending",
+        "integration": "pending"
+      },
+      "identity_status": "demo_design_unverified",
+      "runtime_key": "archer",
+      "spec_id": "rotdd.demo.art.v1",
+      "atlas": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "chr.mentor.walk",
+      "kind": "character",
+      "revision": 1,
+      "source": "art/hd-demo/mentor-sheet.png",
+      "sha256": "58ecbfa9c20c9e68af27eebdef327f2e06ac9f9cd667718d437d5785758de001",
+      "image_size": [
+        1086,
+        1448
+      ],
+      "image_mode": "RGBA",
+      "review": {
+        "technical": "pending_validation",
+        "visual": "pending",
+        "integration": "pending"
+      },
+      "identity_status": "demo_design_unverified",
+      "runtime_key": "mentor",
+      "spec_id": "rotdd.demo.art.v1",
+      "atlas": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "chr.guard.walk",
+      "kind": "character",
+      "revision": 1,
+      "source": "art/hd-demo/guard-sheet.png",
+      "sha256": "6e712662f1bcf1f0612655ed661270d355134be6b61fe8adc6f7bbd4cc6ed497",
+      "image_size": [
+        1086,
+        1448
+      ],
+      "image_mode": "RGBA",
+      "review": {
+        "technical": "pending_validation",
+        "visual": "pending",
+        "integration": "pending"
+      },
+      "identity_status": "demo_design_unverified",
+      "runtime_key": "guard",
+      "spec_id": "rotdd.demo.art.v1",
+      "atlas": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "chr.enemy.walk",
+      "kind": "character",
+      "revision": 1,
+      "source": "art/hd-demo/enemy-sheet.png",
+      "sha256": "ee031bd22f3fc01cd367f0ac7ae1a4fe64d32725c54e36a7b2e0c9519e44ab97",
+      "image_size": [
+        1086,
+        1448
+      ],
+      "image_mode": "RGBA",
+      "review": {
+        "technical": "pending_validation",
+        "visual": "pending",
+        "integration": "pending"
+      },
+      "identity_status": "demo_design_unverified",
+      "runtime_key": "enemy",
+      "spec_id": "rotdd.demo.art.v1",
+      "atlas": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "chr.dwarf.walk",
+      "kind": "character",
+      "revision": 1,
+      "source": "art/hd-demo/dwarf-sheet.png",
+      "sha256": "63e3f0ebc0420d574d198f8ed112431f933644a6640234928621661379f8b9fa",
+      "image_size": [
+        1086,
+        1448
+      ],
+      "image_mode": "RGBA",
+      "review": {
+        "technical": "pending_validation",
+        "visual": "pending",
+        "integration": "pending"
+      },
+      "identity_status": "demo_design_unverified",
+      "runtime_key": "dwarf",
+      "spec_id": "rotdd.demo.art.v1",
+      "atlas": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "chr.dark_knight.walk",
+      "kind": "character",
+      "revision": 1,
+      "source": "art/hd-demo/dark_knight-sheet.png",
+      "sha256": "ef0ee8c4172e8542c2395375b3ea6c2eb34caec12709e9118a489a74497acde7",
+      "image_size": [
+        1086,
+        1448
+      ],
+      "image_mode": "RGBA",
+      "review": {
+        "technical": "pending_validation",
+        "visual": "pending",
+        "integration": "pending"
+      },
+      "identity_status": "demo_design_unverified",
+      "runtime_key": "dark_knight",
+      "spec_id": "rotdd.demo.art.v1",
+      "atlas": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "map.castle.interior",
+      "kind": "map",
+      "revision": 1,
+      "source": "art/hd-demo/castle-interior.png",
+      "sha256": "d110f9c5abfa3f6f65807e172aebcb83598b9ce7542e7404db3d283abf72ec12",
+      "image_size": [
+        1465,
+        1073
+      ],
+      "image_mode": "RGB",
+      "review": {
+        "technical": "pending_validation",
+        "visual": "pending",
+        "integration": "pending"
+      },
+      "identity_status": "demo_design_unverified",
+      "map_id": "map.castle.demo",
+      "logical_size": [
+        960,
+        704
+      ],
+      "alignment_status": "pending_landmark_review"
+    },
+    {
+      "id": "map.castle.exterior",
+      "kind": "map",
+      "revision": 1,
+      "source": "art/hd-demo/castle-exterior.png",
+      "sha256": "cc0629184ca8ce956d2c84bba8130dab3e633cdc1a155183cc261275cc456441",
+      "image_size": [
+        1466,
+        1073
+      ],
+      "image_mode": "RGB",
+      "review": {
+        "technical": "pending_validation",
+        "visual": "pending",
+        "integration": "pending"
+      },
+      "identity_status": "demo_design_unverified",
+      "map_id": "map.castle.demo",
+      "logical_size": [
+        960,
+        704
+      ],
+      "alignment_status": "pending_landmark_review"
+    },
+    {
+      "id": "terrain.demo.atlas",
+      "kind": "terrain",
+      "revision": 1,
+      "source": "art/hd-demo/terrain-atlas.png",
+      "sha256": "0b28c18083ea21771c5f7c0972189381a090da0c16551a13b09858b588c0b06f",
+      "image_size": [
+        1536,
+        1024
+      ],
+      "image_mode": "RGB",
+      "review": {
+        "technical": "pending_validation",
+        "visual": "pending",
+        "integration": "pending"
+      },
+      "identity_status": "demo_design_unverified",
+      "atlas": [
+        3,
+        2
+      ],
+      "tile_order": [
+        "grass",
+        "forest",
+        "hill",
+        "water",
+        "mountain",
+        "grass_variant"
+      ]
+    },
+    {
+      "id": "portrait.hero",
+      "kind": "portrait",
+      "revision": 1,
+      "source": "art/portraits/0057DBF8-v1.png",
+      "sha256": "0750b13ad8b841efc9658a5fe977ca1b4338719ee8cbf879f8710b0ff759c1ce",
+      "image_size": [
+        1254,
+        1254
+      ],
+      "image_mode": "RGBA",
+      "review": {
+        "technical": "pending_validation",
+        "visual": "pending",
+        "integration": "pending"
+      },
+      "identity_status": "demo_design_unverified",
+      "atlas": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "portrait.castle.cast",
+      "kind": "portrait",
+      "revision": 1,
+      "source": "art/hd-demo/portraits.png",
+      "sha256": "d6b3d0e568e1745975a7c1d60a8552e7c2c97257504d38f1efa6ee3ae6317b1f",
+      "image_size": [
+        2172,
+        724
+      ],
+      "image_mode": "RGBA",
+      "review": {
+        "technical": "pending_validation",
+        "visual": "pending",
+        "integration": "pending"
+      },
+      "identity_status": "demo_design_unverified",
+      "atlas": [
+        3,
+        1
+      ],
+      "portrait_order": [
+        "mentor",
+        "knight",
+        "guard"
+      ]
+    },
+    {
+      "id": "concept.south-road",
+      "kind": "concept",
+      "revision": 1,
+      "source": "art/hd-demo/battle-ground.png",
+      "sha256": "a9cf3524319f62fbec888308382600da65c6417eab87fe47d8d6c585295e0ab4",
+      "image_size": [
+        1536,
+        1024
+      ],
+      "image_mode": "RGB",
+      "review": {
+        "technical": "pending_validation",
+        "visual": "pending",
+        "integration": "pending"
+      },
+      "identity_status": "demo_design_unverified",
+      "usage": "reference_only",
+      "rejection_reason": "terrain placement drift; not used in game"
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "id": "map.south-road.demo",
+  "kind": "battle",
+  "grid_size": [
+    12,
+    10
+  ],
+  "render_cell_size": 48,
+  "layout": [
+    "..f.....mm..",
+    "..f..h...m..",
+    "......ff....",
+    ".ww....f..h.",
+    ".ww.........",
+    "....h...ww..",
+    "..ff....ww..",
+    "........f...",
+    ".m...h....f.",
+    "mm.........."
+  ],
+  "legend": {
+    ".": {
+      "terrain": "grass",
+      "atlas_index": 0,
+      "movement_cost": 1,
+      "defense": 0
+    },
+    "f": {
+      "terrain": "forest",
+      "atlas_index": 1,
+      "movement_cost": 2,
+      "defense": 1
+    },
+    "h": {
+      "terrain": "hill",
+      "atlas_index": 2,
+      "movement_cost": 2,
+      "defense": 2
+    },
+    "w": {
+      "terrain": "water",
+      "atlas_index": 3,
+      "movement_cost": 99,
+      "defense": 0
+    },
+    "m": {
+      "terrain": "mountain",
+      "atlas_index": 4,
+      "movement_cost": 99,
+      "defense": 0
+    }
+  },
+  "art_asset_id": "terrain.demo.atlas",
+  "units": [
+    {
+      "id": "max",
+      "name": "麦克斯",
+      "job": "剑士",
+      "sprite_key": "max",
+      "team": 0,
+      "hp": 20,
+      "attack": 9,
+      "defense": 4,
+      "movement": 5,
+      "range": [
+        1,
+        1
+      ],
+      "cell": [
+        2,
+        8
+      ]
+    },
+    {
+      "id": "ken",
+      "name": "肯",
+      "job": "骑士",
+      "sprite_key": "ken",
+      "team": 0,
+      "hp": 22,
+      "attack": 8,
+      "defense": 6,
+      "movement": 6,
+      "range": [
+        1,
+        1
+      ],
+      "cell": [
+        1,
+        7
+      ]
+    },
+    {
+      "id": "hans",
+      "name": "汉斯",
+      "job": "弓箭手",
+      "sprite_key": "hans",
+      "team": 0,
+      "hp": 15,
+      "attack": 7,
+      "defense": 3,
+      "movement": 4,
+      "range": [
+        2,
+        2
+      ],
+      "cell": [
+        3,
+        7
+      ]
+    },
+    {
+      "id": "goblin_a",
+      "name": "哥布林",
+      "job": "步兵",
+      "sprite_key": "goblin",
+      "team": 1,
+      "hp": 12,
+      "attack": 7,
+      "defense": 2,
+      "movement": 4,
+      "range": [
+        1,
+        1
+      ],
+      "cell": [
+        8,
+        2
+      ]
+    },
+    {
+      "id": "goblin_b",
+      "name": "哥布林",
+      "job": "步兵",
+      "sprite_key": "goblin",
+      "team": 1,
+      "hp": 12,
+      "attack": 7,
+      "defense": 2,
+      "movement": 4,
+      "range": [
+        1,
+        1
+      ],
+      "cell": [
+        10,
+        1
+      ]
+    },
+    {
+      "id": "dwarf",
+      "name": "黑暗矮人",
+      "job": "斧兵",
+      "sprite_key": "dwarf",
+      "team": 1,
+      "hp": 16,
+      "attack": 8,
+      "defense": 4,
+      "movement": 3,
+      "range": [
+        1,
+        1
+      ],
+      "cell": [
+        10,
+        3
+      ]
+    },
+    {
+      "id": "dark_knight",
+      "name": "暗黑骑士",
+      "job": "骑士",
+      "sprite_key": "dark_knight",
+      "team": 1,
+      "hp": 20,
+      "attack": 9,
+      "defense": 5,
+      "movement": 5,
+      "range": [
+        1,
+        1
+      ],
+      "cell": [
+        11,
+        0
+      ]
+    }
+  ],
+  "sprite_bindings": {
+    "max": "hero",
+    "ken": "knight",
+    "hans": "archer",
+    "goblin": "enemy",
+    "dwarf": "dwarf",
+    "dark_knight": "dark_knight"
+  },
+  "provenance": {
+    "layout": "demo_authored",
+    "rules": "demo_authored",
+    "visual_alignment": "assembled_from_authoritative_layout"
+  }
+}
