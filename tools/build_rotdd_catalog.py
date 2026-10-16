@@ -5,24 +5,25 @@ from collections import Counter
 import json
 from pathlib import Path
 import shutil
+from functools import lru_cache
+
+try:
+    from .classify_original_assets import classify
+except ImportError:
+    from classify_original_assets import classify
+
+
+@lru_cache(maxsize=1)
+def classification_policy():
+    path = Path(__file__).resolve().parents[1] / "art/library/classification-rules.json"
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def category(record):
-    offset = record["rom_offset"]
-    sprite = record.get("sprite")
-    if sprite is None:
-        return "图块", "resource_structure"
-    # These groups were visually reviewed in the extracted contact sheets.
-    if 0x57DBF8 <= offset < 0x5A0000:
-        return "头像", "visual_range_review"
-    if 0x551000 <= offset < 0x57DBF8:
-        return "武器和效果", "visual_range_review"
-    canvas = sprite.get("canvas", {})
-    if canvas.get("width", 999) <= 64 and canvas.get("height", 999) <= 80 and record["tag"] == "CHAR":
-        return "地图角色候选", "dimension_heuristic"
-    if canvas.get("width", 0) >= 80 and canvas.get("height", 0) >= 80 and len(sprite["forms"]) > 1:
-        return "战斗图形候选", "dimension_heuristic"
-    return "其他图形", "unclassified"
+    policy = classification_policy()
+    category_id, confidence, _ = classify(record,policy)
+    names = {entry["id"]:entry["name"] for entry in policy["categories"]}
+    return names[category_id], confidence
 
 
 def main():
@@ -40,8 +41,8 @@ def main():
         kind, confidence = category(record)
         label = labels.get(key, {})
         sprite = record["sprite"]
-        entries.append({"id": key, "name": label.get("name", key), "category": label.get("category", kind),
-                        "category_source": "manual" if label else confidence,
+        entries.append({"id": key, "name": label.get("name", key), "category": kind,
+                        "category_source": confidence,
                         "evidence": label.get("evidence", "候选分类或外观分组，正式名称待核实"),
                         "image": record["directory"] + "/forms/form_0000.png",
                         "directory": record["directory"] + "/forms", "form_count": record["rendered_forms"],
@@ -59,7 +60,7 @@ def main():
             key = f"scene_{scene['scene_id']:03d}"
             label = labels.get(key, {})
             entries.append({"id": key, "name": label.get("name", f"场景 {scene['scene_id']:03d}"),
-                            "category": "场景", "category_source": "ROM_selector",
+                            "category": "重建地图背景", "category_source": "ROM_selector",
                             "evidence": label.get("evidence", "选择器中的真实图块/色板/布局引用；静态背景"),
                             "image": scene["image"], "pixel_art": True, "form_count": 0,
                             "canvas": {"width": scene["width"], "height": scene["height"]},

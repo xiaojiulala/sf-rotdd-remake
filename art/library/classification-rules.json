@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "review_scope": "First-frame contact sheets sprites_00.png through sprites_07.png inspected; identities and complete animation semantics remain unverified.",
+  "categories": [
+    {
+      "id": "map_actor",
+      "name": "地图人物／生物"
+    },
+    {
+      "id": "battle_actor",
+      "name": "战斗人物／生物"
+    },
+    {
+      "id": "portrait",
+      "name": "人物头像"
+    },
+    {
+      "id": "weapon_sprite",
+      "name": "武器独立图形"
+    },
+    {
+      "id": "item_icon",
+      "name": "道具／装备图标"
+    },
+    {
+      "id": "card_art",
+      "name": "卡牌插画"
+    },
+    {
+      "id": "mini_map",
+      "name": "地图缩略图／示意图"
+    },
+    {
+      "id": "battle_ground",
+      "name": "战斗地面"
+    },
+    {
+      "id": "map_object",
+      "name": "地图物件／装饰"
+    },
+    {
+      "id": "effect",
+      "name": "效果／召唤图形"
+    },
+    {
+      "id": "ui",
+      "name": "界面／标识"
+    },
+    {
+      "id": "illustration_candidate",
+      "name": "剧情插画候选"
+    },
+    {
+      "id": "unclassified_sprite",
+      "name": "其他／特殊图形待确认"
+    },
+    {
+      "id": "map_layout",
+      "name": "地图布局数据"
+    },
+    {
+      "id": "map_attributes",
+      "name": "地图属性数据（含义待确认）"
+    },
+    {
+      "id": "unparsed_graphics",
+      "name": "未解释图形块"
+    },
+    {
+      "id": "scene_background",
+      "name": "重建地图背景"
+    },
+    {
+      "id": "scene_partial",
+      "name": "场景增量更新"
+    },
+    {
+      "id": "scene_no_load",
+      "name": "未加载基础背景的场景入口"
+    },
+    {
+      "id": "map_tile_bank",
+      "name": "场景引用图块库"
+    },
+    {
+      "id": "map_palette",
+      "name": "场景引用色板"
+    }
+  ],
+  "ranges": [
+    {
+      "category": "map_actor",
+      "start": "0x1FC57C",
+      "end_exclusive": "0x2F2794",
+      "evidence": "reviewed_contact_sheet_range"
+    },
+    {
+      "category": "weapon_sprite",
+      "start": "0x54A774",
+      "end_exclusive": "0x57DBF8",
+      "evidence": "reviewed_contact_sheet_range"
+    },
+    {
+      "category": "portrait",
+      "start": "0x57DBF8",
+      "end_exclusive": "0x59F72C",
+      "evidence": "reviewed_contact_sheet_range"
+    },
+    {
+      "category": "battle_ground",
+      "start": "0x32DC30",
+      "end_exclusive": "0x3349BD",
+      "evidence": "reviewed_contact_sheet_range"
+    },
+    {
+      "category": "battle_actor",
+      "start": "0x406EA4",
+      "end_exclusive": "0x54A774",
+      "evidence": "reviewed_contact_sheet_range"
+    },
+    {
+      "category": "map_object",
+      "start": "0x2F426C",
+      "end_exclusive": "0x2FF7F4",
+      "evidence": "reviewed_contact_sheet_range"
+    },
+    {
+      "category": "effect",
+      "start": "0x300E5C",
+      "end_exclusive": "0x30A5C0",
+      "evidence": "reviewed_contact_sheet_range"
+    },
+    {
+      "category": "effect",
+      "start": "0x30B320",
+      "end_exclusive": "0x311A1C",
+      "evidence": "reviewed_contact_sheet_range"
+    },
+    {
+      "category": "ui",
+      "start": "0x59F72C",
+      "end_exclusive": "0x5B98F8",
+      "evidence": "reviewed_contact_sheet_range"
+    },
+    {
+      "category": "item_icon",
+      "start": "0x5B98F8",
+      "end_exclusive": "0x5C812C",
+      "evidence": "reviewed_contact_sheet_range"
+    },
+    {
+      "category": "effect",
+      "start": "0x5C812C",
+      "end_exclusive": "0x637370",
+      "evidence": "reviewed_contact_sheet_range"
+    },
+    {
+      "category": "mini_map",
+      "start": "0x637370",
+      "end_exclusive": "0x648DB0",
+      "evidence": "reviewed_contact_sheet_range"
+    },
+    {
+      "category": "card_art",
+      "start": "0x64A154",
+      "end_exclusive": "0x6D7DD0",
+      "evidence": "reviewed_contact_sheet_range"
+    }
+  ],
+  "overrides": {
+    "001F8FF4_CHAR": {
+      "category": "ui",
+      "label": "版权／制作标识",
+      "evidence": "reviewed_contact_sheet_first_frame"
+    },
+    "001FB2EC_CHAR": {
+      "category": "ui",
+      "label": "渐变界面块",
+      "evidence": "reviewed_contact_sheet_first_frame"
+    },
+    "002F2794_CHAR": {
+      "category": "effect",
+      "label": "碎散效果候选",
+      "evidence": "reviewed_contact_sheet_first_frame"
+    },
+    "002F34F4_CHAR": {
+      "category": "effect",
+      "label": "闪光效果",
+      "evidence": "reviewed_contact_sheet_first_frame"
+    },
+    "002F491C_CHAR": {
+      "category": "map_actor",
+      "label": "地图人物候选",
+      "evidence": "reviewed_contact_sheet_first_frame"
+    },
+    "002F5240_CHAR": {
+      "category": "unclassified_sprite",
+      "label": "人物面部／特殊动画候选",
+      "evidence": "reviewed_contact_sheet_first_frame"
+    },
+    "002F5B64_CHAR": {
+      "category": "map_actor",
+      "label": "地图人物候选",
+      "evidence": "reviewed_contact_sheet_first_frame"
+    },
+    "002FF7F4_CHAR": {
+      "category": "map_actor",
+      "label": "地图人物候选",
+      "evidence": "reviewed_contact_sheet_first_frame"
+    },
+    "0030A5C0_CHAR": {
+      "category": "map_actor",
+      "label": "地图人物候选",
+      "evidence": "reviewed_contact_sheet_first_frame"
+    },
+    "0030BC28_CHAR": {
+      "category": "unclassified_sprite",
+      "label": "怪物头部／特殊图形候选",
+      "evidence": "reviewed_contact_sheet_first_frame"
+    },
+    "00311A1C_CHAR": {
+      "category": "map_actor",
+      "label": "微型人物候选",
+      "evidence": "reviewed_contact_sheet_first_frame"
+    },
+    "0031A488_CHAR": {
+      "category": "effect",
+      "label": "落点／闪光效果",
+      "evidence": "reviewed_contact_sheet_first_frame"
+    },
+    "0031E0B8_CHAR": {
+      "category": "effect",
+      "label": "火焰／光效",
+      "evidence": "reviewed_contact_sheet_first_frame"
+    },
+    "0031FB94_CHAR": {
+      "category": "effect",
+      "label": "人物模糊／特殊效果候选",
+      "evidence": "reviewed_contact_sheet_first_frame"
+    },
+    "00320028_CHAR": {
+      "category": "ui",
+      "label": "边框图形",
+      "evidence": "reviewed_contact_sheet_first_frame"
+    },
+    "0059E6C0_CHAS": {
+      "category": "map_object",
+      "label": "宝箱图形",
+      "evidence": "reviewed_contact_sheet_first_frame"
+    },
+    "00648DB0_CHAS": {
+      "category": "ui",
+      "label": "卡牌边框",
+      "evidence": "reviewed_contact_sheet_first_frame"
+    },
+    "006D7DD0_CHAS": {
+      "category": "ui",
+      "label": "游戏标题标识",
+      "evidence": "reviewed_contact_sheet_first_frame"
+    },
+    "006DAB3C_CHAS": {
+      "category": "illustration_candidate",
+      "label": "持书人物插画候选",
+      "evidence": "reviewed_contact_sheet_first_frame"
+    },
+    "006DC690_CHAS": {
+      "category": "map_object",
+      "label": "书本图形",
+      "evidence": "reviewed_contact_sheet_first_frame"
+    },
+    "006E12FC_CHAS": {
+      "category": "ui",
+      "label": "游戏标题标识",
+      "evidence": "reviewed_contact_sheet_first_frame"
+    },
+    "006E18D8_CHAS": {
+      "category": "effect",
+      "label": "发光球体",
+      "evidence": "reviewed_contact_sheet_first_frame"
+    },
+    "006E1E64_CHAS": {
+      "category": "effect",
+      "label": "器物／旋转效果候选",
+      "evidence": "reviewed_contact_sheet_first_frame"
+    },
+    "006E2C34_CHAS": {
+      "category": "ui",
+      "label": "文本框／界面底板",
+      "evidence": "reviewed_contact_sheet_first_frame"
+    },
+    "006E39D0_CHAS": {
+      "category": "ui",
+      "label": "界面文字",
+      "evidence": "reviewed_contact_sheet_first_frame"
+    },
+    "006E48A4_CHAS": {
+      "category": "ui",
+      "label": "制作文字",
+      "evidence": "reviewed_contact_sheet_first_frame"
+    },
+    "006E4E44_CHAS": {
+      "category": "ui",
+      "label": "银行／制作文字",
+      "evidence": "reviewed_contact_sheet_first_frame"
+    },
+    "006E54B8_CHAS": {
+      "category": "unclassified_sprite",
+      "label": "大型人物／特殊动画候选",
+      "evidence": "reviewed_contact_sheet_first_frame"
+    },
+    "006E79C4_CHAS": {
+      "category": "unclassified_sprite",
+      "label": "大型人物／特殊动画候选",
+      "evidence": "reviewed_contact_sheet_first_frame"
+    },
+    "006E8230_CHAS": {
+      "category": "unclassified_sprite",
+      "label": "大型人物／特殊动画候选",
+      "evidence": "reviewed_contact_sheet_first_frame"
+    },
+    "006E8A10_CHAS": {
+      "category": "effect",
+      "label": "烟尘／云状图形",
+      "evidence": "reviewed_contact_sheet_first_frame"
+    },
+    "006E9928_CHAS": {
+      "category": "weapon_sprite",
+      "label": "刀刃／斩击图形候选",
+      "evidence": "reviewed_contact_sheet_first_frame"
+    }
+  }
+}

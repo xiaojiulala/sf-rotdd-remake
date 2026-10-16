@@ -73,6 +73,7 @@ def library_readme(root, registry, index):
 
 - [翻新素材权威台账](../asset-registry.json)：源文件、ID、版本、SHA-256、验收记录；不要再维护第二份翻新状态清单。
 - [全游戏原始资源索引](original-index.json)：从现有解包结果导入的技术索引，用于后续分类、去重和身份关联。
+- [原始素材分类报告](CLASSIFICATION.md) · [逐项分类数据](original-classification.json) · [可修订分类规则](classification-rules.json)。本地分类预览页为 `build/original-library/index.html`。
 - [美术规格](../../game/data/art-spec.json) · [地图数据](../../game/data/maps) · [制作与验收标准](../../docs/art-pipeline/README.md) · [跨 AI 接入说明](../../docs/art-pipeline/HANDOFF.md)。
 - [源图提示词](../hd-demo/prompts.md)；本地执行 `python tools/validate_art.py --require-generated --handoff build/art-handoff.zip` 生成交接包与离线查看页。
 
@@ -82,7 +83,7 @@ def library_readme(root, registry, index):
 
 原始技术索引包含 **{c['resources']} 个资源块、{c['sprite_groups']} 个已渲染精灵组、{c['forms']} 张形态图**；场景选择器 {c['scene_selector_entries']} 项，其中 {c['rendered_scene_entries']} 项已重建静态背景。这些数量不是重绘任务数量，尚需确认复用、角色身份和使用位置。
 
-当前登记的高清图只覆盖 Demo；全游戏资源已经有技术索引，尚未完成生产分类和逐项原始到高清的关联。以下表格由权威台账生成，源码位于 `tools/build_asset_library.py`。
+当前登记的高清图只覆盖 Demo；全游戏原始图形已完成第一轮视觉类型与结构分类，角色身份、动作用途、复用关系及逐项原始到高清的关联仍待确认。以下表格由权威台账生成，源码位于 `tools/build_asset_library.py`。
 
 | 稳定 ID | 类型 | 版本 | 文件 | 制作状态 |
 |---|---|---|---|---|
@@ -122,6 +123,10 @@ python tools/build_asset_library.py --extracted out/rotdd-final
 python tools/build_asset_library.py
 # CI 检查入口与台账是否同步
 python tools/build_asset_library.py --check
+# 刷新原始分类与可移植首帧预览包
+python tools/classify_original_assets.py --src out/rotdd-final --out build/original-library
+# 分类与源索引、规则同步检查
+python tools/classify_original_assets.py --check
 ```
 
 本地完整原素材查看页：`out/rotdd-final/catalog.html`。索引内 `extraction_relative_*` 路径相对于该解包目录，并非仓库中已提交的图片链接。
