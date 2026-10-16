@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+"""Build the GitHub art-library entrance and a compact original-resource index."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def inventory(extracted):
+    resource_path = extracted / "manifest.json"
+    scene_path = extracted / "scenes/manifest.json"
+    resources, scenes = read(resource_path), read(scene_path)
+    if resources["rom_sha256"] != scenes["rom_sha256"]:
+        raise ValueError("resource and scene inventories refer to different ROMs")
+    entries = []
+    for record in resources["resources"]:
+        entries.append({"id":f"rom.resource.{record['rom_offset']:08X}.{record['tag']}",
+                        "rom_offset":record["rom_offset"],"tag":record["tag"],
+                        "payload_sha256":record["sha256"],"form_count":record.get("rendered_forms",0),
+                        "extraction_relative_path":record["directory"],"identity_status":"unverified"})
+    scene_entries = [{"id":f"rom.scene.{scene['scene_id']:03d}","selector_id":scene["scene_id"],
+                      "kind":scene["kind"],"reconstruction":scene.get("status","not_rendered"),
+                      "extraction_relative_image":scene.get("image"),"identity_status":"unverified"}
+                     for scene in scenes["scenes"]]
+    return {"schema_version":1,"rom_sha256":resources["rom_sha256"],
+            "provenance":{"resource_manifest_sha256":hashlib.sha256(resource_path.read_bytes()).hexdigest(),
+                          "scene_manifest_sha256":hashlib.sha256(scene_path.read_bytes()).hexdigest()},
+            "counts":{"resources":len(entries),"sprite_groups":sum(e["form_count"]>0 for e in entries),
+                      "forms":sum(e["form_count"] for e in entries),"scene_selector_entries":len(scene_entries),
+                      "rendered_scene_entries":sum(e["reconstruction"]=="background_layers_reconstructed" for e in scene_entries)},
+            "limitations":["Technical resource counts are not repaint task counts.",
+                            "Names, identities, reuse and original-to-HD mappings require review.",
+                            "Extraction-relative paths refer to a locally reconstructed pack, not tracked Git files."],
+            "resources":entries,"scenes":scene_entries}
+
+
+def check_index(index):
+    if index.get("schema_version") != 1:
+        raise ValueError("unsupported original index version")
+    entries = index["resources"] + index["scenes"]
+    if len({e["id"] for e in entries}) != len(entries):
+        raise ValueError("duplicate original-resource ID")
+    expected = {"resources":len(index["resources"]),
+                "sprite_groups":sum(e["form_count"]>0 for e in index["resources"]),
+                "forms":sum(e["form_count"] for e in index["resources"]),
+                "scene_selector_entries":len(index["scenes"]),
+                "rendered_scene_entries":sum(e["reconstruction"]=="background_layers_reconstructed" for e in index["scenes"])}
+    if index["counts"] != expected:
+        raise ValueError("original-resource counts are stale")
+
+
+def library_readme(root, registry, index):
+    kinds = {"character":"人物动画","map":"地图背景","terrain":"地形图集","portrait":"头像","concept":"参考稿"}
+    lines = []
+    total = 0
+    for asset in registry["assets"]:
+        path = root/asset["source"]
+        total += path.stat().st_size
+        relative = "../"+Path(asset["source"]).relative_to("art").as_posix()
+        review = asset["review"]
+        state = "参考用途" if asset["kind"] == "concept" else ("已验收" if review.get("visual")=="accepted" and review.get("integration")=="accepted" else "待视觉／接入验收")
+        lines.append(f"| `{asset['id']}` | {kinds[asset['kind']]} | v{asset['revision']} | [源图]({relative}) | {state} |")
+    c = index["counts"]
+    return f"""# 光明力量 · 集中素材库
+
+这是整个重制项目的素材管理入口。当前与游戏代码共用私有仓库，素材源文件、台账与制作规范集中在这里；其他 AI 或开发者以稳定 ID 和固定提交/版本接入。
+
+## 入口
+
+- [翻新素材权威台账](../asset-registry.json)：源文件、ID、版本、SHA-256、验收记录；不要再维护第二份翻新状态清单。
+- [全游戏原始资源索引](original-index.json)：从现有解包结果导入的技术索引，用于后续分类、去重和身份关联。
+- [美术规格](../../game/data/art-spec.json) · [地图数据](../../game/data/maps) · [制作与验收标准](../../docs/art-pipeline/README.md) · [跨 AI 接入说明](../../docs/art-pipeline/HANDOFF.md)。
+- [源图提示词](../hd-demo/prompts.md)；本地执行 `python tools/validate_art.py --require-generated --handoff build/art-handoff.zip` 生成交接包与离线查看页。
+
+## 当前规模
+
+已登记 {len(registry['assets'])} 个翻新/参考源素材条目，合计 **{total/1024/1024:.1f} MiB**。人物成品为 8 套、96 帧。
+
+原始技术索引包含 **{c['resources']} 个资源块、{c['sprite_groups']} 个已渲染精灵组、{c['forms']} 张形态图**；场景选择器 {c['scene_selector_entries']} 项，其中 {c['rendered_scene_entries']} 项已重建静态背景。这些数量不是重绘任务数量，尚需确认复用、角色身份和使用位置。
+
+当前登记的高清图只覆盖 Demo；全游戏资源已经有技术索引，尚未完成生产分类和逐项原始到高清的关联。以下表格由权威台账生成，源码位于 `tools/build_asset_library.py`。
+
+| 稳定 ID | 类型 | 版本 | 文件 | 制作状态 |
+|---|---|---|---|---|
+{chr(10).join(lines)}
+
+## 存放规则
+
+| 内容 | 存放位置 | 版本管理方式 |
+|---|---|---|
+| 当前采用的高清源图、提示词 | `art/hd-demo/`、`art/portraits/` | 当前规模先用普通 Git，已有历史可追溯 |
+| 台账、原始资源索引、规格、地图规则 | `art/`、`game/data/` | JSON 随代码提交并检查 |
+| 原始解包图与完整浏览目录 | 本地 `out/rotdd-final/`，按既有工具重建 | 不重复提交几千张参考切片；如需共享，独立打包并固定版本 |
+| 标准化切片与成品包 | 本地 `game/assets/demo/hd/`；Actions 构建交接 ZIP | 按源图和规格重建，验收后用 Release 归档长期交付版本 |
+| PSD、大型工作稿、大量高清图迭代 | 素材增长后采用 Git LFS 或独立存储 | 配置相应上传和 CI 拉取流程后再启用 |
+| 临时生成候选、缓存、用户存档 | 本地 `out/`、`build/` | 不加入权威素材库 |
+
+GitHub Actions 的构建产物用于获取本次结果；长期交付应固定为 Release 和提交号。当前尚未为本素材库创建长期归档 Release，也尚未启用 Git LFS。
+
+GitHub 普通 Git 文件大小限制、LFS 方案与使用量说明见 [大文件文档](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)、[LFS 计费说明](https://docs.github.com/en/billing/concepts/product-billing/git-lfs)。LFS 的存储和下载有配额/计费规则，扩容前先检查账户用量。
+
+## 后续翻新的顺序
+
+1. 在原始资源索引中确认对象身份、用途及共用关系，建立需要制作的资产条目。
+2. 选定该批规格与参考，给每个任务固定 ID。以“头像一批”“某章共用地形一批”等明确批次推进。
+3. 新图提交到任务分支；采用版本登记到台账，更新 revision 和哈希，保留提示词。
+4. 通过自动规格检查，再做人工画面与地图边界验收；未验收的图维持 pending。
+5. 验收后发布固定版本素材包。游戏或其他 AI 读取素材 ID、版本和地图 JSON 接入。
+
+现在先保持集中管理；当素材规模、多人权限或发布节奏确实需要独立时，再把 `art/` 与协议迁到专用仓库，并保留 ID。
+
+## 更新这个入口
+
+```text
+# 从现有完整解包包刷新技术索引和本页
+python tools/build_asset_library.py --extracted out/rotdd-final
+# 仅在翻新台账变化后刷新本页
+python tools/build_asset_library.py
+# CI 检查入口与台账是否同步
+python tools/build_asset_library.py --check
+```
+
+本地完整原素材查看页：`out/rotdd-final/catalog.html`。索引内 `extraction_relative_*` 路径相对于该解包目录，并非仓库中已提交的图片链接。
+"""
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root",type=Path,default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--extracted",type=Path)
+    parser.add_argument("--check",action="store_true")
+    args = parser.parse_args()
+    root = args.root.resolve()
+    directory = root/"art/library"
+    directory.mkdir(parents=True,exist_ok=True)
+    index_path = directory/"original-index.json"
+    try:
+        if args.extracted:
+            if args.check:
+                raise ValueError("--check cannot refresh extraction index")
+            data = inventory(args.extracted)
+            index_path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        index = read(index_path)
+        check_index(index)
+        result = library_readme(root,read(root/"art/asset-registry.json"),index)
+        readme = directory/"README.md"
+        if args.check:
+            if readme.read_text(encoding="utf-8") != result:
+                raise ValueError("library entrance is stale; run tools/build_asset_library.py")
+        else:
+            readme.write_text(result,encoding="utf-8")
+    except (OSError,ValueError,KeyError) as error:
+        print("ASSET_LIBRARY: FAILED: "+str(error))
+        return 1
+    print("ASSET_LIBRARY: PASSED; original index and HD registry share one entrance")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

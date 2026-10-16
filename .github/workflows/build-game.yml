@@ -8,6 +8,7 @@ on:
       - "game/**"
       - "tools/prepare_demo_assets.py"
       - "tools/validate_art.py"
+      - "tools/build_asset_library.py"
       - "tools/templates/art-review.html"
       - "tests/**"
       - "tools/extract_rotdd.py"
@@ -17,6 +18,7 @@ on:
       - "art/portraits/**"
       - "art/hd-demo/**"
       - "art/asset-registry.json"
+      - "art/library/**"
       - "docs/art-pipeline/**"
       - ".github/workflows/build-game.yml"
 
@@ -50,6 +52,7 @@ jobs:
 
       - name: Check source art contracts and map rules
         run: |
+          python tools/build_asset_library.py --check
           python tools/validate_art.py
           python -m unittest discover -s tests
 

@@ -1,0 +1,73 @@
+# 光明力量 · 集中素材库
+
+这是整个重制项目的素材管理入口。当前与游戏代码共用私有仓库，素材源文件、台账与制作规范集中在这里；其他 AI 或开发者以稳定 ID 和固定提交/版本接入。
+
+## 入口
+
+- [翻新素材权威台账](../asset-registry.json)：源文件、ID、版本、SHA-256、验收记录；不要再维护第二份翻新状态清单。
+- [全游戏原始资源索引](original-index.json)：从现有解包结果导入的技术索引，用于后续分类、去重和身份关联。
+- [美术规格](../../game/data/art-spec.json) · [地图数据](../../game/data/maps) · [制作与验收标准](../../docs/art-pipeline/README.md) · [跨 AI 接入说明](../../docs/art-pipeline/HANDOFF.md)。
+- [源图提示词](../hd-demo/prompts.md)；本地执行 `python tools/validate_art.py --require-generated --handoff build/art-handoff.zip` 生成交接包与离线查看页。
+
+## 当前规模
+
+已登记 14 个翻新/参考源素材条目，合计 **32.5 MiB**。人物成品为 8 套、96 帧。
+
+原始技术索引包含 **1246 个资源块、703 个已渲染精灵组、5903 张形态图**；场景选择器 117 项，其中 91 项已重建静态背景。这些数量不是重绘任务数量，尚需确认复用、角色身份和使用位置。
+
+当前登记的高清图只覆盖 Demo；全游戏资源已经有技术索引，尚未完成生产分类和逐项原始到高清的关联。以下表格由权威台账生成，源码位于 `tools/build_asset_library.py`。
+
+| 稳定 ID | 类型 | 版本 | 文件 | 制作状态 |
+|---|---|---|---|---|
+| `chr.hero.walk` | 人物动画 | v1 | [源图](../hd-demo/hero-sheet.png) | 待视觉／接入验收 |
+| `chr.knight.walk` | 人物动画 | v1 | [源图](../hd-demo/knight-sheet.png) | 待视觉／接入验收 |
+| `chr.archer.walk` | 人物动画 | v1 | [源图](../hd-demo/archer-sheet.png) | 待视觉／接入验收 |
+| `chr.mentor.walk` | 人物动画 | v1 | [源图](../hd-demo/mentor-sheet.png) | 待视觉／接入验收 |
+| `chr.guard.walk` | 人物动画 | v1 | [源图](../hd-demo/guard-sheet.png) | 待视觉／接入验收 |
+| `chr.enemy.walk` | 人物动画 | v1 | [源图](../hd-demo/enemy-sheet.png) | 待视觉／接入验收 |
+| `chr.dwarf.walk` | 人物动画 | v1 | [源图](../hd-demo/dwarf-sheet.png) | 待视觉／接入验收 |
+| `chr.dark_knight.walk` | 人物动画 | v1 | [源图](../hd-demo/dark_knight-sheet.png) | 待视觉／接入验收 |
+| `map.castle.interior` | 地图背景 | v1 | [源图](../hd-demo/castle-interior.png) | 待视觉／接入验收 |
+| `map.castle.exterior` | 地图背景 | v1 | [源图](../hd-demo/castle-exterior.png) | 待视觉／接入验收 |
+| `terrain.demo.atlas` | 地形图集 | v1 | [源图](../hd-demo/terrain-atlas.png) | 待视觉／接入验收 |
+| `portrait.hero` | 头像 | v1 | [源图](../portraits/0057DBF8-v1.png) | 待视觉／接入验收 |
+| `portrait.castle.cast` | 头像 | v1 | [源图](../hd-demo/portraits.png) | 待视觉／接入验收 |
+| `concept.south-road` | 参考稿 | v1 | [源图](../hd-demo/battle-ground.png) | 参考用途 |
+
+## 存放规则
+
+| 内容 | 存放位置 | 版本管理方式 |
+|---|---|---|
+| 当前采用的高清源图、提示词 | `art/hd-demo/`、`art/portraits/` | 当前规模先用普通 Git，已有历史可追溯 |
+| 台账、原始资源索引、规格、地图规则 | `art/`、`game/data/` | JSON 随代码提交并检查 |
+| 原始解包图与完整浏览目录 | 本地 `out/rotdd-final/`，按既有工具重建 | 不重复提交几千张参考切片；如需共享，独立打包并固定版本 |
+| 标准化切片与成品包 | 本地 `game/assets/demo/hd/`；Actions 构建交接 ZIP | 按源图和规格重建，验收后用 Release 归档长期交付版本 |
+| PSD、大型工作稿、大量高清图迭代 | 素材增长后采用 Git LFS 或独立存储 | 配置相应上传和 CI 拉取流程后再启用 |
+| 临时生成候选、缓存、用户存档 | 本地 `out/`、`build/` | 不加入权威素材库 |
+
+GitHub Actions 的构建产物用于获取本次结果；长期交付应固定为 Release 和提交号。当前尚未为本素材库创建长期归档 Release，也尚未启用 Git LFS。
+
+GitHub 普通 Git 文件大小限制、LFS 方案与使用量说明见 [大文件文档](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)、[LFS 计费说明](https://docs.github.com/en/billing/concepts/product-billing/git-lfs)。LFS 的存储和下载有配额/计费规则，扩容前先检查账户用量。
+
+## 后续翻新的顺序
+
+1. 在原始资源索引中确认对象身份、用途及共用关系，建立需要制作的资产条目。
+2. 选定该批规格与参考，给每个任务固定 ID。以“头像一批”“某章共用地形一批”等明确批次推进。
+3. 新图提交到任务分支；采用版本登记到台账，更新 revision 和哈希，保留提示词。
+4. 通过自动规格检查，再做人工画面与地图边界验收；未验收的图维持 pending。
+5. 验收后发布固定版本素材包。游戏或其他 AI 读取素材 ID、版本和地图 JSON 接入。
+
+现在先保持集中管理；当素材规模、多人权限或发布节奏确实需要独立时，再把 `art/` 与协议迁到专用仓库，并保留 ID。
+
+## 更新这个入口
+
+```text
+# 从现有完整解包包刷新技术索引和本页
+python tools/build_asset_library.py --extracted out/rotdd-final
+# 仅在翻新台账变化后刷新本页
+python tools/build_asset_library.py
+# CI 检查入口与台账是否同步
+python tools/build_asset_library.py --check
+```
+
+本地完整原素材查看页：`out/rotdd-final/catalog.html`。索引内 `extraction_relative_*` 路径相对于该解包目录，并非仓库中已提交的图片链接。
