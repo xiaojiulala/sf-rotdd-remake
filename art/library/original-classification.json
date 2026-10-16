@@ -1,7 +1,8 @@
 {
   "schema_version": 1,
-  "rules_sha256": "a3f1ec69fc2b7ddd2ed90ae2418b0e106bfc01c29e1b6dc183d6a4aa8d801a85",
-  "original_index_sha256": "551dcb5b37684bae555531cf436136008e4cd602dc798c3ad10e34c9afb5699f",
+  "digest_encoding": "utf8-lf",
+  "rules_sha256": "54dda8c18032a876dcb914cb0af71b05929fa66e6e85fb755e14402cde6c5651",
+  "original_index_sha256": "aed641c8725f15970a65fe92d47afbeeedbd5a8e65bc7e704940a61051985ad0",
   "rom_sha256": "16018e876c3f2fe6592473abae6800816ede878f86b1716beb611f16862718c4",
   "categories": [
     {

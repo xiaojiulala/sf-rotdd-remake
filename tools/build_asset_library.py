@@ -27,8 +27,9 @@ def inventory(extracted):
                       "extraction_relative_image":scene.get("image"),"identity_status":"unverified"}
                      for scene in scenes["scenes"]]
     return {"schema_version":1,"rom_sha256":resources["rom_sha256"],
-            "provenance":{"resource_manifest_sha256":hashlib.sha256(resource_path.read_bytes()).hexdigest(),
-                          "scene_manifest_sha256":hashlib.sha256(scene_path.read_bytes()).hexdigest()},
+            "provenance":{"digest_encoding":"utf8-lf",
+                          "resource_manifest_sha256":hashlib.sha256(resource_path.read_text(encoding="utf-8-sig").encode("utf-8")).hexdigest(),
+                          "scene_manifest_sha256":hashlib.sha256(scene_path.read_text(encoding="utf-8-sig").encode("utf-8")).hexdigest()},
             "counts":{"resources":len(entries),"sprite_groups":sum(e["form_count"]>0 for e in entries),
                       "forms":sum(e["form_count"] for e in entries),"scene_selector_entries":len(scene_entries),
                       "rendered_scene_entries":sum(e["reconstruction"]=="background_layers_reconstructed" for e in scene_entries)},

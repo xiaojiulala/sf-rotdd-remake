@@ -14,7 +14,8 @@ def read(path):
 
 
 def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    # Tracked JSON is normalized to LF by Git; compare the same text on every OS.
+    return hashlib.sha256(path.read_text(encoding="utf-8-sig").encode("utf-8")).hexdigest()
 
 
 def classify(record, policy):
@@ -100,7 +101,7 @@ def build(root, extracted):
     for entry in dependencies:
         entry["used_by_scenes"] = sorted(set(entry["used_by_scenes"]))
     entries += dependencies
-    return {"schema_version":1,"rules_sha256":digest(policy_path),"original_index_sha256":digest(root/"art/library/original-index.json"),
+    return {"schema_version":1,"digest_encoding":"utf8-lf","rules_sha256":digest(policy_path),"original_index_sha256":digest(root/"art/library/original-index.json"),
             "rom_sha256":manifest["rom_sha256"],"categories":policy["categories"],"summary":summarize(entries),"entries":entries,
             "limitations":["Visual classification is based on first-frame contact sheets, not full animation or gameplay verification.",
                             "Character identities, allies/enemies, chapter associations and action names remain unverified.",

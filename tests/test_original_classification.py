@@ -1,8 +1,9 @@
 """Avoid turning every small sprite into a map actor or every large sprite into combat art."""
 from pathlib import Path
 import unittest
+import uuid
 
-from tools.classify_original_assets import classify, read, safe_source, verify
+from tools.classify_original_assets import classify, digest, read, safe_source, verify
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -48,6 +49,19 @@ class OriginalClassificationTests(unittest.TestCase):
     def test_preview_sources_cannot_escape_extraction(self):
         with self.assertRaises(ValueError):
             safe_source(ROOT/"out/rotdd-final","../../README.md")
+
+    def test_json_digest_is_portable_across_git_line_endings(self):
+        folder = ROOT/"out/test-temp"/uuid.uuid4().hex
+        folder.mkdir(parents=True)
+        first, second = folder/"lf.json", folder/"crlf.json"
+        try:
+            first.write_bytes(b'{"schema_version":1}\n')
+            second.write_bytes(b'{"schema_version":1}\r\n')
+            self.assertEqual(digest(first),digest(second))
+        finally:
+            first.unlink(missing_ok=True)
+            second.unlink(missing_ok=True)
+            folder.rmdir()
 
 
 if __name__ == "__main__":

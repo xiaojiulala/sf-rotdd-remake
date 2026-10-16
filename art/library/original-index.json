@@ -2,8 +2,9 @@
   "schema_version": 1,
   "rom_sha256": "16018e876c3f2fe6592473abae6800816ede878f86b1716beb611f16862718c4",
   "provenance": {
-    "resource_manifest_sha256": "ca95a5a973a4f1d006b933437ba7bda5267ceb03553b0d0a855cd0a219d270ab",
-    "scene_manifest_sha256": "3c7657059ce01f3720d0f3324da9836787dca113cd28b4f0612b32d49c17e950"
+    "digest_encoding": "utf8-lf",
+    "resource_manifest_sha256": "2d89f83ccced3404a3c01f7adaaa5aab1ca7a741f103eadd5344252ef3f87df4",
+    "scene_manifest_sha256": "6f9b0c4c69e5c2bcee51b564fcf5bd44f6561deaab8edb3f454226b29345e619"
   },
   "counts": {
     "resources": 1246,
