@@ -20,7 +20,7 @@
 
 ## 待处理与范围边界
 
-1. 35 个图形块已有解码字节，但缺少可解析的精灵形态元数据；先确认类型，不能称为全部解压失败。
+1. 原 35 个无 FORM 的 CHAR 已确认是独立背景，本轮未解释图形块余 0 个（仅指此批，不代表全 ROM 覆盖）；详见 [缺口调查](INVESTIGATION.md)。
 2. 增量更新场景需追踪前序状态；本轮不猜测其对应的完整地图或前驱。
 3. 无基础加载入口不等于空白场景，可能沿用既有画面。
 4. 人物身份、动作用途、朝向、运行时场景关联均未确认。已记录的地图依赖仅来自场景加载器。
@@ -30,47 +30,12 @@
 
 ## 下一轮工作
 
-优先确认无 FORM 图形块的实际类型；追踪增量场景前序；对人物及动作分批做名称／用途核对。复用关系只在证据充分时确认。
+35 个背景已查明；继续追踪增量入口的缓冲槽选用、放置和前序；人物首批外观与 Demo 用途记录见 semantic-reviews.json，正式身份仍待原游戏证据。复用关系只在证据充分时确认。
 
 ## 未解释图形块
 
 | 资源 | 解码大小 | 已知原因 |
 |---|---:|---|
-| `rom.resource.00321DF4.CHAR` | 32704 | sprite palette without forms / truncated colors |
-| `rom.resource.0032A2E0.CHAR` | 13440 | sprite palette without forms / truncated colors |
-| `rom.resource.0033549C.CHAR` | 21760 | sprite palette without forms / truncated colors |
-| `rom.resource.0033AF74.CHAR` | 13440 | sprite palette without forms / truncated colors |
-| `rom.resource.0033E8C4.CHAR` | 20544 | sprite palette without forms / truncated colors |
-| `rom.resource.00343EB4.CHAR` | 13312 | sprite palette without forms / truncated colors |
-| `rom.resource.00347780.CHAR` | 20608 | sprite palette without forms / truncated colors |
-| `rom.resource.0034CDB4.CHAR` | 24576 | sprite palette without forms / truncated colors |
-| `rom.resource.003533DC.CHAR` | 24640 | sprite palette without forms / truncated colors |
-| `rom.resource.00359A44.CHAR` | 24512 | sprite palette without forms / truncated colors |
-| `rom.resource.0036002C.CHAR` | 20416 | sprite palette without forms / truncated colors |
-| `rom.resource.00365594.CHAR` | 24064 | sprite palette without forms / truncated colors |
-| `rom.resource.0036B9B0.CHAR` | 15360 | sprite palette without forms / truncated colors |
-| `rom.resource.0036FABC.CHAR` | 18240 | sprite palette without forms / truncated colors |
-| `rom.resource.0037475C.CHAR` | 8320 | sprite palette without forms / truncated colors |
-| `rom.resource.00376C08.CHAR` | 20800 | sprite palette without forms / truncated colors |
-| `rom.resource.0037C2FC.CHAR` | 22848 | sprite palette without forms / truncated colors |
-| `rom.resource.00382234.CHAR` | 20800 | sprite palette without forms / truncated colors |
-| `rom.resource.0038792C.CHAR` | 24576 | sprite palette without forms / truncated colors |
-| `rom.resource.0038DF54.CHAR` | 22144 | sprite palette without forms / truncated colors |
-| `rom.resource.00393BB4.CHAR` | 23616 | sprite palette without forms / truncated colors |
-| `rom.resource.00399E14.CHAR` | 23424 | sprite palette without forms / truncated colors |
-| `rom.resource.0039FF98.CHAR` | 24576 | sprite palette without forms / truncated colors |
-| `rom.resource.003A65C0.CHAR` | 24640 | sprite palette without forms / truncated colors |
-| `rom.resource.003ACC28.CHAR` | 23872 | sprite palette without forms / truncated colors |
-| `rom.resource.003B2F80.CHAR` | 19200 | sprite palette without forms / truncated colors |
-| `rom.resource.003B8004.CHAR` | 21120 | sprite palette without forms / truncated colors |
-| `rom.resource.0069C9E8.CHAR` | 29312 | sprite palette without forms / truncated colors |
-| `rom.resource.006B6F34.CHAR` | 20864 | sprite palette without forms / truncated colors |
-| `rom.resource.006BC668.CHAR` | 23168 | sprite palette without forms / truncated colors |
-| `rom.resource.006C26D0.CHAR` | 21312 | sprite palette without forms / truncated colors |
-| `rom.resource.006C7FD0.CHAR` | 29888 | sprite palette without forms / truncated colors |
-| `rom.resource.006CF900.CHAR` | 14592 | sprite palette without forms / truncated colors |
-| `rom.resource.006D36FC.CHAR` | 5504 | sprite palette without forms / truncated colors |
-| `rom.resource.006D5050.CHAR` | 10496 | sprite palette without forms / truncated colors |
 
 ## 需前序状态的场景
 

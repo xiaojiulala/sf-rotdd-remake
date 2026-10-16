@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "digest_encoding": "utf8-lf",
-  "rules_sha256": "54dda8c18032a876dcb914cb0af71b05929fa66e6e85fb755e14402cde6c5651",
+  "rules_sha256": "d81297f77a72fd1ccfb2afbab18c1d3530a98ee669375b425066683a4d3395cb",
   "original_index_sha256": "aed641c8725f15970a65fe92d47afbeeedbd5a8e65bc7e704940a61051985ad0",
   "rom_sha256": "16018e876c3f2fe6592473abae6800816ede878f86b1716beb611f16862718c4",
   "categories": [
@@ -88,6 +88,10 @@
     {
       "id": "map_palette",
       "name": "场景引用色板"
+    },
+    {
+      "id": "standalone_background",
+      "name": "独立图块背景／标题与标识画面"
     }
   ],
   "summary": {
@@ -121,11 +125,11 @@
       "forms": 59,
       "previews": 13
     },
-    "unparsed_graphics": {
+    "standalone_background": {
       "entries": 35,
       "sprite_groups": 0,
       "forms": 0,
-      "previews": 0
+      "previews": 35
     },
     "map_layout": {
       "entries": 281,
@@ -6313,16 +6317,22 @@
       "id": "rom.resource.00321DF4.CHAR",
       "kind": "resource_data",
       "source_key": "00321DF4_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "00321DF4_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "天空背景层（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 3284468,
       "payload_sha256": "dc860fdc8a16c5eda395e94a6edb012e9b11e2e4eb54fe3e6ad9fdc85129471f",
-      "extraction_relative_path": "resources/00321DF4_CHAR"
+      "extraction_relative_path": "resources/00321DF4_CHAR",
+      "preview": "previews/00321DF4_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/00321DF4/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.00329FCC.MAPS",
@@ -6343,16 +6353,22 @@
       "id": "rom.resource.0032A2E0.CHAR",
       "kind": "resource_data",
       "source_key": "0032A2E0_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "0032A2E0_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "山地草地背景（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 3318496,
       "payload_sha256": "b463c41dd8996b3148489f79cc927cdd9be5b957277dea3e1591d9afe57324be",
-      "extraction_relative_path": "resources/0032A2E0_CHAR"
+      "extraction_relative_path": "resources/0032A2E0_CHAR",
+      "preview": "previews/0032A2E0_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/0032A2E0/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.0032D978.MAPS",
@@ -6634,16 +6650,22 @@
       "id": "rom.resource.0033549C.CHAR",
       "kind": "resource_data",
       "source_key": "0033549C_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "0033549C_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "石墙木平台背景（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 3363996,
       "payload_sha256": "aa1bb8423436e1c3c561272be585c3103c44bee65917b5b3acf2ecae0fbc712a",
-      "extraction_relative_path": "resources/0033549C_CHAR"
+      "extraction_relative_path": "resources/0033549C_CHAR",
+      "preview": "previews/0033549C_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/0033549C/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.0033ABB4.MAPS",
@@ -6664,16 +6686,22 @@
       "id": "rom.resource.0033AF74.CHAR",
       "kind": "resource_data",
       "source_key": "0033AF74_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "0033AF74_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "山地草地背景变体（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 3387252,
       "payload_sha256": "ee9f8869b2974407cc8e911b041b0cd4dc00fd551d9a1700d792caf075e658f2",
-      "extraction_relative_path": "resources/0033AF74_CHAR"
+      "extraction_relative_path": "resources/0033AF74_CHAR",
+      "preview": "previews/0033AF74_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/0033AF74/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.0033E60C.MAPS",
@@ -6694,16 +6722,22 @@
       "id": "rom.resource.0033E8C4.CHAR",
       "kind": "resource_data",
       "source_key": "0033E8C4_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "0033E8C4_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "岩壁背景（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 3401924,
       "payload_sha256": "647f806e7411c97c2f481b286b8806882f648efbeec1114e83fc1738080ad7b2",
-      "extraction_relative_path": "resources/0033E8C4_CHAR"
+      "extraction_relative_path": "resources/0033E8C4_CHAR",
+      "preview": "previews/0033E8C4_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/0033E8C4/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.00343B1C.MAPS",
@@ -6724,16 +6758,22 @@
       "id": "rom.resource.00343EB4.CHAR",
       "kind": "resource_data",
       "source_key": "00343EB4_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "00343EB4_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "沙地山脉背景（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 3423924,
       "payload_sha256": "975e4cc7e19f403486131af3f5fc9b89b8f40c748f08a0045bc6b272902f3f49",
-      "extraction_relative_path": "resources/00343EB4_CHAR"
+      "extraction_relative_path": "resources/00343EB4_CHAR",
+      "preview": "previews/00343EB4_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/00343EB4/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.003474CC.MAPS",
@@ -6754,16 +6794,22 @@
       "id": "rom.resource.00347780.CHAR",
       "kind": "resource_data",
       "source_key": "00347780_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "00347780_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "村屋与城墙背景（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 3438464,
       "payload_sha256": "28c3a696d9c09ecc4a165d10196cb430a4d8006fed71f5651e744cc9e7bcd2eb",
-      "extraction_relative_path": "resources/00347780_CHAR"
+      "extraction_relative_path": "resources/00347780_CHAR",
+      "preview": "previews/00347780_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/00347780/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.0034CA18.MAPS",
@@ -6784,16 +6830,22 @@
       "id": "rom.resource.0034CDB4.CHAR",
       "kind": "resource_data",
       "source_key": "0034CDB4_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "0034CDB4_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "冰窟背景（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 3460532,
       "payload_sha256": "bfe988ea12daa952bf945472319103b1f8453f37f9a3a000793f6cbe04e4e9d4",
-      "extraction_relative_path": "resources/0034CDB4_CHAR"
+      "extraction_relative_path": "resources/0034CDB4_CHAR",
+      "preview": "previews/0034CDB4_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/0034CDB4/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.00352FCC.MAPS",
@@ -6814,16 +6866,22 @@
       "id": "rom.resource.003533DC.CHAR",
       "kind": "resource_data",
       "source_key": "003533DC_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "003533DC_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "室内帷幔背景（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 3486684,
       "payload_sha256": "25b5ad62130f5e2afbda8dbaf376c1de4eac3d2948659ff2231e7ea03daf6251",
-      "extraction_relative_path": "resources/003533DC_CHAR"
+      "extraction_relative_path": "resources/003533DC_CHAR",
+      "preview": "previews/003533DC_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/003533DC/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.00359634.MAPS",
@@ -6844,16 +6902,22 @@
       "id": "rom.resource.00359A44.CHAR",
       "kind": "resource_data",
       "source_key": "00359A44_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "00359A44_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "彩窗大厅背景（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 3512900,
       "payload_sha256": "d78a66365e7756881afe77b40ca08abd970fc80eb825906af6c9e54a32197608",
-      "extraction_relative_path": "resources/00359A44_CHAR"
+      "extraction_relative_path": "resources/00359A44_CHAR",
+      "preview": "previews/00359A44_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/00359A44/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.0035FC1C.MAPS",
@@ -6874,16 +6938,22 @@
       "id": "rom.resource.0036002C.CHAR",
       "kind": "resource_data",
       "source_key": "0036002C_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "0036002C_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "峡谷背景（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 3538988,
       "payload_sha256": "1d8105f025fb74987fe41bcbe7999458c5cdfe3fa5ea6145659aa2bc9f4377e7",
-      "extraction_relative_path": "resources/0036002C_CHAR"
+      "extraction_relative_path": "resources/0036002C_CHAR",
+      "preview": "previews/0036002C_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/0036002C/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.00365204.MAPS",
@@ -6904,16 +6974,22 @@
       "id": "rom.resource.00365594.CHAR",
       "kind": "resource_data",
       "source_key": "00365594_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "00365594_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "针叶林背景（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 3560852,
       "payload_sha256": "e1e55956ffa13708bc78fb3875b28056f9cd3864ac5881a71f59aa611071a442",
-      "extraction_relative_path": "resources/00365594_CHAR"
+      "extraction_relative_path": "resources/00365594_CHAR",
+      "preview": "previews/00365594_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/00365594/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.0036B5AC.MAPS",
@@ -6934,16 +7010,22 @@
       "id": "rom.resource.0036B9B0.CHAR",
       "kind": "resource_data",
       "source_key": "0036B9B0_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "0036B9B0_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "林地背景（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 3586480,
       "payload_sha256": "417b0fca5c07ab3fac426feebcfda5bcac5380b242a3cf9a297f44f94b09d016",
-      "extraction_relative_path": "resources/0036B9B0_CHAR"
+      "extraction_relative_path": "resources/0036B9B0_CHAR",
+      "preview": "previews/0036B9B0_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/0036B9B0/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.0036F7C8.MAPS",
@@ -6964,16 +7046,22 @@
       "id": "rom.resource.0036FABC.CHAR",
       "kind": "resource_data",
       "source_key": "0036FABC_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "0036FABC_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "悬崖水岸背景（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 3603132,
       "payload_sha256": "99039306fe8c439abb09988ed62e9c9aebc9713d23e58aff9587f6d6aec69da1",
-      "extraction_relative_path": "resources/0036FABC_CHAR"
+      "extraction_relative_path": "resources/0036FABC_CHAR",
+      "preview": "previews/0036FABC_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/0036FABC/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.00374414.MAPS",
@@ -6994,16 +7082,22 @@
       "id": "rom.resource.0037475C.CHAR",
       "kind": "resource_data",
       "source_key": "0037475C_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "0037475C_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "海面群岛背景（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 3622748,
       "payload_sha256": "a52c57fcbb5a413e6bc733b8703eaf9c7a73938982cbc970baa423edcd56b2fb",
-      "extraction_relative_path": "resources/0037475C_CHAR"
+      "extraction_relative_path": "resources/0037475C_CHAR",
+      "preview": "previews/0037475C_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/0037475C/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.003769F4.MAPS",
@@ -7024,16 +7118,22 @@
       "id": "rom.resource.00376C08.CHAR",
       "kind": "resource_data",
       "source_key": "00376C08_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "00376C08_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "石阶遗迹背景（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 3632136,
       "payload_sha256": "f0480fa4ed32dacb8d98aff56b82bf72464dee07c79ee95c8c429949a2f9fa0d",
-      "extraction_relative_path": "resources/00376C08_CHAR"
+      "extraction_relative_path": "resources/00376C08_CHAR",
+      "preview": "previews/00376C08_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/00376C08/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.0037BF60.MAPS",
@@ -7054,16 +7154,22 @@
       "id": "rom.resource.0037C2FC.CHAR",
       "kind": "resource_data",
       "source_key": "0037C2FC_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "0037C2FC_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "墙体与山地背景（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 3654396,
       "payload_sha256": "0fb010c37c7712963bd263d3624ccd5df4e25c85f6f68255352b3bf5b5079733",
-      "extraction_relative_path": "resources/0037C2FC_CHAR"
+      "extraction_relative_path": "resources/0037C2FC_CHAR",
+      "preview": "previews/0037C2FC_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/0037C2FC/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.00381E54.MAPS",
@@ -7084,16 +7190,22 @@
       "id": "rom.resource.00382234.CHAR",
       "kind": "resource_data",
       "source_key": "00382234_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "00382234_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "船首与码头背景（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 3678772,
       "payload_sha256": "0fa6438de6c88e43bedd0c6d17bb624779b8e8e6cd55dd9d461cd5951a210ba8",
-      "extraction_relative_path": "resources/00382234_CHAR"
+      "extraction_relative_path": "resources/00382234_CHAR",
+      "preview": "previews/00382234_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/00382234/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.0038758C.MAPS",
@@ -7114,16 +7226,22 @@
       "id": "rom.resource.0038792C.CHAR",
       "kind": "resource_data",
       "source_key": "0038792C_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "0038792C_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "绿色平台背景（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 3701036,
       "payload_sha256": "bac96dada4221fcd5631bb28052b11de53563f8c6b63edde690bcd075199e9dd",
-      "extraction_relative_path": "resources/0038792C_CHAR"
+      "extraction_relative_path": "resources/0038792C_CHAR",
+      "preview": "previews/0038792C_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/0038792C/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.0038DB44.MAPS",
@@ -7144,16 +7262,22 @@
       "id": "rom.resource.0038DF54.CHAR",
       "kind": "resource_data",
       "source_key": "0038DF54_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "0038DF54_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "峭壁聚落背景（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 3727188,
       "payload_sha256": "da27df4a16ee1edadd51c290a35c729179a2ec499ae43d2e01a9bc2454cac8db",
-      "extraction_relative_path": "resources/0038DF54_CHAR"
+      "extraction_relative_path": "resources/0038DF54_CHAR",
+      "preview": "previews/0038DF54_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/0038DF54/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.003937EC.MAPS",
@@ -7174,16 +7298,22 @@
       "id": "rom.resource.00393BB4.CHAR",
       "kind": "resource_data",
       "source_key": "00393BB4_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "00393BB4_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "石室背景（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 3750836,
       "payload_sha256": "314e8dc1a06101607dc1212d8603f72b0e98cfe7ea249842330090b3dd4f1a75",
-      "extraction_relative_path": "resources/00393BB4_CHAR"
+      "extraction_relative_path": "resources/00393BB4_CHAR",
+      "preview": "previews/00393BB4_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/00393BB4/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.00399A0C.MAPS",
@@ -7204,16 +7334,22 @@
       "id": "rom.resource.00399E14.CHAR",
       "kind": "resource_data",
       "source_key": "00399E14_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "00399E14_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "绿色石室背景（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 3776020,
       "payload_sha256": "96e0c28edd9f565b0cd240cf59aa0542554fa4381042efc68d6e1adff14da7fb",
-      "extraction_relative_path": "resources/00399E14_CHAR"
+      "extraction_relative_path": "resources/00399E14_CHAR",
+      "preview": "previews/00399E14_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/00399E14/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.0039FBAC.MAPS",
@@ -7234,16 +7370,22 @@
       "id": "rom.resource.0039FF98.CHAR",
       "kind": "resource_data",
       "source_key": "0039FF98_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "0039FF98_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "蓝色纹理背景（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 3800984,
       "payload_sha256": "5fde1ef9b854691fef3c95e5ee02b31f4935441be569bad79b3cf9d8d42fa9ca",
-      "extraction_relative_path": "resources/0039FF98_CHAR"
+      "extraction_relative_path": "resources/0039FF98_CHAR",
+      "preview": "previews/0039FF98_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/0039FF98/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.003A61B0.MAPS",
@@ -7264,16 +7406,22 @@
       "id": "rom.resource.003A65C0.CHAR",
       "kind": "resource_data",
       "source_key": "003A65C0_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "003A65C0_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "熔岩石柱背景（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 3827136,
       "payload_sha256": "19b016d67b5fafe5a02279fb09026e324b8fae61c8c446a48c01cd98f4edab6b",
-      "extraction_relative_path": "resources/003A65C0_CHAR"
+      "extraction_relative_path": "resources/003A65C0_CHAR",
+      "preview": "previews/003A65C0_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/003A65C0/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.003AC818.MAPS",
@@ -7294,16 +7442,22 @@
       "id": "rom.resource.003ACC28.CHAR",
       "kind": "resource_data",
       "source_key": "003ACC28_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "003ACC28_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "火把石门背景（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 3853352,
       "payload_sha256": "4d47fcb7b55534f186a6ced10980f849321d1f241e94d8791f39d263075d5353",
-      "extraction_relative_path": "resources/003ACC28_CHAR"
+      "extraction_relative_path": "resources/003ACC28_CHAR",
+      "preview": "previews/003ACC28_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/003ACC28/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.003B2B80.MAPS",
@@ -7324,16 +7478,22 @@
       "id": "rom.resource.003B2F80.CHAR",
       "kind": "resource_data",
       "source_key": "003B2F80_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "003B2F80_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "废墟石墙背景（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 3878784,
       "payload_sha256": "f36f91c7e7e2de9e8d1052fc6f3a4dceb509a4ad1a7ff369a2bf5902a9436af9",
-      "extraction_relative_path": "resources/003B2F80_CHAR"
+      "extraction_relative_path": "resources/003B2F80_CHAR",
+      "preview": "previews/003B2F80_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/003B2F80/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.003B7C98.MAPS",
@@ -7354,16 +7514,22 @@
       "id": "rom.resource.003B8004.CHAR",
       "kind": "resource_data",
       "source_key": "003B8004_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "003B8004_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "船甲板背景（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 3899396,
       "payload_sha256": "3f886248de0e0891386a2a620cbbf294e03f31941fe6a3f3eb178fa480a6da69",
-      "extraction_relative_path": "resources/003B8004_CHAR"
+      "extraction_relative_path": "resources/003B8004_CHAR",
+      "preview": "previews/003B8004_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/003B8004/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.003BD49C.MAPS",
@@ -20985,16 +21151,22 @@
       "id": "rom.resource.0069C9E8.CHAR",
       "kind": "resource_data",
       "source_key": "0069C9E8_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "0069C9E8_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "放射光芒背景（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 6932968,
       "payload_sha256": "5a82cc497fa9d483c773abb28affbd7e48c8aba28c916d002b5a81bf65136d85",
-      "extraction_relative_path": "resources/0069C9E8_CHAR"
+      "extraction_relative_path": "resources/0069C9E8_CHAR",
+      "preview": "previews/0069C9E8_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/0069C9E8/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.006A3E80.MAPS",
@@ -21015,16 +21187,22 @@
       "id": "rom.resource.006B6F34.CHAR",
       "kind": "resource_data",
       "source_key": "006B6F34_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "006B6F34_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "持书人物插画（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 7040820,
       "payload_sha256": "079a5ccf00a62acd4d4663bd8ca8b6ae7354ce65129e7ec330205e1241c3e262",
-      "extraction_relative_path": "resources/006B6F34_CHAR"
+      "extraction_relative_path": "resources/006B6F34_CHAR",
+      "preview": "previews/006B6F34_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/006B6F34/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.006BC2CC.MAPS",
@@ -21045,16 +21223,22 @@
       "id": "rom.resource.006BC668.CHAR",
       "kind": "resource_data",
       "source_key": "006BC668_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "006BC668_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "装饰铭牌画面（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 7063144,
       "payload_sha256": "005dc58543f5b1dcb25d79d90c98ef722e35a926963e83591a3f74c618c8889a",
-      "extraction_relative_path": "resources/006BC668_CHAR"
+      "extraction_relative_path": "resources/006BC668_CHAR",
+      "preview": "previews/006BC668_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/006BC668/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.006C2300.MAPS",
@@ -21075,16 +21259,22 @@
       "id": "rom.resource.006C26D0.CHAR",
       "kind": "resource_data",
       "source_key": "006C26D0_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "006C26D0_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "日落城堡剪影（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 7087824,
       "payload_sha256": "50fe726d33d495358ed6faf7c43e7f0ace604be6e14230e4c63a89315cef2284",
-      "extraction_relative_path": "resources/006C26D0_CHAR"
+      "extraction_relative_path": "resources/006C26D0_CHAR",
+      "preview": "previews/006C26D0_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/006C26D0/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.006C7C28.MAPS",
@@ -21105,16 +21295,22 @@
       "id": "rom.resource.006C7FD0.CHAR",
       "kind": "resource_data",
       "source_key": "006C7FD0_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "006C7FD0_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "火焰背景层（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 7110608,
       "payload_sha256": "90663af58bd37e4b1bb4dc108cd9593522bfb01c1d4bac222685dcdad1f57603",
-      "extraction_relative_path": "resources/006C7FD0_CHAR"
+      "extraction_relative_path": "resources/006C7FD0_CHAR",
+      "preview": "previews/006C7FD0_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/006C7FD0/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.006CF6A8.MAPS",
@@ -21135,16 +21331,22 @@
       "id": "rom.resource.006CF900.CHAR",
       "kind": "resource_data",
       "source_key": "006CF900_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "006CF900_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "怪物组合插画（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 7141632,
       "payload_sha256": "c3df28f13f0c2d191aacffe65f6089586cb036b629ed59eee92b3a485eac6109",
-      "extraction_relative_path": "resources/006CF900_CHAR"
+      "extraction_relative_path": "resources/006CF900_CHAR",
+      "preview": "previews/006CF900_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/006CF900/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.006D3418.MAPS",
@@ -21165,16 +21367,22 @@
       "id": "rom.resource.006D36FC.CHAR",
       "kind": "resource_data",
       "source_key": "006D36FC_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "006D36FC_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "制作标识画面（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 7157500,
       "payload_sha256": "29899a792937a03aa4d1e61682c6295338dfc26b9614b2b1bfa27e2138a2fc0c",
-      "extraction_relative_path": "resources/006D36FC_CHAR"
+      "extraction_relative_path": "resources/006D36FC_CHAR",
+      "preview": "previews/006D36FC_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/006D36FC/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.006D4E94.MAPS",
@@ -21195,16 +21403,22 @@
       "id": "rom.resource.006D5050.CHAR",
       "kind": "resource_data",
       "source_key": "006D5050_CHAR",
-      "category": "unparsed_graphics",
-      "confidence": "unresolved",
-      "evidence": "no_decoded_sprite_forms",
-      "label": "006D5050_CHAR",
+      "category": "standalone_background",
+      "confidence": "structural",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json",
+      "label": "SEGA 标识画面（外观描述）",
       "identity_status": "unverified",
       "semantic_review": "pending",
       "form_count": 0,
       "rom_offset": 7163984,
       "payload_sha256": "1284df8c8c630515c42623d08c975e182af254c4d3895fa47ebbe2c7f4ef8630",
-      "extraction_relative_path": "resources/006D5050_CHAR"
+      "extraction_relative_path": "resources/006D5050_CHAR",
+      "preview": "previews/006D5050_CHAR.png",
+      "extraction_relative_image": "investigation/backgrounds/006D5050/image.png",
+      "canvas": {
+        "width": 256,
+        "height": 256
+      }
     },
     {
       "id": "rom.resource.006D7B68.MAPS",

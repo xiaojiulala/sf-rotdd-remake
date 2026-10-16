@@ -61,6 +61,10 @@ def build(root, src):
             raise ValueError("source manifests differ from the registered index")
     payloads, pixels, sequences, backgrounds = defaultdict(list),defaultdict(list),defaultdict(list),defaultdict(list)
     groups, unresolved = [], []
+    investigation=read(root/"art/library/original-investigation.json")
+    if digest(src/"investigation/manifest.json")!=digest(root/"art/library/original-investigation.json"):
+        raise ValueError("investigation output differs from registered findings")
+    backgrounds_resolved={b["id"]:b for b in investigation["backgrounds"]}
     categories = {e["id"]:e["category"] for e in classified["entries"]}
     records = {r["rom_offset"]:r for r in manifest["resources"]}
     reverse = defaultdict(set)
@@ -77,6 +81,8 @@ def build(root, src):
         count = record.get("rendered_forms",0)
         if not count:
             if record["tag"] in ("CHAR","CHAS","CHAC"):
+                if resource_id in backgrounds_resolved:
+                    continue
                 unresolved.append({"id":resource_id,"status":"decoded_bytes_without_sprite_forms",
                     "reason":record.get("sprite_metadata_note",record.get("render_warning","no_form_metadata")),
                     "decoded_file":directory+"/decoded.bin","metadata_file":directory+"/metadata.json",
@@ -156,7 +162,19 @@ def build(root, src):
                 item["dependencies"].append({"role":"incremental_layout_container","rom_offset":offset,"id":None,"resolution":"not_expanded"})
         coverage.append(item)
     known_dependencies = {e["id"] for e in classified["entries"]}
+    partial_resolved={s["id"]:s for s in investigation["partial_scenes"]}
     for scene in coverage:
+        if scene["id"] in partial_resolved:
+            details=partial_resolved[scene["id"]]
+            scene["buffer_semantics"]=details["buffer_semantics"]
+            scene["layout_status"]="native_loader_verified_buffers"
+            scene["dependencies"]=[d for d in scene["dependencies"] if d["role"]!="incremental_layout_container"]
+            for layer in details["layers"]:
+                key=resource_ref(layer["map_offset"],scene["selector_id"],"incremental_layout")
+                scene["dependencies"].append({"role":"incremental_layout","layer":layer["name"],"id":key})
+                for attribute in layer["attributes"]:
+                    key=resource_ref(attribute["rom_offset"],scene["selector_id"],"incremental_attributes")
+                    scene["dependencies"].append({"role":"incremental_attributes","layer":layer["name"],"id":key})
         for dependency in scene["dependencies"]:
             if dependency["id"] is not None and dependency["id"] not in known_dependencies:
                 missing_refs.append({"scene":scene["selector_id"],"id":dependency["id"]})
@@ -169,6 +187,7 @@ def build(root, src):
         "animation_groups":sum(len(g["animations"]) for g in groups),"animation_steps":sum(len(a["frames"]) for g in groups for a in g["animations"]),
         "empty_alpha_frames":empty_frames,"unreferenced_forms":sum(len(g["unreferenced_forms"]) for g in groups),
         "unparsed_graphics":len(unresolved),"scenes":len(coverage),
+        "resolved_standalone_backgrounds":len(backgrounds_resolved),
         "static_backgrounds":sum(s["status"]=="static_background_available" for s in coverage),
         "partial_updates":sum(s["kind"]=="partial_update" for s in coverage),
         "no_base_load_entries":sum(s["kind"]=="no_base_load" for s in coverage),
@@ -177,6 +196,8 @@ def build(root, src):
         "exact_sequence_duplicate_sets":len(duplicates["rendered_sequences"])}
     return {"schema_version":1,"rom_sha256":manifest["rom_sha256"],"classification_sha256":digest(classified_path),
         "summary":summary,"sprite_groups":groups,"unparsed_graphics":unresolved,"scene_coverage":coverage,
+        "investigation_sha256":digest(root/"art/library/original-investigation.json"),
+        "standalone_backgrounds":investigation["backgrounds"],"base_variant_warnings":investigation["base_variant_warnings"],
         "resource_scene_references":[{"id":key,"scene_selector_ids":sorted(value)} for key,value in sorted(reverse.items())],
         "duplicates":duplicates,"timing":{"unit":"raw_update_counter","seconds_verified":False,"preview_loop_is_original_behavior":False},
         "coverage_scope":{"included":"previously extracted graphics and static scene structures only",
@@ -189,6 +210,8 @@ def validate(root,data):
     if data["schema_version"] != 1 or data["rom_sha256"] != classified["rom_sha256"] or data["classification_sha256"] != digest(root/"art/library/original-classification.json"):
         raise ValueError("stale or incompatible audit")
     lookup = {e["id"]:e for e in classified["entries"]}
+    if data["investigation_sha256"]!=digest(root/"art/library/original-investigation.json"):
+        raise ValueError("stale investigation reference")
     groups = data["sprite_groups"]
     expected = {e["id"] for e in classified["entries"] if e["kind"]=="sprite"}
     if len(groups) != len(expected) or {g["id"] for g in groups} != expected:
@@ -237,14 +260,14 @@ def report(data):
         "- decoded_payloads 仅表示同标签解码字节一致；不同色板和 FORM/PART/动画仍可能导致不同图像。",
         "- 所有重复集合保留在 [original-audit.json](original-audit.json)，可逐项追溯。",
         "", "## 待处理与范围边界", "",
-        f"1. {s['unparsed_graphics']} 个图形块已有解码字节，但缺少可解析的精灵形态元数据；先确认类型，不能称为全部解压失败。",
+        f"1. 原 35 个无 FORM 的 CHAR 已确认是独立背景，本轮未解释图形块余 {s['unparsed_graphics']} 个（仅指此批，不代表全 ROM 覆盖）；详见 [缺口调查](INVESTIGATION.md)。",
         "2. 增量更新场景需追踪前序状态；本轮不猜测其对应的完整地图或前驱。",
         "3. 无基础加载入口不等于空白场景，可能沿用既有画面。",
         "4. 人物身份、动作用途、朝向、运行时场景关联均未确认。已记录的地图依赖仅来自场景加载器。",
         "5. 动画时长保留原始计数；预览速率与循环只是查看方式，不作为原版秒数和播放规则。",
         "6. 音乐、音效、文本、对白与事件脚本未在这次图形审计中清点。",
         f"7. 未被已解析动画组引用的形态图 {s['unreferenced_forms']} 张，透明空帧 {s['empty_alpha_frames']} 张，均保留。",
-        "", "## 下一轮工作", "", "优先确认无 FORM 图形块的实际类型；追踪增量场景前序；对人物及动作分批做名称／用途核对。复用关系只在证据充分时确认。", "",
+        "", "## 下一轮工作", "", "35 个背景已查明；继续追踪增量入口的缓冲槽选用、放置和前序；人物首批外观与 Demo 用途记录见 semantic-reviews.json，正式身份仍待原游戏证据。复用关系只在证据充分时确认。", "",
         "## 未解释图形块", "", "| 资源 | 解码大小 | 已知原因 |", "|---|---:|---|"]
     lines += [f"| `{e['id']}` | {e['size']} | {e['reason']} |" for e in data["unparsed_graphics"]]
     lines += ["", "## 需前序状态的场景", "", ", ".join(f"`{s['id']}`" for s in data["scene_coverage"] if s["kind"]=="partial_update"), ""]
@@ -255,7 +278,7 @@ def package(root,src,target,data):
     target.mkdir(parents=True,exist_ok=True)
     files = []
     # Preserve all previously extracted resource and scene files, including raw bytes.
-    for folder in ("resources","scenes"):
+    for folder in ("resources","scenes","investigation"):
         for path in sorted((src/folder).rglob("*")):
             if path.is_file():
                 relative = path.relative_to(src)
@@ -268,6 +291,9 @@ def package(root,src,target,data):
     files.append(target/"manifest.json")
     classified = read(root/"art/library/original-classification.json")
     groups = {g["id"]:g for g in data["sprite_groups"]}
+    variants={v["id"]:v for v in data["base_variant_warnings"]}
+    semantic=read(root/"art/library/semantic-reviews.json")
+    reviews={r["id"]:r for r in semantic["entries"]}
     for entry in classified["entries"]:
         if entry.get("extraction_relative_image"):
             entry["preview"] = entry["extraction_relative_image"]
@@ -275,13 +301,20 @@ def package(root,src,target,data):
             group = groups[entry["id"]]
             entry.update(animations=group["animations"],frame_files=[f["path"] for f in group["frames"]],frame_flags=[f["empty_alpha"] for f in group["frames"]],
                 unreferenced_forms=group["unreferenced_forms"])
+        if entry["id"] in variants:
+            entry.update(frame_files=variants[entry["id"]]["paired_preview_images"],variant_warning=variants[entry["id"]]["warning"])
+        if entry["id"] in reviews:
+            entry["semantic_review_details"]=reviews[entry["id"]]
+            entry["label"]=reviews[entry["id"]]["display_label"]+" / "+entry["source_key"]
     classified["organized"] = True
     classified["audit_summary"] = data["summary"]
     text = (root/"tools/templates/original-classification.html").read_text(encoding="utf-8")
     (target/"index.html").write_text(text.replace("__CLASSIFICATION_DATA__",json.dumps(classified,ensure_ascii=False).replace("<","\\u003c")),encoding="utf-8")
     (target/"audit.json").write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     (target/"AUDIT.md").write_text(report(data),encoding="utf-8")
-    (target/"README.txt").write_text("这是已提取图形资源整理包，不等于全游戏素材齐全。\n打开 index.html 浏览分类、全部形态与原始动画帧序。\n35 个无形态图形块及原始布局/属性均保留为原始文件。动画秒数、动作含义和场景前序尚待确认。\n音乐、音效、文本、事件脚本未纳入本次清点。\n",encoding="utf-8")
+    (target/"README.txt").write_text("这是已提取图形资源整理包，不等于全游戏素材齐全。\n打开 index.html 浏览分类、全部形态与原始动画帧序。\n原 35 个无 FORM 图形块已确认为背景，图片保存在 investigation/backgrounds。25 个增量入口的 67 个布局已展开；前序状态、放置与运行时选择仍待追踪。\n场景 001 的三组同槽配对图仅供预览，不代表已确认默认状态。动画秒数尚待确认。\n音乐、音效、文本、事件脚本未纳入本次清点。\n",encoding="utf-8")
+    for source,name in [(root/"art/library/INVESTIGATION.md","INVESTIGATION.md"),(root/"art/library/semantic-reviews.json","semantic-reviews.json"),(root/"art/library/SEMANTIC-REVIEW.md","SEMANTIC-REVIEW.md")]:
+        shutil.copyfile(source,target/name);files.append(target/name)
     files += [target/name for name in ("index.html","audit.json","AUDIT.md","README.txt")]
     checksums = [hashlib.sha256(p.read_bytes()).hexdigest()+"  "+p.relative_to(target).as_posix() for p in files]
     (target/"SHA256SUMS.txt").write_text("\n".join(checksums)+"\n",encoding="utf-8")

@@ -16,6 +16,7 @@ on:
       - "tools/build_asset_library.py"
       - "tools/classify_original_assets.py"
       - "tools/audit_original_library.py"
+      - "tools/investigate_original_gaps.py"
       - "tools/templates/original-classification.html"
       - "tools/build_rotdd_catalog.py"
       - "tools/templates/art-review.html"
@@ -65,6 +66,7 @@ jobs:
           python tools/build_asset_library.py --check
           python tools/classify_original_assets.py --check
           python tools/audit_original_library.py --check
+          python tools/investigate_original_gaps.py --check
           python tools/validate_art.py
           python -m unittest discover -s tests
 
@@ -192,6 +194,7 @@ jobs:
           python tools/build_asset_library.py --check
           python tools/classify_original_assets.py --check
           python tools/audit_original_library.py --check
+          python tools/investigate_original_gaps.py --check
       - name: Download existing ROM release asset
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -203,11 +206,12 @@ jobs:
         run: |
           python tools/extract_rotdd.py rom/sf_rotdd.gba --out out/rotdd --render
           python tools/assemble_rotdd.py rom/sf_rotdd.gba --out out/rotdd
+          python tools/investigate_original_gaps.py --rom rom/sf_rotdd.gba --src out/rotdd
       - name: Build classified originals preview package
         run: |
           python tools/classify_original_assets.py --src out/rotdd --out build/original-library
           python tools/audit_original_library.py --src out/rotdd --out build/original-library-organized
-          git diff --exit-code -- art/library/original-classification.json art/library/CLASSIFICATION.md art/library/original-audit.json art/library/AUDIT.md
+          git diff --exit-code -- art/library/original-classification.json art/library/CLASSIFICATION.md art/library/original-audit.json art/library/AUDIT.md art/library/original-investigation.json art/library/INVESTIGATION.md
       - uses: actions/upload-artifact@v4
         with:
           name: original-assets-classified

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "rom_sha256": "16018e876c3f2fe6592473abae6800816ede878f86b1716beb611f16862718c4",
-  "classification_sha256": "9d92f40c9796e649ef901ea525ac101a5c88bf63e3113b6590366706c4aac568",
+  "classification_sha256": "a948ee49cf0e4e4dd97c4bb9c56300d461ce0c3366a535cbfc942030d21a7aa0",
   "summary": {
     "resources_checked": 1246,
     "decoded_bytes_checked": 9716698,
@@ -11,8 +11,9 @@
     "animation_steps": 7272,
     "empty_alpha_frames": 113,
     "unreferenced_forms": 140,
-    "unparsed_graphics": 35,
+    "unparsed_graphics": 0,
     "scenes": 117,
+    "resolved_standalone_backgrounds": 35,
     "static_backgrounds": 91,
     "partial_updates": 25,
     "no_base_load_entries": 1,
@@ -113313,323 +113314,7 @@
       "unreferenced_forms": []
     }
   ],
-  "unparsed_graphics": [
-    {
-      "id": "rom.resource.00321DF4.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/00321DF4_CHAR/decoded.bin",
-      "metadata_file": "resources/00321DF4_CHAR/metadata.json",
-      "size": 32704,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.0032A2E0.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/0032A2E0_CHAR/decoded.bin",
-      "metadata_file": "resources/0032A2E0_CHAR/metadata.json",
-      "size": 13440,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.0033549C.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/0033549C_CHAR/decoded.bin",
-      "metadata_file": "resources/0033549C_CHAR/metadata.json",
-      "size": 21760,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.0033AF74.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/0033AF74_CHAR/decoded.bin",
-      "metadata_file": "resources/0033AF74_CHAR/metadata.json",
-      "size": 13440,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.0033E8C4.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/0033E8C4_CHAR/decoded.bin",
-      "metadata_file": "resources/0033E8C4_CHAR/metadata.json",
-      "size": 20544,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.00343EB4.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/00343EB4_CHAR/decoded.bin",
-      "metadata_file": "resources/00343EB4_CHAR/metadata.json",
-      "size": 13312,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.00347780.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/00347780_CHAR/decoded.bin",
-      "metadata_file": "resources/00347780_CHAR/metadata.json",
-      "size": 20608,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.0034CDB4.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/0034CDB4_CHAR/decoded.bin",
-      "metadata_file": "resources/0034CDB4_CHAR/metadata.json",
-      "size": 24576,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.003533DC.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/003533DC_CHAR/decoded.bin",
-      "metadata_file": "resources/003533DC_CHAR/metadata.json",
-      "size": 24640,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.00359A44.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/00359A44_CHAR/decoded.bin",
-      "metadata_file": "resources/00359A44_CHAR/metadata.json",
-      "size": 24512,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.0036002C.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/0036002C_CHAR/decoded.bin",
-      "metadata_file": "resources/0036002C_CHAR/metadata.json",
-      "size": 20416,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.00365594.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/00365594_CHAR/decoded.bin",
-      "metadata_file": "resources/00365594_CHAR/metadata.json",
-      "size": 24064,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.0036B9B0.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/0036B9B0_CHAR/decoded.bin",
-      "metadata_file": "resources/0036B9B0_CHAR/metadata.json",
-      "size": 15360,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.0036FABC.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/0036FABC_CHAR/decoded.bin",
-      "metadata_file": "resources/0036FABC_CHAR/metadata.json",
-      "size": 18240,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.0037475C.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/0037475C_CHAR/decoded.bin",
-      "metadata_file": "resources/0037475C_CHAR/metadata.json",
-      "size": 8320,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.00376C08.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/00376C08_CHAR/decoded.bin",
-      "metadata_file": "resources/00376C08_CHAR/metadata.json",
-      "size": 20800,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.0037C2FC.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/0037C2FC_CHAR/decoded.bin",
-      "metadata_file": "resources/0037C2FC_CHAR/metadata.json",
-      "size": 22848,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.00382234.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/00382234_CHAR/decoded.bin",
-      "metadata_file": "resources/00382234_CHAR/metadata.json",
-      "size": 20800,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.0038792C.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/0038792C_CHAR/decoded.bin",
-      "metadata_file": "resources/0038792C_CHAR/metadata.json",
-      "size": 24576,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.0038DF54.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/0038DF54_CHAR/decoded.bin",
-      "metadata_file": "resources/0038DF54_CHAR/metadata.json",
-      "size": 22144,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.00393BB4.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/00393BB4_CHAR/decoded.bin",
-      "metadata_file": "resources/00393BB4_CHAR/metadata.json",
-      "size": 23616,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.00399E14.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/00399E14_CHAR/decoded.bin",
-      "metadata_file": "resources/00399E14_CHAR/metadata.json",
-      "size": 23424,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.0039FF98.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/0039FF98_CHAR/decoded.bin",
-      "metadata_file": "resources/0039FF98_CHAR/metadata.json",
-      "size": 24576,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.003A65C0.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/003A65C0_CHAR/decoded.bin",
-      "metadata_file": "resources/003A65C0_CHAR/metadata.json",
-      "size": 24640,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.003ACC28.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/003ACC28_CHAR/decoded.bin",
-      "metadata_file": "resources/003ACC28_CHAR/metadata.json",
-      "size": 23872,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.003B2F80.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/003B2F80_CHAR/decoded.bin",
-      "metadata_file": "resources/003B2F80_CHAR/metadata.json",
-      "size": 19200,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.003B8004.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/003B8004_CHAR/decoded.bin",
-      "metadata_file": "resources/003B8004_CHAR/metadata.json",
-      "size": 21120,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.0069C9E8.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/0069C9E8_CHAR/decoded.bin",
-      "metadata_file": "resources/0069C9E8_CHAR/metadata.json",
-      "size": 29312,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.006B6F34.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/006B6F34_CHAR/decoded.bin",
-      "metadata_file": "resources/006B6F34_CHAR/metadata.json",
-      "size": 20864,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.006BC668.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/006BC668_CHAR/decoded.bin",
-      "metadata_file": "resources/006BC668_CHAR/metadata.json",
-      "size": 23168,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.006C26D0.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/006C26D0_CHAR/decoded.bin",
-      "metadata_file": "resources/006C26D0_CHAR/metadata.json",
-      "size": 21312,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.006C7FD0.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/006C7FD0_CHAR/decoded.bin",
-      "metadata_file": "resources/006C7FD0_CHAR/metadata.json",
-      "size": 29888,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.006CF900.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/006CF900_CHAR/decoded.bin",
-      "metadata_file": "resources/006CF900_CHAR/metadata.json",
-      "size": 14592,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.006D36FC.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/006D36FC_CHAR/decoded.bin",
-      "metadata_file": "resources/006D36FC_CHAR/metadata.json",
-      "size": 5504,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    },
-    {
-      "id": "rom.resource.006D5050.CHAR",
-      "status": "decoded_bytes_without_sprite_forms",
-      "reason": "sprite palette without forms / truncated colors",
-      "decoded_file": "resources/006D5050_CHAR/decoded.bin",
-      "metadata_file": "resources/006D5050_CHAR/metadata.json",
-      "size": 10496,
-      "next_action": "confirm resource format before attempting sprite rendering"
-    }
-  ],
+  "unparsed_graphics": [],
   "scene_coverage": [
     {
       "id": "rom.scene.000",
@@ -113796,17 +113481,23 @@
       "kind": "partial_update",
       "dependencies": [
         {
-          "role": "incremental_layout_container",
-          "rom_offset": 7328320,
-          "id": null,
-          "resolution": "not_expanded"
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.006FD248.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.006FD288.ATTS"
         }
       ],
       "actor_usage": "not_traced",
       "events": "not_traced",
       "collision_semantics": "not_verified",
       "status": "requires_previous_scene_state",
-      "predecessor_scene": null
+      "predecessor_scene": null,
+      "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
+      "layout_status": "native_loader_verified_buffers"
     },
     {
       "id": "rom.scene.003",
@@ -114198,17 +113889,23 @@
       "kind": "partial_update",
       "dependencies": [
         {
-          "role": "incremental_layout_container",
-          "rom_offset": 7414408,
-          "id": null,
-          "resolution": "not_expanded"
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.00712290.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.0071235C.ATTS"
         }
       ],
       "actor_usage": "not_traced",
       "events": "not_traced",
       "collision_semantics": "not_verified",
       "status": "requires_previous_scene_state",
-      "predecessor_scene": null
+      "predecessor_scene": null,
+      "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
+      "layout_status": "native_loader_verified_buffers"
     },
     {
       "id": "rom.scene.011",
@@ -114335,17 +114032,43 @@
       "kind": "partial_update",
       "dependencies": [
         {
-          "role": "incremental_layout_container",
-          "rom_offset": 7471680,
-          "id": null,
-          "resolution": "not_expanded"
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.00720248.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.00720340.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.00720370.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.00720470.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.007204A4.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.007205A0.ATTS"
         }
       ],
       "actor_usage": "not_traced",
       "events": "not_traced",
       "collision_semantics": "not_verified",
       "status": "requires_previous_scene_state",
-      "predecessor_scene": null
+      "predecessor_scene": null,
+      "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
+      "layout_status": "native_loader_verified_buffers"
     },
     {
       "id": "rom.scene.014",
@@ -114410,17 +114133,33 @@
       "kind": "partial_update",
       "dependencies": [
         {
-          "role": "incremental_layout_container",
-          "rom_offset": 7479272,
-          "id": null,
-          "resolution": "not_expanded"
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.00721FF0.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.00722028.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG1",
+          "id": "rom.resource.0072204C.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG1",
+          "id": "rom.resource.0072206C.ATTS"
         }
       ],
       "actor_usage": "not_traced",
       "events": "not_traced",
       "collision_semantics": "not_verified",
       "status": "requires_previous_scene_state",
-      "predecessor_scene": null
+      "predecessor_scene": null,
+      "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
+      "layout_status": "native_loader_verified_buffers"
     },
     {
       "id": "rom.scene.016",
@@ -114609,17 +114348,33 @@
       "kind": "partial_update",
       "dependencies": [
         {
-          "role": "incremental_layout_container",
-          "rom_offset": 7549632,
-          "id": null,
-          "resolution": "not_expanded"
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.007332C8.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.0073370C.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG1",
+          "id": "rom.resource.007337A4.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG1",
+          "id": "rom.resource.007338DC.ATTS"
         }
       ],
       "actor_usage": "not_traced",
       "events": "not_traced",
       "collision_semantics": "not_verified",
       "status": "requires_previous_scene_state",
-      "predecessor_scene": null
+      "predecessor_scene": null,
+      "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
+      "layout_status": "native_loader_verified_buffers"
     },
     {
       "id": "rom.scene.020",
@@ -114627,17 +114382,33 @@
       "kind": "partial_update",
       "dependencies": [
         {
-          "role": "incremental_layout_container",
-          "rom_offset": 7551284,
-          "id": null,
-          "resolution": "not_expanded"
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.0073393C.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.0073399C.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG1",
+          "id": "rom.resource.007339C4.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG1",
+          "id": "rom.resource.00733A24.ATTS"
         }
       ],
       "actor_usage": "not_traced",
       "events": "not_traced",
       "collision_semantics": "not_verified",
       "status": "requires_previous_scene_state",
-      "predecessor_scene": null
+      "predecessor_scene": null,
+      "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
+      "layout_status": "native_loader_verified_buffers"
     },
     {
       "id": "rom.scene.021",
@@ -114853,17 +114624,33 @@
       "kind": "partial_update",
       "dependencies": [
         {
-          "role": "incremental_layout_container",
-          "rom_offset": 7590136,
-          "id": null,
-          "resolution": "not_expanded"
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.0073D100.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.0073D204.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.0073D244.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.0073D358.ATTS"
         }
       ],
       "actor_usage": "not_traced",
       "events": "not_traced",
       "collision_semantics": "not_verified",
       "status": "requires_previous_scene_state",
-      "predecessor_scene": null
+      "predecessor_scene": null,
+      "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
+      "layout_status": "native_loader_verified_buffers"
     },
     {
       "id": "rom.scene.027",
@@ -114990,17 +114777,73 @@
       "kind": "partial_update",
       "dependencies": [
         {
-          "role": "incremental_layout_container",
-          "rom_offset": 7621780,
-          "id": null,
-          "resolution": "not_expanded"
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.00744C9C.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.00744DD4.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.00744E14.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.00744F48.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.00744F88.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.007450C4.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG1",
+          "id": "rom.resource.00745104.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG1",
+          "id": "rom.resource.007451A4.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG1",
+          "id": "rom.resource.007451E0.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG1",
+          "id": "rom.resource.0074527C.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG1",
+          "id": "rom.resource.007452BC.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG1",
+          "id": "rom.resource.00745354.ATTS"
         }
       ],
       "actor_usage": "not_traced",
       "events": "not_traced",
       "collision_semantics": "not_verified",
       "status": "requires_previous_scene_state",
-      "predecessor_scene": null
+      "predecessor_scene": null,
+      "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
+      "layout_status": "native_loader_verified_buffers"
     },
     {
       "id": "rom.scene.030",
@@ -115231,17 +115074,33 @@
       "kind": "partial_update",
       "dependencies": [
         {
-          "role": "incremental_layout_container",
-          "rom_offset": 7676016,
-          "id": null,
-          "resolution": "not_expanded"
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.00752078.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.00752134.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.0075215C.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.007521DC.ATTS"
         }
       ],
       "actor_usage": "not_traced",
       "events": "not_traced",
       "collision_semantics": "not_verified",
       "status": "requires_previous_scene_state",
-      "predecessor_scene": null
+      "predecessor_scene": null,
+      "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
+      "layout_status": "native_loader_verified_buffers"
     },
     {
       "id": "rom.scene.035",
@@ -115804,17 +115663,23 @@
       "kind": "partial_update",
       "dependencies": [
         {
-          "role": "incremental_layout_container",
-          "rom_offset": 7824216,
-          "id": null,
-          "resolution": "not_expanded"
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.00776360.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.007763BC.ATTS"
         }
       ],
       "actor_usage": "not_traced",
       "events": "not_traced",
       "collision_semantics": "not_verified",
       "status": "requires_previous_scene_state",
-      "predecessor_scene": null
+      "predecessor_scene": null,
+      "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
+      "layout_status": "native_loader_verified_buffers"
     },
     {
       "id": "rom.scene.046",
@@ -115941,17 +115806,73 @@
       "kind": "partial_update",
       "dependencies": [
         {
-          "role": "incremental_layout_container",
-          "rom_offset": 7853236,
-          "id": null,
-          "resolution": "not_expanded"
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.0077D4BC.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.0077DA30.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.0077DB04.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.0077E0D8.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.0077E1C4.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.0077E7E4.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG1",
+          "id": "rom.resource.0077E8C0.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG1",
+          "id": "rom.resource.0077EADC.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG1",
+          "id": "rom.resource.0077EB78.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG1",
+          "id": "rom.resource.0077ED90.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG1",
+          "id": "rom.resource.0077EE28.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG1",
+          "id": "rom.resource.0077F028.ATTS"
         }
       ],
       "actor_usage": "not_traced",
       "events": "not_traced",
       "collision_semantics": "not_verified",
       "status": "requires_previous_scene_state",
-      "predecessor_scene": null
+      "predecessor_scene": null,
+      "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
+      "layout_status": "native_loader_verified_buffers"
     },
     {
       "id": "rom.scene.049",
@@ -116021,17 +115942,33 @@
       "kind": "partial_update",
       "dependencies": [
         {
-          "role": "incremental_layout_container",
-          "rom_offset": 7875488,
-          "id": null,
-          "resolution": "not_expanded"
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.00782BA8.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.00782BE0.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG1",
+          "id": "rom.resource.00782C04.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG1",
+          "id": "rom.resource.00782C30.ATTS"
         }
       ],
       "actor_usage": "not_traced",
       "events": "not_traced",
       "collision_semantics": "not_verified",
       "status": "requires_previous_scene_state",
-      "predecessor_scene": null
+      "predecessor_scene": null,
+      "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
+      "layout_status": "native_loader_verified_buffers"
     },
     {
       "id": "rom.scene.051",
@@ -116220,17 +116157,73 @@
       "kind": "partial_update",
       "dependencies": [
         {
-          "role": "incremental_layout_container",
-          "rom_offset": 7915836,
-          "id": null,
-          "resolution": "not_expanded"
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.0078C944.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.0078D318.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.0078D488.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.0078DD94.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.0078DEE8.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.0078E588.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG1",
+          "id": "rom.resource.0078E6C8.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG1",
+          "id": "rom.resource.0078E9D0.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG1",
+          "id": "rom.resource.0078EAA8.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG1",
+          "id": "rom.resource.0078EDB0.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG1",
+          "id": "rom.resource.0078EE88.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG1",
+          "id": "rom.resource.0078F190.ATTS"
         }
       ],
       "actor_usage": "not_traced",
       "events": "not_traced",
       "collision_semantics": "not_verified",
       "status": "requires_previous_scene_state",
-      "predecessor_scene": null
+      "predecessor_scene": null,
+      "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
+      "layout_status": "native_loader_verified_buffers"
     },
     {
       "id": "rom.scene.055",
@@ -116555,17 +116548,33 @@
       "kind": "partial_update",
       "dependencies": [
         {
-          "role": "incremental_layout_container",
-          "rom_offset": 7997136,
-          "id": null,
-          "resolution": "not_expanded"
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.007A06D8.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.007A07AC.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG1",
+          "id": "rom.resource.007A07E4.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG1",
+          "id": "rom.resource.007A0844.ATTS"
         }
       ],
       "actor_usage": "not_traced",
       "events": "not_traced",
       "collision_semantics": "not_verified",
       "status": "requires_previous_scene_state",
-      "predecessor_scene": null
+      "predecessor_scene": null,
+      "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
+      "layout_status": "native_loader_verified_buffers"
     },
     {
       "id": "rom.scene.062",
@@ -116781,17 +116790,23 @@
       "kind": "partial_update",
       "dependencies": [
         {
-          "role": "incremental_layout_container",
-          "rom_offset": 8025684,
-          "id": null,
-          "resolution": "not_expanded"
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.007A765C.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.007A7700.ATTS"
         }
       ],
       "actor_usage": "not_traced",
       "events": "not_traced",
       "collision_semantics": "not_verified",
       "status": "requires_previous_scene_state",
-      "predecessor_scene": null
+      "predecessor_scene": null,
+      "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
+      "layout_status": "native_loader_verified_buffers"
     },
     {
       "id": "rom.scene.067",
@@ -116861,17 +116876,33 @@
       "kind": "partial_update",
       "dependencies": [
         {
-          "role": "incremental_layout_container",
-          "rom_offset": 8053268,
-          "id": null,
-          "resolution": "not_expanded"
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.007AE21C.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.007AE264.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.007AE28C.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.007AE2D4.ATTS"
         }
       ],
       "actor_usage": "not_traced",
       "events": "not_traced",
       "collision_semantics": "not_verified",
       "status": "requires_previous_scene_state",
-      "predecessor_scene": null
+      "predecessor_scene": null,
+      "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
+      "layout_status": "native_loader_verified_buffers"
     },
     {
       "id": "rom.scene.069",
@@ -117226,17 +117257,43 @@
       "kind": "partial_update",
       "dependencies": [
         {
-          "role": "incremental_layout_container",
-          "rom_offset": 8121864,
-          "id": null,
-          "resolution": "not_expanded"
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.007BEE10.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.007BEF44.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.007BEF88.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.007BF0BC.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.007BF100.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.007BF240.ATTS"
         }
       ],
       "actor_usage": "not_traced",
       "events": "not_traced",
       "collision_semantics": "not_verified",
       "status": "requires_previous_scene_state",
-      "predecessor_scene": null
+      "predecessor_scene": null,
+      "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
+      "layout_status": "native_loader_verified_buffers"
     },
     {
       "id": "rom.scene.076",
@@ -117338,17 +117395,43 @@
       "kind": "partial_update",
       "dependencies": [
         {
-          "role": "incremental_layout_container",
-          "rom_offset": 8142780,
-          "id": null,
-          "resolution": "not_expanded"
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.007C3FC4.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.007C4050.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.007C4078.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.007C411C.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.007C4144.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.007C41E8.ATTS"
         }
       ],
       "actor_usage": "not_traced",
       "events": "not_traced",
       "collision_semantics": "not_verified",
       "status": "requires_previous_scene_state",
-      "predecessor_scene": null
+      "predecessor_scene": null,
+      "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
+      "layout_status": "native_loader_verified_buffers"
     },
     {
       "id": "rom.scene.079",
@@ -117413,17 +117496,53 @@
       "kind": "partial_update",
       "dependencies": [
         {
-          "role": "incremental_layout_container",
-          "rom_offset": 8164076,
-          "id": null,
-          "resolution": "not_expanded"
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.007C92F4.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.007C9380.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG1",
+          "id": "rom.resource.007C93AC.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG1",
+          "id": "rom.resource.007C9418.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.007C9440.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.007C94CC.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG1",
+          "id": "rom.resource.007C94F8.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG1",
+          "id": "rom.resource.007C9558.ATTS"
         }
       ],
       "actor_usage": "not_traced",
       "events": "not_traced",
       "collision_semantics": "not_verified",
       "status": "requires_previous_scene_state",
-      "predecessor_scene": null
+      "predecessor_scene": null,
+      "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
+      "layout_status": "native_loader_verified_buffers"
     },
     {
       "id": "rom.scene.081",
@@ -117488,17 +117607,33 @@
       "kind": "partial_update",
       "dependencies": [
         {
-          "role": "incremental_layout_container",
-          "rom_offset": 8179280,
-          "id": null,
-          "resolution": "not_expanded"
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.007CCE58.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.007CCEA4.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG1",
+          "id": "rom.resource.007CCECC.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG1",
+          "id": "rom.resource.007CCEF8.ATTS"
         }
       ],
       "actor_usage": "not_traced",
       "events": "not_traced",
       "collision_semantics": "not_verified",
       "status": "requires_previous_scene_state",
-      "predecessor_scene": null
+      "predecessor_scene": null,
+      "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
+      "layout_status": "native_loader_verified_buffers"
     },
     {
       "id": "rom.scene.083",
@@ -117506,17 +117641,73 @@
       "kind": "partial_update",
       "dependencies": [
         {
-          "role": "incremental_layout_container",
-          "rom_offset": 8179484,
-          "id": null,
-          "resolution": "not_expanded"
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.007CCF24.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.007CD008.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG1",
+          "id": "rom.resource.007CD044.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG1",
+          "id": "rom.resource.007CD098.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.007CD0C8.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.007CD1A4.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG1",
+          "id": "rom.resource.007CD1E0.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG1",
+          "id": "rom.resource.007CD234.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.007CD264.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.007CD340.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG1",
+          "id": "rom.resource.007CD378.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG1",
+          "id": "rom.resource.007CD3CC.ATTS"
         }
       ],
       "actor_usage": "not_traced",
       "events": "not_traced",
       "collision_semantics": "not_verified",
       "status": "requires_previous_scene_state",
-      "predecessor_scene": null
+      "predecessor_scene": null,
+      "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
+      "layout_status": "native_loader_verified_buffers"
     },
     {
       "id": "rom.scene.084",
@@ -117643,17 +117834,23 @@
       "kind": "partial_update",
       "dependencies": [
         {
-          "role": "incremental_layout_container",
-          "rom_offset": 8208732,
-          "id": null,
-          "resolution": "not_expanded"
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.007D4164.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.007D41C4.ATTS"
         }
       ],
       "actor_usage": "not_traced",
       "events": "not_traced",
       "collision_semantics": "not_verified",
       "status": "requires_previous_scene_state",
-      "predecessor_scene": null
+      "predecessor_scene": null,
+      "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
+      "layout_status": "native_loader_verified_buffers"
     },
     {
       "id": "rom.scene.087",
@@ -117765,17 +117962,43 @@
       "kind": "partial_update",
       "dependencies": [
         {
-          "role": "incremental_layout_container",
-          "rom_offset": 8233272,
-          "id": null,
-          "resolution": "not_expanded"
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.007DA140.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.007DA254.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.007DA294.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.007DA380.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.007DA3C4.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.007DA47C.ATTS"
         }
       ],
       "actor_usage": "not_traced",
       "events": "not_traced",
       "collision_semantics": "not_verified",
       "status": "requires_previous_scene_state",
-      "predecessor_scene": null
+      "predecessor_scene": null,
+      "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
+      "layout_status": "native_loader_verified_buffers"
     },
     {
       "id": "rom.scene.090",
@@ -117840,17 +118063,33 @@
       "kind": "partial_update",
       "dependencies": [
         {
-          "role": "incremental_layout_container",
-          "rom_offset": 8242388,
-          "id": null,
-          "resolution": "not_expanded"
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.007DC4DC.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.007DC8A8.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG1",
+          "id": "rom.resource.007DC948.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG1",
+          "id": "rom.resource.007DCD84.ATTS"
         }
       ],
       "actor_usage": "not_traced",
       "events": "not_traced",
       "collision_semantics": "not_verified",
       "status": "requires_previous_scene_state",
-      "predecessor_scene": null
+      "predecessor_scene": null,
+      "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
+      "layout_status": "native_loader_verified_buffers"
     },
     {
       "id": "rom.scene.092",
@@ -118319,17 +118558,33 @@
       "kind": "partial_update",
       "dependencies": [
         {
-          "role": "incremental_layout_container",
-          "rom_offset": 8282544,
-          "id": null,
-          "resolution": "not_expanded"
+          "role": "incremental_layout",
+          "layer": "BG0",
+          "id": "rom.resource.007E61B8.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG0",
+          "id": "rom.resource.007E620C.ATTS"
+        },
+        {
+          "role": "incremental_layout",
+          "layer": "BG1",
+          "id": "rom.resource.007E623C.MAPS"
+        },
+        {
+          "role": "incremental_attributes",
+          "layer": "BG1",
+          "id": "rom.resource.007E629C.ATTS"
         }
       ],
       "actor_usage": "not_traced",
       "events": "not_traced",
       "collision_semantics": "not_verified",
       "status": "requires_previous_scene_state",
-      "predecessor_scene": null
+      "predecessor_scene": null,
+      "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
+      "layout_status": "native_loader_verified_buffers"
     },
     {
       "id": "rom.scene.101",
@@ -119214,6 +119469,1721 @@
       "rgba_sha256": "37f8b2e368df0aa9533f23a3677bacfd3aadb5345ed0503ebe4ebe2b0bbc6f4c"
     }
   ],
+  "investigation_sha256": "61a37b0d5603773dc12ef1033f7816c4a3d323054218df346de7b7f3a61ed356",
+  "standalone_backgrounds": [
+    {
+      "id": "rom.resource.00321DF4.CHAR",
+      "rom_offset": 3284468,
+      "status": "standalone_tiled_background",
+      "bpp": 4,
+      "palette_offset": 3317180,
+      "layout_offset": 3317700,
+      "image": "investigation/backgrounds/00321DF4/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 3317700,
+        "width": 32,
+        "height": 32,
+        "map_offset": 3317708,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/00321DF4/map.bin",
+        "map_sha256": "f115cb8d779d05cebb29b473732bd482cdb7ebf4d7303159c79c2e765d320621",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020600",
+        "mode_register": "0x0400000E",
+        "mode_value": 8003,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 32,
+          "destination_offset": 320,
+          "source": 137535236
+        },
+        "literal_reference": 12484
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.0032A2E0.CHAR",
+      "rom_offset": 3318496,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 3331944,
+      "layout_offset": 3332464,
+      "image": "investigation/backgrounds/0032A2E0/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 3332464,
+        "width": 32,
+        "height": 32,
+        "map_offset": 3332472,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/0032A2E0/map.bin",
+        "map_sha256": "43ce90b1ef2ada014f1ba938929839ef97b56b999a0816805072199e0ed1f060",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 137549680
+        },
+        "literal_reference": 12488
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.0033549C.CHAR",
+      "rom_offset": 3363996,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 3385764,
+      "layout_offset": 3386284,
+      "image": "investigation/backgrounds/0033549C/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 3386284,
+        "width": 32,
+        "height": 32,
+        "map_offset": 3386292,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/0033549C/map.bin",
+        "map_sha256": "ec0ff30a7551d41b03b45e92594c0643070354b66dcfa7202abc3752aa8279a5",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 137603500
+        },
+        "background_table_indices": [
+          1
+        ]
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.0033AF74.CHAR",
+      "rom_offset": 3387252,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 3400700,
+      "layout_offset": 3401220,
+      "image": "investigation/backgrounds/0033AF74/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 3401220,
+        "width": 32,
+        "height": 32,
+        "map_offset": 3401228,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/0033AF74/map.bin",
+        "map_sha256": "43ce90b1ef2ada014f1ba938929839ef97b56b999a0816805072199e0ed1f060",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 137618436
+        },
+        "background_table_indices": [
+          2
+        ]
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.0033E8C4.CHAR",
+      "rom_offset": 3401924,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 3422476,
+      "layout_offset": 3422996,
+      "image": "investigation/backgrounds/0033E8C4/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 3422996,
+        "width": 32,
+        "height": 32,
+        "map_offset": 3423004,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/0033E8C4/map.bin",
+        "map_sha256": "84c7f2d0a4b008da910a32a8b649c12d714516cfd4ede0febeb06ca99b5f8493",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 137640212
+        },
+        "background_table_indices": [
+          3
+        ]
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.00343EB4.CHAR",
+      "rom_offset": 3423924,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 3437244,
+      "layout_offset": 3437764,
+      "image": "investigation/backgrounds/00343EB4/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 3437764,
+        "width": 32,
+        "height": 32,
+        "map_offset": 3437772,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/00343EB4/map.bin",
+        "map_sha256": "a6e0ceb3b2983996b4d4c89299fdf6b4331c72d4d5e147ce3cc2e46cc4884d36",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 137654980
+        },
+        "background_table_indices": [
+          4
+        ]
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.00347780.CHAR",
+      "rom_offset": 3438464,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 3459080,
+      "layout_offset": 3459600,
+      "image": "investigation/backgrounds/00347780/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 3459600,
+        "width": 32,
+        "height": 32,
+        "map_offset": 3459608,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/00347780/map.bin",
+        "map_sha256": "00c87edb46bbcd1a278788d040e6a8e26b96d05c9741447a3ffe4ba09c5a30b8",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 137676816
+        },
+        "background_table_indices": [
+          5
+        ]
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.0034CDB4.CHAR",
+      "rom_offset": 3460532,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 3485116,
+      "layout_offset": 3485636,
+      "image": "investigation/backgrounds/0034CDB4/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 3485636,
+        "width": 32,
+        "height": 32,
+        "map_offset": 3485644,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/0034CDB4/map.bin",
+        "map_sha256": "0b46821aae5acde74bd1357ad19044fb5a7fa88801cbf4d1a76009e14d918cdb",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 137702852
+        },
+        "background_table_indices": [
+          6
+        ]
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.003533DC.CHAR",
+      "rom_offset": 3486684,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 3511332,
+      "layout_offset": 3511852,
+      "image": "investigation/backgrounds/003533DC/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 3511852,
+        "width": 32,
+        "height": 32,
+        "map_offset": 3511860,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/003533DC/map.bin",
+        "map_sha256": "0b46821aae5acde74bd1357ad19044fb5a7fa88801cbf4d1a76009e14d918cdb",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 137729068
+        },
+        "background_table_indices": [
+          7
+        ]
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.00359A44.CHAR",
+      "rom_offset": 3512900,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 3537420,
+      "layout_offset": 3537940,
+      "image": "investigation/backgrounds/00359A44/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 3537940,
+        "width": 32,
+        "height": 32,
+        "map_offset": 3537948,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/00359A44/map.bin",
+        "map_sha256": "0e9e109f6d179bed9729d6fae14ef68100ff79d12028f27d02a95e0d20e287b5",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 137755156
+        },
+        "background_table_indices": [
+          8
+        ]
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.0036002C.CHAR",
+      "rom_offset": 3538988,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 3559412,
+      "layout_offset": 3559932,
+      "image": "investigation/backgrounds/0036002C/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 3559932,
+        "width": 32,
+        "height": 32,
+        "map_offset": 3559940,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/0036002C/map.bin",
+        "map_sha256": "bd5b7da10482e92b7f59c39b32151eb505b37a681d2558acf248587bc3779594",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 137777148
+        },
+        "background_table_indices": [
+          9
+        ]
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.00365594.CHAR",
+      "rom_offset": 3560852,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 3584924,
+      "layout_offset": 3585444,
+      "image": "investigation/backgrounds/00365594/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 3585444,
+        "width": 32,
+        "height": 32,
+        "map_offset": 3585452,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/00365594/map.bin",
+        "map_sha256": "47c5ec4eafe22dcadb5a7517c1ac9ec9b379aeec5e172195b2236a019a42f6e0",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 137802660
+        },
+        "background_table_indices": [
+          10
+        ]
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.0036B9B0.CHAR",
+      "rom_offset": 3586480,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 3601848,
+      "layout_offset": 3602368,
+      "image": "investigation/backgrounds/0036B9B0/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 3602368,
+        "width": 32,
+        "height": 32,
+        "map_offset": 3602376,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/0036B9B0/map.bin",
+        "map_sha256": "bca0db71cedfa1604cf2d78e243a4c830f9120bc39d8b2936ee04a3076f8e33e",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 137819584
+        },
+        "background_table_indices": [
+          11
+        ]
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.0036FABC.CHAR",
+      "rom_offset": 3603132,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 3621380,
+      "layout_offset": 3621900,
+      "image": "investigation/backgrounds/0036FABC/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 3621900,
+        "width": 32,
+        "height": 32,
+        "map_offset": 3621908,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/0036FABC/map.bin",
+        "map_sha256": "7784ee3973c3852061d8abe0035da7be2c704715853d07ec55b5277fc2f85b6e",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 137839116
+        },
+        "background_table_indices": [
+          12
+        ]
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.0037475C.CHAR",
+      "rom_offset": 3622748,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 3631076,
+      "layout_offset": 3631596,
+      "image": "investigation/backgrounds/0037475C/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 3631596,
+        "width": 32,
+        "height": 32,
+        "map_offset": 3631604,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/0037475C/map.bin",
+        "map_sha256": "3a2e508b1a782c42fd2358521731839c710cd46067e31b97fb8230f81d1447e3",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 137848812
+        },
+        "background_table_indices": [
+          13
+        ]
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.00376C08.CHAR",
+      "rom_offset": 3632136,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 3652944,
+      "layout_offset": 3653464,
+      "image": "investigation/backgrounds/00376C08/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 3653464,
+        "width": 32,
+        "height": 32,
+        "map_offset": 3653472,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/00376C08/map.bin",
+        "map_sha256": "945d722be8eaed16f1eb8e754743906fedd3c928f5dbfdfb769f2a09c92f1f5b",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 137870680
+        },
+        "background_table_indices": [
+          14
+        ]
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.0037C2FC.CHAR",
+      "rom_offset": 3654396,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 3677252,
+      "layout_offset": 3677772,
+      "image": "investigation/backgrounds/0037C2FC/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 3677772,
+        "width": 32,
+        "height": 32,
+        "map_offset": 3677780,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/0037C2FC/map.bin",
+        "map_sha256": "b7a9c42420731b84bc09f36385f58df3511a5ccc05f7122a3202bc62fa141bf7",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 137894988
+        },
+        "background_table_indices": [
+          15
+        ]
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.00382234.CHAR",
+      "rom_offset": 3678772,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 3699580,
+      "layout_offset": 3700100,
+      "image": "investigation/backgrounds/00382234/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 3700100,
+        "width": 32,
+        "height": 32,
+        "map_offset": 3700108,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/00382234/map.bin",
+        "map_sha256": "d42bf1a9bee39667bb0c71b17899ff8ee0e4b6e8156bb20355eaa482aa089c65",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 137917316
+        },
+        "background_table_indices": [
+          16
+        ]
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.0038792C.CHAR",
+      "rom_offset": 3701036,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 3725620,
+      "layout_offset": 3726140,
+      "image": "investigation/backgrounds/0038792C/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 3726140,
+        "width": 32,
+        "height": 32,
+        "map_offset": 3726148,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/0038792C/map.bin",
+        "map_sha256": "0b46821aae5acde74bd1357ad19044fb5a7fa88801cbf4d1a76009e14d918cdb",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 137943356
+        },
+        "background_table_indices": [
+          17
+        ]
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.0038DF54.CHAR",
+      "rom_offset": 3727188,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 3749340,
+      "layout_offset": 3749860,
+      "image": "investigation/backgrounds/0038DF54/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 3749860,
+        "width": 32,
+        "height": 32,
+        "map_offset": 3749868,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/0038DF54/map.bin",
+        "map_sha256": "9adbb8f08e810f549f199f54107673faf2e60a3d46ee2696d9a55e34ceda1fa7",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 137967076
+        },
+        "background_table_indices": [
+          18
+        ]
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.00393BB4.CHAR",
+      "rom_offset": 3750836,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 3774460,
+      "layout_offset": 3774980,
+      "image": "investigation/backgrounds/00393BB4/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 3774980,
+        "width": 32,
+        "height": 32,
+        "map_offset": 3774988,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/00393BB4/map.bin",
+        "map_sha256": "d6fc0db6d1dee2496c0ecb393b481eb0bac7a73b32971de2b129f7d6c3b52e4b",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 137992196
+        },
+        "background_table_indices": [
+          19
+        ]
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.00399E14.CHAR",
+      "rom_offset": 3776020,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 3799452,
+      "layout_offset": 3799972,
+      "image": "investigation/backgrounds/00399E14/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 3799972,
+        "width": 32,
+        "height": 32,
+        "map_offset": 3799980,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/00399E14/map.bin",
+        "map_sha256": "d7ee169b9b19a8a8c8cd424502de5fa007a59eb01780cb02900220b5d7cef973",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 138017188
+        },
+        "background_table_indices": [
+          20
+        ]
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.0039FF98.CHAR",
+      "rom_offset": 3800984,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 3825568,
+      "layout_offset": 3826088,
+      "image": "investigation/backgrounds/0039FF98/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 3826088,
+        "width": 32,
+        "height": 32,
+        "map_offset": 3826096,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/0039FF98/map.bin",
+        "map_sha256": "0b46821aae5acde74bd1357ad19044fb5a7fa88801cbf4d1a76009e14d918cdb",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 138043304
+        },
+        "background_table_indices": [
+          21
+        ]
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.003A65C0.CHAR",
+      "rom_offset": 3827136,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 3851784,
+      "layout_offset": 3852304,
+      "image": "investigation/backgrounds/003A65C0/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 3852304,
+        "width": 32,
+        "height": 32,
+        "map_offset": 3852312,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/003A65C0/map.bin",
+        "map_sha256": "0b46821aae5acde74bd1357ad19044fb5a7fa88801cbf4d1a76009e14d918cdb",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 138069520
+        },
+        "background_table_indices": [
+          22
+        ]
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.003ACC28.CHAR",
+      "rom_offset": 3853352,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 3877232,
+      "layout_offset": 3877752,
+      "image": "investigation/backgrounds/003ACC28/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 3877752,
+        "width": 32,
+        "height": 32,
+        "map_offset": 3877760,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/003ACC28/map.bin",
+        "map_sha256": "fc4fc0524562c9c528c050a1fdec04db755bfd58f1a94231b0bcc8bd5c7d796b",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 138094968
+        },
+        "background_table_indices": [
+          23
+        ]
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.003B2F80.CHAR",
+      "rom_offset": 3878784,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 3897992,
+      "layout_offset": 3898512,
+      "image": "investigation/backgrounds/003B2F80/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 3898512,
+        "width": 32,
+        "height": 32,
+        "map_offset": 3898520,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/003B2F80/map.bin",
+        "map_sha256": "5ede6d8b68daee836978d08d94e9413722d77cf6b7dc0f8b403546e435677f1e",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 138115728
+        },
+        "background_table_indices": [
+          24
+        ]
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.003B8004.CHAR",
+      "rom_offset": 3899396,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 3920524,
+      "layout_offset": 3921044,
+      "image": "investigation/backgrounds/003B8004/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 3921044,
+        "width": 32,
+        "height": 32,
+        "map_offset": 3921052,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/003B8004/map.bin",
+        "map_sha256": "3a274769e113a1cc1a730e2790ff808cfaac9f8fe5e25c153a9d6ab1ad2cb8a0",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 138138260
+        },
+        "background_table_indices": [
+          25
+        ]
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.0069C9E8.CHAR",
+      "rom_offset": 6932968,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 6962288,
+      "layout_offset": 6962808,
+      "image": "investigation/backgrounds/0069C9E8/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 6962808,
+        "width": 32,
+        "height": 32,
+        "map_offset": 6962816,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/0069C9E8/map.bin",
+        "map_sha256": "0a669bd81286805ad44bf5d40d2f285da3453edea6f49b26a84a940a6fd6d8a0",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 141180024
+        },
+        "followup_palette_upload": {
+          "caller_address": "0x08003022",
+          "loader_address": "0x080206C0",
+          "size": 512,
+          "destination_offset": 0,
+          "source": 141180024
+        },
+        "literal_reference": 12328
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.006B6F34.CHAR",
+      "rom_offset": 7040820,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 7061692,
+      "layout_offset": 7062212,
+      "image": "investigation/backgrounds/006B6F34/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 7062212,
+        "width": 32,
+        "height": 32,
+        "map_offset": 7062220,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/006B6F34/map.bin",
+        "map_sha256": "972eebc4caffe03dd55e2fc2ec2d0b5bc9d5dccabf6419b11cf8c5576c0f8835",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 141279428
+        },
+        "literal_reference": 12392
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.006BC668.CHAR",
+      "rom_offset": 7063144,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 7086320,
+      "layout_offset": 7086840,
+      "image": "investigation/backgrounds/006BC668/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 7086840,
+        "width": 32,
+        "height": 32,
+        "map_offset": 7086848,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/006BC668/map.bin",
+        "map_sha256": "fef4419356ddcfb2f2e578a29203ec7e6f1dff2f869d8342a045ea5aeae81090",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 141304056
+        },
+        "literal_reference": 12408
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.006C26D0.CHAR",
+      "rom_offset": 7087824,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 7109144,
+      "layout_offset": 7109664,
+      "image": "investigation/backgrounds/006C26D0/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 7109664,
+        "width": 32,
+        "height": 32,
+        "map_offset": 7109672,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/006C26D0/map.bin",
+        "map_sha256": "edb3456ca1b146fd58ea1a97d630bfd66953109ad314f67287030b87d2afbbc3",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 141326880
+        },
+        "literal_reference": 12424
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.006C7FD0.CHAR",
+      "rom_offset": 7110608,
+      "status": "standalone_tiled_background",
+      "bpp": 4,
+      "palette_offset": 7140504,
+      "layout_offset": 7141024,
+      "image": "investigation/backgrounds/006C7FD0/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 7141024,
+        "width": 32,
+        "height": 32,
+        "map_offset": 7141032,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/006C7FD0/map.bin",
+        "map_sha256": "39664db4721d787a53e5c2badb888aa9ba5237434b1e34d2ed131ff52e50157c",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020600",
+        "mode_register": "0x0400000E",
+        "mode_value": 8003,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 32,
+          "destination_offset": 320,
+          "source": 141358560
+        },
+        "literal_reference": 12452
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.006CF900.CHAR",
+      "rom_offset": 7141632,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 7156232,
+      "layout_offset": 7156752,
+      "image": "investigation/backgrounds/006CF900/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 7156752,
+        "width": 32,
+        "height": 32,
+        "map_offset": 7156760,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/006CF900/map.bin",
+        "map_sha256": "adf8177ba273774f7f735a501147be22c2deef18a3b7fd75d7bc12aa4aff81f1",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 141373968
+        },
+        "literal_reference": 12456
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.006D36FC.CHAR",
+      "rom_offset": 7157500,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 7163012,
+      "layout_offset": 7163532,
+      "image": "investigation/backgrounds/006D36FC/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 7163532,
+        "width": 32,
+        "height": 32,
+        "map_offset": 7163540,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/006D36FC/map.bin",
+        "map_sha256": "d475ed63831534650c14d34091c45fc33c8a5cbb9a96600bf655032e2184b8f9",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 141380748
+        },
+        "literal_reference": 12512
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    },
+    {
+      "id": "rom.resource.006D5050.CHAR",
+      "rom_offset": 7163984,
+      "status": "standalone_tiled_background",
+      "bpp": 8,
+      "palette_offset": 7174488,
+      "layout_offset": 7175008,
+      "image": "investigation/backgrounds/006D5050/image.png",
+      "width": 256,
+      "height": 256,
+      "layer": {
+        "name": "BG0",
+        "rom_offset": 7175008,
+        "width": 32,
+        "height": 32,
+        "map_offset": 7175016,
+        "map_tag": "MAPS",
+        "map_file": "investigation/backgrounds/006D5050/map.bin",
+        "map_sha256": "d99e748f8f9fa36116c1163a6c29f45ae001e282a4a8081c57c5573e4b35f1c9",
+        "attributes": []
+      },
+      "evidence": {
+        "loader_address": "0x08020510",
+        "mode_register": "0x0400000C",
+        "mode_value": 7874,
+        "native_map_byte_exact": true,
+        "tile_upload_byte_exact": true,
+        "explicit_zero_tail": [
+          32704,
+          64
+        ],
+        "palette_upload": {
+          "size": 320,
+          "destination_offset": 0,
+          "source": 141392224
+        },
+        "literal_reference": 12536
+      },
+      "palette_reconstruction": "full_embedded_PAL_not_a_runtime_palette_snapshot",
+      "runtime_palette_indices_not_uploaded": [],
+      "official_name": null,
+      "usage_status": "background_loader_verified_story_role_unverified"
+    }
+  ],
+  "base_variant_warnings": [
+    {
+      "id": "rom.scene.001",
+      "layer_counts": {
+        "BG0": 3,
+        "BG1": 3
+      },
+      "layers": [
+        {
+          "name": "BG0",
+          "rom_offset": 7313508,
+          "width": 48,
+          "height": 44,
+          "map_offset": 7313516,
+          "map_tag": "MAPS",
+          "map_file": "investigation/variants/scene_001/BG0_0/map.bin",
+          "map_sha256": "3cace0b016d23ae36457f0854e638b10818292b3cc341c00f893a5b401428ac5",
+          "attributes": [
+            {
+              "rom_offset": 7316144,
+              "tag": "ATTS",
+              "width": 48,
+              "height": 44,
+              "implicit_last_zero": false,
+              "sha256": "5d64d767a62afa7213591143cfb4a3ef0870f892e871a12f149be9db0d2978de",
+              "file": "investigation/variants/scene_001/BG0_0/attributes-0.bin"
+            }
+          ],
+          "image": "investigation/variants/scene_001/BG0_0/image.png"
+        },
+        {
+          "name": "BG1",
+          "rom_offset": 7316344,
+          "width": 48,
+          "height": 44,
+          "map_offset": 7316352,
+          "map_tag": "MAPS",
+          "map_file": "investigation/variants/scene_001/BG1_0/map.bin",
+          "map_sha256": "0d1e7b2c48f787968ec277978c5054909805f68d27e9832dc526626d85b3ca2e",
+          "attributes": [
+            {
+              "rom_offset": 7317180,
+              "tag": "ATTS",
+              "width": 48,
+              "height": 44,
+              "implicit_last_zero": false,
+              "sha256": "10e2103ee73921931a7828ebdf325d3a3a64c7a90cc1da5c0ca6fe17b1e3dd78",
+              "file": "investigation/variants/scene_001/BG1_0/attributes-0.bin"
+            }
+          ],
+          "image": "investigation/variants/scene_001/BG1_0/image.png"
+        },
+        {
+          "name": "BG0",
+          "rom_offset": 7317328,
+          "width": 48,
+          "height": 44,
+          "map_offset": 7317336,
+          "map_tag": "MAPS",
+          "map_file": "investigation/variants/scene_001/BG0_1/map.bin",
+          "map_sha256": "3acddd7dc8d8ce8db51fd55dd8f28bce41d375bad0aa261457ca3b935ab8d00d",
+          "attributes": [
+            {
+              "rom_offset": 7319900,
+              "tag": "ATTS",
+              "width": 48,
+              "height": 44,
+              "implicit_last_zero": false,
+              "sha256": "acfce9234c0a38878ebdce9f4c50e1ce3888808466114ca8bca739d1755a6303",
+              "file": "investigation/variants/scene_001/BG0_1/attributes-0.bin"
+            }
+          ],
+          "image": "investigation/variants/scene_001/BG0_1/image.png"
+        },
+        {
+          "name": "BG1",
+          "rom_offset": 7320232,
+          "width": 48,
+          "height": 44,
+          "map_offset": 7320240,
+          "map_tag": "MAPS",
+          "map_file": "investigation/variants/scene_001/BG1_1/map.bin",
+          "map_sha256": "5858dfc01e1179a107a64bdfacc021446138222eab7406f60a2a316db1a85c1c",
+          "attributes": [
+            {
+              "rom_offset": 7321092,
+              "tag": "ATTS",
+              "width": 48,
+              "height": 44,
+              "implicit_last_zero": false,
+              "sha256": "63fb6d81531f7d5df134a921859b6546307aa14c4b62f48ec24ab1513a59712c",
+              "file": "investigation/variants/scene_001/BG1_1/attributes-0.bin"
+            }
+          ],
+          "image": "investigation/variants/scene_001/BG1_1/image.png"
+        },
+        {
+          "name": "BG0",
+          "rom_offset": 7321256,
+          "width": 48,
+          "height": 44,
+          "map_offset": 7321264,
+          "map_tag": "MAPS",
+          "map_file": "investigation/variants/scene_001/BG0_2/map.bin",
+          "map_sha256": "ceb6b253b7afaa2bbc3c17f6c30492486babe0f5dc77b9a7c9a1740784f032a9",
+          "attributes": [
+            {
+              "rom_offset": 7323636,
+              "tag": "ATTS",
+              "width": 48,
+              "height": 44,
+              "implicit_last_zero": false,
+              "sha256": "98eb874c36e75061c70d6c52cea9206b030c388ad09a59dc5afb595a6490e02e",
+              "file": "investigation/variants/scene_001/BG0_2/attributes-0.bin"
+            }
+          ],
+          "image": "investigation/variants/scene_001/BG0_2/image.png"
+        },
+        {
+          "name": "BG1",
+          "rom_offset": 7323796,
+          "width": 48,
+          "height": 44,
+          "map_offset": 7323804,
+          "map_tag": "MAPS",
+          "map_file": "investigation/variants/scene_001/BG1_2/map.bin",
+          "map_sha256": "44c7c1093e84c81e03db546f367c464597aca80c4b884a38114f852f3e5d1f49",
+          "attributes": [
+            {
+              "rom_offset": 7324636,
+              "tag": "ATTS",
+              "width": 48,
+              "height": 44,
+              "implicit_last_zero": false,
+              "sha256": "10e2103ee73921931a7828ebdf325d3a3a64c7a90cc1da5c0ca6fe17b1e3dd78",
+              "file": "investigation/variants/scene_001/BG1_2/attributes-0.bin"
+            }
+          ],
+          "image": "investigation/variants/scene_001/BG1_2/image.png"
+        }
+      ],
+      "paired_preview_images": [
+        "investigation/variants/scene_001/paired_0.png",
+        "investigation/variants/scene_001/paired_1.png",
+        "investigation/variants/scene_001/paired_2.png"
+      ],
+      "pairing_status": "same_slot_preview_not_verified_runtime_selection",
+      "warning": "historical composite and named PNGs show the last same-name buffer, not a verified default variant"
+    }
+  ],
   "resource_scene_references": [
     {
       "id": "rom.resource.006F3230.MAPS",
@@ -119342,6 +121312,18 @@
       ]
     },
     {
+      "id": "rom.resource.006FD248.MAPS",
+      "scene_selector_ids": [
+        2
+      ]
+    },
+    {
+      "id": "rom.resource.006FD288.ATTS",
+      "scene_selector_ids": [
+        2
+      ]
+    },
+    {
       "id": "rom.resource.006FD4C4.MAPS",
       "scene_selector_ids": [
         4
@@ -119458,6 +121440,18 @@
       ]
     },
     {
+      "id": "rom.resource.00712290.MAPS",
+      "scene_selector_ids": [
+        10
+      ]
+    },
+    {
+      "id": "rom.resource.0071235C.ATTS",
+      "scene_selector_ids": [
+        10
+      ]
+    },
+    {
       "id": "rom.resource.007199C8.MAPS",
       "scene_selector_ids": [
         11
@@ -119512,6 +121506,42 @@
       ]
     },
     {
+      "id": "rom.resource.00720248.MAPS",
+      "scene_selector_ids": [
+        13
+      ]
+    },
+    {
+      "id": "rom.resource.00720340.ATTS",
+      "scene_selector_ids": [
+        13
+      ]
+    },
+    {
+      "id": "rom.resource.00720370.MAPS",
+      "scene_selector_ids": [
+        13
+      ]
+    },
+    {
+      "id": "rom.resource.00720470.ATTS",
+      "scene_selector_ids": [
+        13
+      ]
+    },
+    {
+      "id": "rom.resource.007204A4.MAPS",
+      "scene_selector_ids": [
+        13
+      ]
+    },
+    {
+      "id": "rom.resource.007205A0.ATTS",
+      "scene_selector_ids": [
+        13
+      ]
+    },
+    {
       "id": "rom.resource.007207E0.MAPS",
       "scene_selector_ids": [
         14
@@ -119533,6 +121563,30 @@
       "id": "rom.resource.00721DDC.ATTS",
       "scene_selector_ids": [
         14
+      ]
+    },
+    {
+      "id": "rom.resource.00721FF0.MAPS",
+      "scene_selector_ids": [
+        15
+      ]
+    },
+    {
+      "id": "rom.resource.00722028.ATTS",
+      "scene_selector_ids": [
+        15
+      ]
+    },
+    {
+      "id": "rom.resource.0072204C.MAPS",
+      "scene_selector_ids": [
+        15
+      ]
+    },
+    {
+      "id": "rom.resource.0072206C.ATTS",
+      "scene_selector_ids": [
+        15
       ]
     },
     {
@@ -119620,6 +121674,54 @@
       ]
     },
     {
+      "id": "rom.resource.007332C8.MAPS",
+      "scene_selector_ids": [
+        19
+      ]
+    },
+    {
+      "id": "rom.resource.0073370C.ATTS",
+      "scene_selector_ids": [
+        19
+      ]
+    },
+    {
+      "id": "rom.resource.007337A4.MAPS",
+      "scene_selector_ids": [
+        19
+      ]
+    },
+    {
+      "id": "rom.resource.007338DC.ATTS",
+      "scene_selector_ids": [
+        19
+      ]
+    },
+    {
+      "id": "rom.resource.0073393C.MAPS",
+      "scene_selector_ids": [
+        20
+      ]
+    },
+    {
+      "id": "rom.resource.0073399C.ATTS",
+      "scene_selector_ids": [
+        20
+      ]
+    },
+    {
+      "id": "rom.resource.007339C4.MAPS",
+      "scene_selector_ids": [
+        20
+      ]
+    },
+    {
+      "id": "rom.resource.00733A24.ATTS",
+      "scene_selector_ids": [
+        20
+      ]
+    },
+    {
       "id": "rom.resource.00733C5C.MAPS",
       "scene_selector_ids": [
         21
@@ -119680,6 +121782,30 @@
       ]
     },
     {
+      "id": "rom.resource.0073D100.MAPS",
+      "scene_selector_ids": [
+        26
+      ]
+    },
+    {
+      "id": "rom.resource.0073D204.ATTS",
+      "scene_selector_ids": [
+        26
+      ]
+    },
+    {
+      "id": "rom.resource.0073D244.MAPS",
+      "scene_selector_ids": [
+        26
+      ]
+    },
+    {
+      "id": "rom.resource.0073D358.ATTS",
+      "scene_selector_ids": [
+        26
+      ]
+    },
+    {
       "id": "rom.resource.0073D5A8.MAPS",
       "scene_selector_ids": [
         27
@@ -119731,6 +121857,78 @@
       "id": "rom.resource.00744A5C.ATTS",
       "scene_selector_ids": [
         28
+      ]
+    },
+    {
+      "id": "rom.resource.00744C9C.MAPS",
+      "scene_selector_ids": [
+        29
+      ]
+    },
+    {
+      "id": "rom.resource.00744DD4.ATTS",
+      "scene_selector_ids": [
+        29
+      ]
+    },
+    {
+      "id": "rom.resource.00744E14.MAPS",
+      "scene_selector_ids": [
+        29
+      ]
+    },
+    {
+      "id": "rom.resource.00744F48.ATTS",
+      "scene_selector_ids": [
+        29
+      ]
+    },
+    {
+      "id": "rom.resource.00744F88.MAPS",
+      "scene_selector_ids": [
+        29
+      ]
+    },
+    {
+      "id": "rom.resource.007450C4.ATTS",
+      "scene_selector_ids": [
+        29
+      ]
+    },
+    {
+      "id": "rom.resource.00745104.MAPS",
+      "scene_selector_ids": [
+        29
+      ]
+    },
+    {
+      "id": "rom.resource.007451A4.ATTS",
+      "scene_selector_ids": [
+        29
+      ]
+    },
+    {
+      "id": "rom.resource.007451E0.MAPS",
+      "scene_selector_ids": [
+        29
+      ]
+    },
+    {
+      "id": "rom.resource.0074527C.ATTS",
+      "scene_selector_ids": [
+        29
+      ]
+    },
+    {
+      "id": "rom.resource.007452BC.MAPS",
+      "scene_selector_ids": [
+        29
+      ]
+    },
+    {
+      "id": "rom.resource.00745354.ATTS",
+      "scene_selector_ids": [
+        29
       ]
     },
     {
@@ -119821,6 +122019,30 @@
       "id": "rom.resource.007515C8.MAPS",
       "scene_selector_ids": [
         33
+      ]
+    },
+    {
+      "id": "rom.resource.00752078.MAPS",
+      "scene_selector_ids": [
+        34
+      ]
+    },
+    {
+      "id": "rom.resource.00752134.ATTS",
+      "scene_selector_ids": [
+        34
+      ]
+    },
+    {
+      "id": "rom.resource.0075215C.MAPS",
+      "scene_selector_ids": [
+        34
+      ]
+    },
+    {
+      "id": "rom.resource.007521DC.ATTS",
+      "scene_selector_ids": [
+        34
       ]
     },
     {
@@ -120046,6 +122268,18 @@
       ]
     },
     {
+      "id": "rom.resource.00776360.MAPS",
+      "scene_selector_ids": [
+        45
+      ]
+    },
+    {
+      "id": "rom.resource.007763BC.ATTS",
+      "scene_selector_ids": [
+        45
+      ]
+    },
+    {
       "id": "rom.resource.007765F4.MAPS",
       "scene_selector_ids": [
         46
@@ -120100,6 +122334,78 @@
       ]
     },
     {
+      "id": "rom.resource.0077D4BC.MAPS",
+      "scene_selector_ids": [
+        48
+      ]
+    },
+    {
+      "id": "rom.resource.0077DA30.ATTS",
+      "scene_selector_ids": [
+        48
+      ]
+    },
+    {
+      "id": "rom.resource.0077DB04.MAPS",
+      "scene_selector_ids": [
+        48
+      ]
+    },
+    {
+      "id": "rom.resource.0077E0D8.ATTS",
+      "scene_selector_ids": [
+        48
+      ]
+    },
+    {
+      "id": "rom.resource.0077E1C4.MAPS",
+      "scene_selector_ids": [
+        48
+      ]
+    },
+    {
+      "id": "rom.resource.0077E7E4.ATTS",
+      "scene_selector_ids": [
+        48
+      ]
+    },
+    {
+      "id": "rom.resource.0077E8C0.MAPS",
+      "scene_selector_ids": [
+        48
+      ]
+    },
+    {
+      "id": "rom.resource.0077EADC.ATTS",
+      "scene_selector_ids": [
+        48
+      ]
+    },
+    {
+      "id": "rom.resource.0077EB78.MAPS",
+      "scene_selector_ids": [
+        48
+      ]
+    },
+    {
+      "id": "rom.resource.0077ED90.ATTS",
+      "scene_selector_ids": [
+        48
+      ]
+    },
+    {
+      "id": "rom.resource.0077EE28.MAPS",
+      "scene_selector_ids": [
+        48
+      ]
+    },
+    {
+      "id": "rom.resource.0077F028.ATTS",
+      "scene_selector_ids": [
+        48
+      ]
+    },
+    {
       "id": "rom.resource.0077FED8.MAPS",
       "scene_selector_ids": [
         49
@@ -120127,6 +122433,30 @@
       "id": "rom.resource.00782254.MAPS",
       "scene_selector_ids": [
         49
+      ]
+    },
+    {
+      "id": "rom.resource.00782BA8.MAPS",
+      "scene_selector_ids": [
+        50
+      ]
+    },
+    {
+      "id": "rom.resource.00782BE0.ATTS",
+      "scene_selector_ids": [
+        50
+      ]
+    },
+    {
+      "id": "rom.resource.00782C04.MAPS",
+      "scene_selector_ids": [
+        50
+      ]
+    },
+    {
+      "id": "rom.resource.00782C30.ATTS",
+      "scene_selector_ids": [
+        50
       ]
     },
     {
@@ -120211,6 +122541,78 @@
       "id": "rom.resource.0078BC98.MAPS",
       "scene_selector_ids": [
         53
+      ]
+    },
+    {
+      "id": "rom.resource.0078C944.MAPS",
+      "scene_selector_ids": [
+        54
+      ]
+    },
+    {
+      "id": "rom.resource.0078D318.ATTS",
+      "scene_selector_ids": [
+        54
+      ]
+    },
+    {
+      "id": "rom.resource.0078D488.MAPS",
+      "scene_selector_ids": [
+        54
+      ]
+    },
+    {
+      "id": "rom.resource.0078DD94.ATTS",
+      "scene_selector_ids": [
+        54
+      ]
+    },
+    {
+      "id": "rom.resource.0078DEE8.MAPS",
+      "scene_selector_ids": [
+        54
+      ]
+    },
+    {
+      "id": "rom.resource.0078E588.ATTS",
+      "scene_selector_ids": [
+        54
+      ]
+    },
+    {
+      "id": "rom.resource.0078E6C8.MAPS",
+      "scene_selector_ids": [
+        54
+      ]
+    },
+    {
+      "id": "rom.resource.0078E9D0.ATTS",
+      "scene_selector_ids": [
+        54
+      ]
+    },
+    {
+      "id": "rom.resource.0078EAA8.MAPS",
+      "scene_selector_ids": [
+        54
+      ]
+    },
+    {
+      "id": "rom.resource.0078EDB0.ATTS",
+      "scene_selector_ids": [
+        54
+      ]
+    },
+    {
+      "id": "rom.resource.0078EE88.MAPS",
+      "scene_selector_ids": [
+        54
+      ]
+    },
+    {
+      "id": "rom.resource.0078F190.ATTS",
+      "scene_selector_ids": [
+        54
       ]
     },
     {
@@ -120318,6 +122720,30 @@
       ]
     },
     {
+      "id": "rom.resource.007A06D8.MAPS",
+      "scene_selector_ids": [
+        61
+      ]
+    },
+    {
+      "id": "rom.resource.007A07AC.ATTS",
+      "scene_selector_ids": [
+        61
+      ]
+    },
+    {
+      "id": "rom.resource.007A07E4.MAPS",
+      "scene_selector_ids": [
+        61
+      ]
+    },
+    {
+      "id": "rom.resource.007A0844.ATTS",
+      "scene_selector_ids": [
+        61
+      ]
+    },
+    {
       "id": "rom.resource.007A0A84.MAPS",
       "scene_selector_ids": [
         62
@@ -120380,6 +122806,18 @@
       ]
     },
     {
+      "id": "rom.resource.007A765C.MAPS",
+      "scene_selector_ids": [
+        66
+      ]
+    },
+    {
+      "id": "rom.resource.007A7700.ATTS",
+      "scene_selector_ids": [
+        66
+      ]
+    },
+    {
       "id": "rom.resource.007A8550.MAPS",
       "scene_selector_ids": [
         67
@@ -120407,6 +122845,30 @@
       "id": "rom.resource.007ACF70.MAPS",
       "scene_selector_ids": [
         67
+      ]
+    },
+    {
+      "id": "rom.resource.007AE21C.MAPS",
+      "scene_selector_ids": [
+        68
+      ]
+    },
+    {
+      "id": "rom.resource.007AE264.ATTS",
+      "scene_selector_ids": [
+        68
+      ]
+    },
+    {
+      "id": "rom.resource.007AE28C.MAPS",
+      "scene_selector_ids": [
+        68
+      ]
+    },
+    {
+      "id": "rom.resource.007AE2D4.ATTS",
+      "scene_selector_ids": [
+        68
       ]
     },
     {
@@ -120560,6 +123022,42 @@
       ]
     },
     {
+      "id": "rom.resource.007BEE10.MAPS",
+      "scene_selector_ids": [
+        75
+      ]
+    },
+    {
+      "id": "rom.resource.007BEF44.ATTS",
+      "scene_selector_ids": [
+        75
+      ]
+    },
+    {
+      "id": "rom.resource.007BEF88.MAPS",
+      "scene_selector_ids": [
+        75
+      ]
+    },
+    {
+      "id": "rom.resource.007BF0BC.ATTS",
+      "scene_selector_ids": [
+        75
+      ]
+    },
+    {
+      "id": "rom.resource.007BF100.MAPS",
+      "scene_selector_ids": [
+        75
+      ]
+    },
+    {
+      "id": "rom.resource.007BF240.ATTS",
+      "scene_selector_ids": [
+        75
+      ]
+    },
+    {
       "id": "rom.resource.007C18A0.MAPS",
       "scene_selector_ids": [
         76,
@@ -120571,6 +123069,42 @@
       "scene_selector_ids": [
         76,
         77
+      ]
+    },
+    {
+      "id": "rom.resource.007C3FC4.MAPS",
+      "scene_selector_ids": [
+        78
+      ]
+    },
+    {
+      "id": "rom.resource.007C4050.ATTS",
+      "scene_selector_ids": [
+        78
+      ]
+    },
+    {
+      "id": "rom.resource.007C4078.MAPS",
+      "scene_selector_ids": [
+        78
+      ]
+    },
+    {
+      "id": "rom.resource.007C411C.ATTS",
+      "scene_selector_ids": [
+        78
+      ]
+    },
+    {
+      "id": "rom.resource.007C4144.MAPS",
+      "scene_selector_ids": [
+        78
+      ]
+    },
+    {
+      "id": "rom.resource.007C41E8.ATTS",
+      "scene_selector_ids": [
+        78
       ]
     },
     {
@@ -120598,6 +123132,54 @@
       ]
     },
     {
+      "id": "rom.resource.007C92F4.MAPS",
+      "scene_selector_ids": [
+        80
+      ]
+    },
+    {
+      "id": "rom.resource.007C9380.ATTS",
+      "scene_selector_ids": [
+        80
+      ]
+    },
+    {
+      "id": "rom.resource.007C93AC.MAPS",
+      "scene_selector_ids": [
+        80
+      ]
+    },
+    {
+      "id": "rom.resource.007C9418.ATTS",
+      "scene_selector_ids": [
+        80
+      ]
+    },
+    {
+      "id": "rom.resource.007C9440.MAPS",
+      "scene_selector_ids": [
+        80
+      ]
+    },
+    {
+      "id": "rom.resource.007C94CC.ATTS",
+      "scene_selector_ids": [
+        80
+      ]
+    },
+    {
+      "id": "rom.resource.007C94F8.MAPS",
+      "scene_selector_ids": [
+        80
+      ]
+    },
+    {
+      "id": "rom.resource.007C9558.ATTS",
+      "scene_selector_ids": [
+        80
+      ]
+    },
+    {
       "id": "rom.resource.007C9790.MAPS",
       "scene_selector_ids": [
         81
@@ -120619,6 +123201,102 @@
       "id": "rom.resource.007CC9C0.ATTS",
       "scene_selector_ids": [
         81
+      ]
+    },
+    {
+      "id": "rom.resource.007CCE58.MAPS",
+      "scene_selector_ids": [
+        82
+      ]
+    },
+    {
+      "id": "rom.resource.007CCEA4.ATTS",
+      "scene_selector_ids": [
+        82
+      ]
+    },
+    {
+      "id": "rom.resource.007CCECC.MAPS",
+      "scene_selector_ids": [
+        82
+      ]
+    },
+    {
+      "id": "rom.resource.007CCEF8.ATTS",
+      "scene_selector_ids": [
+        82
+      ]
+    },
+    {
+      "id": "rom.resource.007CCF24.MAPS",
+      "scene_selector_ids": [
+        83
+      ]
+    },
+    {
+      "id": "rom.resource.007CD008.ATTS",
+      "scene_selector_ids": [
+        83
+      ]
+    },
+    {
+      "id": "rom.resource.007CD044.MAPS",
+      "scene_selector_ids": [
+        83
+      ]
+    },
+    {
+      "id": "rom.resource.007CD098.ATTS",
+      "scene_selector_ids": [
+        83
+      ]
+    },
+    {
+      "id": "rom.resource.007CD0C8.MAPS",
+      "scene_selector_ids": [
+        83
+      ]
+    },
+    {
+      "id": "rom.resource.007CD1A4.ATTS",
+      "scene_selector_ids": [
+        83
+      ]
+    },
+    {
+      "id": "rom.resource.007CD1E0.MAPS",
+      "scene_selector_ids": [
+        83
+      ]
+    },
+    {
+      "id": "rom.resource.007CD234.ATTS",
+      "scene_selector_ids": [
+        83
+      ]
+    },
+    {
+      "id": "rom.resource.007CD264.MAPS",
+      "scene_selector_ids": [
+        83
+      ]
+    },
+    {
+      "id": "rom.resource.007CD340.ATTS",
+      "scene_selector_ids": [
+        83
+      ]
+    },
+    {
+      "id": "rom.resource.007CD378.MAPS",
+      "scene_selector_ids": [
+        83
+      ]
+    },
+    {
+      "id": "rom.resource.007CD3CC.ATTS",
+      "scene_selector_ids": [
+        83
       ]
     },
     {
@@ -120676,6 +123354,18 @@
       ]
     },
     {
+      "id": "rom.resource.007D4164.MAPS",
+      "scene_selector_ids": [
+        86
+      ]
+    },
+    {
+      "id": "rom.resource.007D41C4.ATTS",
+      "scene_selector_ids": [
+        86
+      ]
+    },
+    {
       "id": "rom.resource.007D4400.MAPS",
       "scene_selector_ids": [
         87
@@ -120712,6 +123402,42 @@
       ]
     },
     {
+      "id": "rom.resource.007DA140.MAPS",
+      "scene_selector_ids": [
+        89
+      ]
+    },
+    {
+      "id": "rom.resource.007DA254.ATTS",
+      "scene_selector_ids": [
+        89
+      ]
+    },
+    {
+      "id": "rom.resource.007DA294.MAPS",
+      "scene_selector_ids": [
+        89
+      ]
+    },
+    {
+      "id": "rom.resource.007DA380.ATTS",
+      "scene_selector_ids": [
+        89
+      ]
+    },
+    {
+      "id": "rom.resource.007DA3C4.MAPS",
+      "scene_selector_ids": [
+        89
+      ]
+    },
+    {
+      "id": "rom.resource.007DA47C.ATTS",
+      "scene_selector_ids": [
+        89
+      ]
+    },
+    {
       "id": "rom.resource.007DA6BC.MAPS",
       "scene_selector_ids": [
         90,
@@ -120737,6 +123463,30 @@
       "scene_selector_ids": [
         90,
         92
+      ]
+    },
+    {
+      "id": "rom.resource.007DC4DC.MAPS",
+      "scene_selector_ids": [
+        91
+      ]
+    },
+    {
+      "id": "rom.resource.007DC8A8.ATTS",
+      "scene_selector_ids": [
+        91
+      ]
+    },
+    {
+      "id": "rom.resource.007DC948.MAPS",
+      "scene_selector_ids": [
+        91
+      ]
+    },
+    {
+      "id": "rom.resource.007DCD84.ATTS",
+      "scene_selector_ids": [
+        91
       ]
     },
     {
@@ -120911,6 +123661,30 @@
       "id": "rom.resource.007E602C.ATTS",
       "scene_selector_ids": [
         99
+      ]
+    },
+    {
+      "id": "rom.resource.007E61B8.MAPS",
+      "scene_selector_ids": [
+        100
+      ]
+    },
+    {
+      "id": "rom.resource.007E620C.ATTS",
+      "scene_selector_ids": [
+        100
+      ]
+    },
+    {
+      "id": "rom.resource.007E623C.MAPS",
+      "scene_selector_ids": [
+        100
+      ]
+    },
+    {
+      "id": "rom.resource.007E629C.ATTS",
+      "scene_selector_ids": [
+        100
       ]
     },
     {

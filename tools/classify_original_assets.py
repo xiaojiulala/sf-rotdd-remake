@@ -22,9 +22,12 @@ def classify(record, policy):
     tag = record["tag"]
     if tag in ("MAPS", "ATTS"):
         return ("map_layout" if tag == "MAPS" else "map_attributes", "structural", "chunk_tag")
+    key = Path(record["directory"]).name
+    if key in policy.get("structural_overrides",{}):
+        item=policy["structural_overrides"][key]
+        return item["category"],"structural",item["evidence"]
     if not record.get("rendered_forms"):
         return "unparsed_graphics", "unresolved", "no_decoded_sprite_forms"
-    key = Path(record["directory"]).name
     if key in policy["overrides"]:
         item = policy["overrides"][key]
         return item["category"], "first_frame_review", item["evidence"]
@@ -56,9 +59,11 @@ def build(root, extracted):
     if digest(extracted/"manifest.json") != index["provenance"]["resource_manifest_sha256"] or digest(extracted/"scenes/manifest.json") != index["provenance"]["scene_manifest_sha256"]:
         raise ValueError("extraction differs from original index; refresh library index first")
     known = {Path(r["directory"]).name for r in manifest["resources"]}
-    unknown = set(policy["overrides"])-known
+    unknown = (set(policy["overrides"])|set(policy.get("structural_overrides",{})))-known
     if unknown:
         raise ValueError("unknown override source IDs: "+str(sorted(unknown)))
+    investigation_path=root/"art/library/original-investigation.json"
+    backgrounds={b["id"]:b for b in read(investigation_path)["backgrounds"]} if investigation_path.exists() else {}
     entries = []
     for r in manifest["resources"]:
         key = Path(r["directory"]).name
@@ -72,6 +77,11 @@ def build(root, extracted):
         if forms:
             item.update(canvas=r["sprite"]["canvas"],preview=f"previews/{key}.png",
                         extraction_relative_image=r["directory"]+"/forms/form_0000.png")
+        elif category=="standalone_background":
+            background=backgrounds[item["id"]]
+            item.update(preview=f"previews/{key}.png",extraction_relative_image=background["image"],
+                        canvas={"width":background["width"],"height":background["height"]},
+                        label=policy["structural_overrides"][key]["label"])
         entries.append(item)
     banks, palettes = {}, {}
     for scene in scenes["scenes"]:
@@ -147,7 +157,7 @@ def report(data):
               "- `first_frame_review`：总览中对单个首帧做过类型观察；身份和完整动画未确认。",
               "- `visual_range_review`：基于总览观察的资源区间初分；不能当作每个动作都已验收。",
               "- `unresolved`：保留待确认，避免凭图像尺寸硬判。",
-              "- 独立预览包包含 703 组精灵首帧和 91 张重建背景；场景增量更新及数据块没有伪造预览。",
+              "- 独立预览包包含 703 组精灵首帧、91 张场景背景及新查明的 35 个独立图块背景；增量入口未猜测色板或前序。完整帧、布局和场景 001 变体见 organized 整理包。",
               "- 场景引用图块库、色板另列为依赖条目，不混入原来 1246 个资源块，也不直接换算成重绘任务。",
               "", "## 待确认条目", "", "以下条目尚未归入明确的视觉用途，后续应优先检查：", ""]
     lines += [f"- `{e['id']}`：{e['label']}（{e['form_count']} 帧；{e['evidence']}）" for e in unresolved]

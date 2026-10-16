@@ -76,6 +76,7 @@ def library_readme(root, registry, index):
 - [全游戏原始资源索引](original-index.json)：从现有解包结果导入的技术索引，用于后续分类、去重和身份关联。
 - [原始素材分类报告](CLASSIFICATION.md) · [逐项分类数据](original-classification.json) · [可修订分类规则](classification-rules.json)。本地分类预览页为 `build/original-library/index.html`。
 - [已提取图形整理审计](AUDIT.md) · [逐帧、动画、重复项与场景依赖](original-audit.json)。完整整理包查看页为 `build/original-library-organized/index.html`；含全部已提取形态与原始文件，不表示全游戏素材齐全。当前先整理原素材，暂停新增翻新图。
+- [缺口调查](INVESTIGATION.md) · [原加载器验证证据](original-investigation.json)：35 个无 FORM 块已确认是独立图块背景；25 个增量入口展开为 67 个图层，前序与运行时选用仍待追踪。[首批人物核对](SEMANTIC-REVIEW.md)与[标注数据](semantic-reviews.json)保留外观、朝向子集与 Demo 用途，未推定正式姓名。
 - [美术规格](../../game/data/art-spec.json) · [地图数据](../../game/data/maps) · [制作与验收标准](../../docs/art-pipeline/README.md) · [跨 AI 接入说明](../../docs/art-pipeline/HANDOFF.md)。
 - [源图提示词](../hd-demo/prompts.md)；本地执行 `python tools/validate_art.py --require-generated --handoff build/art-handoff.zip` 生成交接包与离线查看页。
 
@@ -126,12 +127,14 @@ python tools/build_asset_library.py
 # CI 检查入口与台账是否同步
 python tools/build_asset_library.py --check
 # 刷新原始分类与可移植首帧预览包
+python tools/investigate_original_gaps.py --rom rom/sf_rotdd.gba --src out/rotdd-final
 python tools/classify_original_assets.py --src out/rotdd-final --out build/original-library
 # 分类与源索引、规则同步检查
 python tools/classify_original_assets.py --check
 # 整理全部已提取图形，保留原始文件并生成逐帧/动画查看包
 python tools/audit_original_library.py --src out/rotdd-final --out build/original-library-organized
 python tools/audit_original_library.py --check
+python tools/investigate_original_gaps.py --check
 ```
 
 本地完整原素材查看页：`out/rotdd-final/catalog.html`。索引内 `extraction_relative_*` 路径相对于该解包目录，并非仓库中已提交的图片链接。

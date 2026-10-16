@@ -37,10 +37,13 @@ class OriginalAuditTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"unknown scene reference"):
             validate(ROOT,data)
 
-    def test_partial_scene_containers_are_explicitly_unresolved(self):
+    def test_partial_scene_containers_are_expanded_without_guessing_parent(self):
         pending = [d for s in self.data["scene_coverage"] for d in s["dependencies"] if d["role"]=="incremental_layout_container"]
-        self.assertTrue(pending)
-        self.assertTrue(all(d["id"] is None and d["resolution"]=="not_expanded" for d in pending))
+        self.assertFalse(pending)
+        partial=[s for s in self.data["scene_coverage"] if s["kind"]=="partial_update"]
+        self.assertEqual(len(partial),25)
+        self.assertTrue(all(s["predecessor_scene"] is None for s in partial))
+        self.assertTrue(all(s["layout_status"]=="native_loader_verified_buffers" for s in partial))
         layouts = [d for s in self.data["scene_coverage"] for d in s["dependencies"] if d["role"]=="layout"]
         self.assertTrue(layouts)
         self.assertTrue(all(d["id"].endswith(".MAPS") for d in layouts))

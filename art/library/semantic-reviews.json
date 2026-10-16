@@ -1,0 +1,379 @@
+{
+  "schema_version": 1,
+  "rom_sha256": "16018e876c3f2fe6592473abae6800816ede878f86b1716beb611f16862718c4",
+  "scope": "first batch: six map sprites used as demo stand-ins; full game identity review remains incomplete",
+  "entries": [
+    {
+      "id": "rom.resource.00203B38.CHAR",
+      "payload_sha256": "7433870d4a27153fd54e67edc97a687ae3c4982cdc2c2d1969e9f6cf48257494",
+      "display_label": "金发剑士外观",
+      "official_name": null,
+      "identity_status": "not_verified",
+      "review_batch": "map-actors-01",
+      "evidence": "visual inspection of all 12 original form PNGs; offsets cross-checked with tools/prepare_demo_assets.py",
+      "demo_role": "hero",
+      "original_story_role": null,
+      "usage_status": "demo_assignment_verified_original_usage_unverified",
+      "source_form_count": 12,
+      "source_animation_group_count": 1,
+      "action_observation": "standing and alternating limb poses; walking cycle candidate",
+      "form_subsets": [
+        {
+          "forms": [
+            0,
+            1,
+            2
+          ],
+          "screen_facing": "screen_down",
+          "confidence": "visual_review",
+          "runtime_action_id": null
+        },
+        {
+          "forms": [
+            3,
+            4,
+            5
+          ],
+          "screen_facing": "screen_up",
+          "confidence": "visual_review",
+          "runtime_action_id": null
+        },
+        {
+          "forms": [
+            6,
+            7,
+            8
+          ],
+          "screen_facing": "screen_right",
+          "confidence": "visual_review",
+          "runtime_action_id": null
+        },
+        {
+          "forms": [
+            9,
+            10,
+            11
+          ],
+          "screen_facing": "screen_left",
+          "confidence": "visual_review",
+          "runtime_action_id": null
+        }
+      ],
+      "notes": [
+        "These form subsets are visual review labels, not newly discovered native ANIM groups.",
+        "The native ANIM group lists all 12 forms; do not play it as a single-direction walk.",
+        "Demo role is a visual stand-in; it does not confirm an original character name or allegiance."
+      ]
+    },
+    {
+      "id": "rom.resource.0020655C.CHAR",
+      "payload_sha256": "142f4e80010a2ec296812bb2bc8ed4dc4eaed59945e311c3e5cdc2cfb738a79b",
+      "display_label": "蓝色头盔铠甲人物",
+      "official_name": null,
+      "identity_status": "not_verified",
+      "review_batch": "map-actors-01",
+      "evidence": "visual inspection of all 12 original form PNGs; offsets cross-checked with tools/prepare_demo_assets.py",
+      "demo_role": "knight",
+      "original_story_role": null,
+      "usage_status": "demo_assignment_verified_original_usage_unverified",
+      "source_form_count": 12,
+      "source_animation_group_count": 1,
+      "action_observation": "standing and alternating limb poses; walking cycle candidate",
+      "form_subsets": [
+        {
+          "forms": [
+            0,
+            1,
+            2
+          ],
+          "screen_facing": "screen_down",
+          "confidence": "visual_review",
+          "runtime_action_id": null
+        },
+        {
+          "forms": [
+            3,
+            4,
+            5
+          ],
+          "screen_facing": "screen_up",
+          "confidence": "visual_review",
+          "runtime_action_id": null
+        },
+        {
+          "forms": [
+            6,
+            7,
+            8
+          ],
+          "screen_facing": "screen_right",
+          "confidence": "visual_review",
+          "runtime_action_id": null
+        },
+        {
+          "forms": [
+            9,
+            10,
+            11
+          ],
+          "screen_facing": "screen_left",
+          "confidence": "visual_review",
+          "runtime_action_id": null
+        }
+      ],
+      "notes": [
+        "These form subsets are visual review labels, not newly discovered native ANIM groups.",
+        "The native ANIM group lists all 12 forms; do not play it as a single-direction walk.",
+        "Demo role is a visual stand-in; it does not confirm an original character name or allegiance."
+      ]
+    },
+    {
+      "id": "rom.resource.002348DC.CHAR",
+      "payload_sha256": "0c920021f76ff9f58be9c34e07092460ece733130377fd8ca5eb6e14fdd275a6",
+      "display_label": "橙帽绿衣人物",
+      "official_name": null,
+      "identity_status": "not_verified",
+      "review_batch": "map-actors-01",
+      "evidence": "visual inspection of all 12 original form PNGs; offsets cross-checked with tools/prepare_demo_assets.py",
+      "demo_role": "archer",
+      "original_story_role": null,
+      "usage_status": "demo_assignment_verified_original_usage_unverified",
+      "source_form_count": 12,
+      "source_animation_group_count": 1,
+      "action_observation": "standing and alternating limb poses; walking cycle candidate",
+      "form_subsets": [
+        {
+          "forms": [
+            0,
+            1,
+            2
+          ],
+          "screen_facing": "screen_down",
+          "confidence": "visual_review",
+          "runtime_action_id": null
+        },
+        {
+          "forms": [
+            3,
+            4,
+            5
+          ],
+          "screen_facing": "screen_right",
+          "confidence": "visual_review",
+          "runtime_action_id": null
+        },
+        {
+          "forms": [
+            6,
+            7,
+            8
+          ],
+          "screen_facing": "screen_up",
+          "confidence": "visual_review",
+          "runtime_action_id": null
+        },
+        {
+          "forms": [
+            9,
+            10,
+            11
+          ],
+          "screen_facing": "screen_left",
+          "confidence": "visual_review",
+          "runtime_action_id": null
+        }
+      ],
+      "notes": [
+        "These form subsets are visual review labels, not newly discovered native ANIM groups.",
+        "The native ANIM group lists all 12 forms; do not play it as a single-direction walk.",
+        "Demo role is a visual stand-in; it does not confirm an original character name or allegiance."
+      ]
+    },
+    {
+      "id": "rom.resource.0028EF44.CHAR",
+      "payload_sha256": "8293f1d18603c7cbe0230f8f4277ccb88905b81576e222a45cbd909aeb70945f",
+      "display_label": "绿皮尖耳生物",
+      "official_name": null,
+      "identity_status": "not_verified",
+      "review_batch": "map-actors-01",
+      "evidence": "visual inspection of all 12 original form PNGs; offsets cross-checked with tools/prepare_demo_assets.py",
+      "demo_role": "enemy",
+      "original_story_role": null,
+      "usage_status": "demo_assignment_verified_original_usage_unverified",
+      "source_form_count": 12,
+      "source_animation_group_count": 1,
+      "action_observation": "standing and alternating limb poses; walking cycle candidate",
+      "form_subsets": [
+        {
+          "forms": [
+            0,
+            1,
+            2
+          ],
+          "screen_facing": "screen_down",
+          "confidence": "visual_review",
+          "runtime_action_id": null
+        },
+        {
+          "forms": [
+            3,
+            4,
+            5
+          ],
+          "screen_facing": "screen_right",
+          "confidence": "visual_review",
+          "runtime_action_id": null
+        },
+        {
+          "forms": [
+            6,
+            7,
+            8
+          ],
+          "screen_facing": "screen_up",
+          "confidence": "visual_review",
+          "runtime_action_id": null
+        },
+        {
+          "forms": [
+            9,
+            10,
+            11
+          ],
+          "screen_facing": "screen_left",
+          "confidence": "visual_review",
+          "runtime_action_id": null
+        }
+      ],
+      "notes": [
+        "These form subsets are visual review labels, not newly discovered native ANIM groups.",
+        "The native ANIM group lists all 12 forms; do not play it as a single-direction walk.",
+        "Demo role is a visual stand-in; it does not confirm an original character name or allegiance."
+      ]
+    },
+    {
+      "id": "rom.resource.00295F4C.CHAR",
+      "payload_sha256": "724c0b52e960afdd285dbf4f7e4dc77b2f45ac76c9419c7a2078e04acc2dbdb4",
+      "display_label": "银盔红衣士兵外观",
+      "official_name": null,
+      "identity_status": "not_verified",
+      "review_batch": "map-actors-01",
+      "evidence": "visual inspection of all 12 original form PNGs; offsets cross-checked with tools/prepare_demo_assets.py",
+      "demo_role": "guard",
+      "original_story_role": null,
+      "usage_status": "demo_assignment_verified_original_usage_unverified",
+      "source_form_count": 12,
+      "source_animation_group_count": 1,
+      "action_observation": "standing and alternating limb poses; walking cycle candidate",
+      "form_subsets": [
+        {
+          "forms": [
+            0,
+            1,
+            2
+          ],
+          "screen_facing": "screen_down",
+          "confidence": "visual_review",
+          "runtime_action_id": null
+        },
+        {
+          "forms": [
+            3,
+            4,
+            5
+          ],
+          "screen_facing": "screen_right",
+          "confidence": "visual_review",
+          "runtime_action_id": null
+        },
+        {
+          "forms": [
+            6,
+            7,
+            8
+          ],
+          "screen_facing": "screen_up",
+          "confidence": "visual_review",
+          "runtime_action_id": null
+        },
+        {
+          "forms": [
+            9,
+            10,
+            11
+          ],
+          "screen_facing": "screen_left",
+          "confidence": "visual_review",
+          "runtime_action_id": null
+        }
+      ],
+      "notes": [
+        "These form subsets are visual review labels, not newly discovered native ANIM groups.",
+        "The native ANIM group lists all 12 forms; do not play it as a single-direction walk.",
+        "Demo role is a visual stand-in; it does not confirm an original character name or allegiance."
+      ]
+    },
+    {
+      "id": "rom.resource.002D1C38.CHAR",
+      "payload_sha256": "83eeffad2f6d3207ea39a4837c942cebda542020e62d143d1ea346b95b3d7eca",
+      "display_label": "冠饰长袍人物",
+      "official_name": null,
+      "identity_status": "not_verified",
+      "review_batch": "map-actors-01",
+      "evidence": "visual inspection of all 12 original form PNGs; offsets cross-checked with tools/prepare_demo_assets.py",
+      "demo_role": "mentor",
+      "original_story_role": null,
+      "usage_status": "demo_assignment_verified_original_usage_unverified",
+      "source_form_count": 12,
+      "source_animation_group_count": 1,
+      "action_observation": "standing and alternating limb poses; walking cycle candidate",
+      "form_subsets": [
+        {
+          "forms": [
+            0,
+            1,
+            2
+          ],
+          "screen_facing": "screen_down",
+          "confidence": "visual_review",
+          "runtime_action_id": null
+        },
+        {
+          "forms": [
+            3,
+            4,
+            5
+          ],
+          "screen_facing": "screen_right",
+          "confidence": "visual_review",
+          "runtime_action_id": null
+        },
+        {
+          "forms": [
+            6,
+            7,
+            8
+          ],
+          "screen_facing": "screen_up",
+          "confidence": "visual_review",
+          "runtime_action_id": null
+        },
+        {
+          "forms": [
+            9,
+            10,
+            11
+          ],
+          "screen_facing": "screen_left",
+          "confidence": "visual_review",
+          "runtime_action_id": null
+        }
+      ],
+      "notes": [
+        "These form subsets are visual review labels, not newly discovered native ANIM groups.",
+        "The native ANIM group lists all 12 forms; do not play it as a single-direction walk.",
+        "Demo role is a visual stand-in; it does not confirm an original character name or allegiance."
+      ]
+    }
+  ]
+}

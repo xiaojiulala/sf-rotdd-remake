@@ -85,6 +85,10 @@
     {
       "id": "map_palette",
       "name": "场景引用色板"
+    },
+    {
+      "id": "standalone_background",
+      "name": "独立图块背景／标题与标识画面"
     }
   ],
   "ranges": [
@@ -327,6 +331,183 @@
       "category": "weapon_sprite",
       "label": "刀刃／斩击图形候选",
       "evidence": "reviewed_contact_sheet_first_frame"
+    }
+  },
+  "structural_overrides": {
+    "00321DF4_CHAR": {
+      "category": "standalone_background",
+      "label": "天空背景层（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "0032A2E0_CHAR": {
+      "category": "standalone_background",
+      "label": "山地草地背景（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "0033549C_CHAR": {
+      "category": "standalone_background",
+      "label": "石墙木平台背景（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "0033AF74_CHAR": {
+      "category": "standalone_background",
+      "label": "山地草地背景变体（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "0033E8C4_CHAR": {
+      "category": "standalone_background",
+      "label": "岩壁背景（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "00343EB4_CHAR": {
+      "category": "standalone_background",
+      "label": "沙地山脉背景（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "00347780_CHAR": {
+      "category": "standalone_background",
+      "label": "村屋与城墙背景（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "0034CDB4_CHAR": {
+      "category": "standalone_background",
+      "label": "冰窟背景（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "003533DC_CHAR": {
+      "category": "standalone_background",
+      "label": "室内帷幔背景（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "00359A44_CHAR": {
+      "category": "standalone_background",
+      "label": "彩窗大厅背景（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "0036002C_CHAR": {
+      "category": "standalone_background",
+      "label": "峡谷背景（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "00365594_CHAR": {
+      "category": "standalone_background",
+      "label": "针叶林背景（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "0036B9B0_CHAR": {
+      "category": "standalone_background",
+      "label": "林地背景（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "0036FABC_CHAR": {
+      "category": "standalone_background",
+      "label": "悬崖水岸背景（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "0037475C_CHAR": {
+      "category": "standalone_background",
+      "label": "海面群岛背景（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "00376C08_CHAR": {
+      "category": "standalone_background",
+      "label": "石阶遗迹背景（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "0037C2FC_CHAR": {
+      "category": "standalone_background",
+      "label": "墙体与山地背景（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "00382234_CHAR": {
+      "category": "standalone_background",
+      "label": "船首与码头背景（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "0038792C_CHAR": {
+      "category": "standalone_background",
+      "label": "绿色平台背景（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "0038DF54_CHAR": {
+      "category": "standalone_background",
+      "label": "峭壁聚落背景（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "00393BB4_CHAR": {
+      "category": "standalone_background",
+      "label": "石室背景（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "00399E14_CHAR": {
+      "category": "standalone_background",
+      "label": "绿色石室背景（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "0039FF98_CHAR": {
+      "category": "standalone_background",
+      "label": "蓝色纹理背景（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "003A65C0_CHAR": {
+      "category": "standalone_background",
+      "label": "熔岩石柱背景（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "003ACC28_CHAR": {
+      "category": "standalone_background",
+      "label": "火把石门背景（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "003B2F80_CHAR": {
+      "category": "standalone_background",
+      "label": "废墟石墙背景（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "003B8004_CHAR": {
+      "category": "standalone_background",
+      "label": "船甲板背景（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "0069C9E8_CHAR": {
+      "category": "standalone_background",
+      "label": "放射光芒背景（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "006B6F34_CHAR": {
+      "category": "standalone_background",
+      "label": "持书人物插画（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "006BC668_CHAR": {
+      "category": "standalone_background",
+      "label": "装饰铭牌画面（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "006C26D0_CHAR": {
+      "category": "standalone_background",
+      "label": "日落城堡剪影（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "006C7FD0_CHAR": {
+      "category": "standalone_background",
+      "label": "火焰背景层（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "006CF900_CHAR": {
+      "category": "standalone_background",
+      "label": "怪物组合插画（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "006D36FC_CHAR": {
+      "category": "standalone_background",
+      "label": "制作标识画面（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
+    },
+    "006D5050_CHAR": {
+      "category": "standalone_background",
+      "label": "SEGA 标识画面（外观描述）",
+      "evidence": "native_background_loader_map_upload_and_bpp_verified; original-investigation.json"
     }
   }
 }
