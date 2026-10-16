@@ -14,6 +14,7 @@
     "unparsed_graphics": 0,
     "scenes": 117,
     "resolved_standalone_backgrounds": 35,
+    "script_map_state_recipes": 47,
     "static_backgrounds": 91,
     "partial_updates": 25,
     "no_base_load_entries": 1,
@@ -113497,7 +113498,11 @@
       "status": "requires_previous_scene_state",
       "predecessor_scene": null,
       "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
-      "layout_status": "native_loader_verified_buffers"
+      "layout_status": "native_loader_verified_buffers",
+      "script_placement_ids": [
+        "rom.script.main.line.33523"
+      ],
+      "script_state_status": "script_contexts_recorded_runtime_activation_unverified"
     },
     {
       "id": "rom.scene.003",
@@ -113905,7 +113910,14 @@
       "status": "requires_previous_scene_state",
       "predecessor_scene": null,
       "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
-      "layout_status": "native_loader_verified_buffers"
+      "layout_status": "native_loader_verified_buffers",
+      "script_placement_ids": [
+        "rom.script.main.line.05966",
+        "rom.script.main.line.06154",
+        "rom.script.main.line.16215",
+        "rom.script.main.line.16224"
+      ],
+      "script_state_status": "script_contexts_recorded_runtime_activation_unverified"
     },
     {
       "id": "rom.scene.011",
@@ -114068,7 +114080,12 @@
       "status": "requires_previous_scene_state",
       "predecessor_scene": null,
       "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
-      "layout_status": "native_loader_verified_buffers"
+      "layout_status": "native_loader_verified_buffers",
+      "script_placement_ids": [
+        "rom.script.main.line.17705",
+        "rom.script.main.line.17995"
+      ],
+      "script_state_status": "script_contexts_recorded_runtime_activation_unverified"
     },
     {
       "id": "rom.scene.014",
@@ -114159,7 +114176,12 @@
       "status": "requires_previous_scene_state",
       "predecessor_scene": null,
       "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
-      "layout_status": "native_loader_verified_buffers"
+      "layout_status": "native_loader_verified_buffers",
+      "script_placement_ids": [
+        "rom.script.main.line.17995",
+        "rom.script.main.line.18490"
+      ],
+      "script_state_status": "script_contexts_recorded_runtime_activation_unverified"
     },
     {
       "id": "rom.scene.016",
@@ -114374,7 +114396,11 @@
       "status": "requires_previous_scene_state",
       "predecessor_scene": null,
       "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
-      "layout_status": "native_loader_verified_buffers"
+      "layout_status": "native_loader_verified_buffers",
+      "script_placement_ids": [
+        "rom.script.main.line.18982"
+      ],
+      "script_state_status": "script_contexts_recorded_runtime_activation_unverified"
     },
     {
       "id": "rom.scene.020",
@@ -114408,7 +114434,11 @@
       "status": "requires_previous_scene_state",
       "predecessor_scene": null,
       "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
-      "layout_status": "native_loader_verified_buffers"
+      "layout_status": "native_loader_verified_buffers",
+      "script_placement_ids": [
+        "rom.script.main.line.19865"
+      ],
+      "script_state_status": "script_contexts_recorded_runtime_activation_unverified"
     },
     {
       "id": "rom.scene.021",
@@ -114650,7 +114680,14 @@
       "status": "requires_previous_scene_state",
       "predecessor_scene": null,
       "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
-      "layout_status": "native_loader_verified_buffers"
+      "layout_status": "native_loader_verified_buffers",
+      "script_placement_ids": [
+        "rom.script.main.line.06696",
+        "rom.script.main.line.06817",
+        "rom.script.main.line.20236",
+        "rom.script.main.line.20241"
+      ],
+      "script_state_status": "script_contexts_recorded_runtime_activation_unverified"
     },
     {
       "id": "rom.scene.027",
@@ -114843,7 +114880,14 @@
       "status": "requires_previous_scene_state",
       "predecessor_scene": null,
       "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
-      "layout_status": "native_loader_verified_buffers"
+      "layout_status": "native_loader_verified_buffers",
+      "script_placement_ids": [
+        "rom.script.main.line.20965",
+        "rom.script.main.line.21146",
+        "rom.script.main.line.21148",
+        "rom.script.main.line.21150"
+      ],
+      "script_state_status": "script_contexts_recorded_runtime_activation_unverified"
     },
     {
       "id": "rom.scene.030",
@@ -115100,7 +115144,12 @@
       "status": "requires_previous_scene_state",
       "predecessor_scene": null,
       "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
-      "layout_status": "native_loader_verified_buffers"
+      "layout_status": "native_loader_verified_buffers",
+      "script_placement_ids": [
+        "rom.script.main.line.22460",
+        "rom.script.main.line.22463"
+      ],
+      "script_state_status": "script_contexts_recorded_runtime_activation_unverified"
     },
     {
       "id": "rom.scene.035",
@@ -115679,7 +115728,12 @@
       "status": "requires_previous_scene_state",
       "predecessor_scene": null,
       "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
-      "layout_status": "native_loader_verified_buffers"
+      "layout_status": "native_loader_verified_buffers",
+      "script_placement_ids": [
+        "rom.script.main.line.08351",
+        "rom.script.main.line.08610"
+      ],
+      "script_state_status": "script_contexts_recorded_runtime_activation_unverified"
     },
     {
       "id": "rom.scene.046",
@@ -115872,7 +115926,16 @@
       "status": "requires_previous_scene_state",
       "predecessor_scene": null,
       "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
-      "layout_status": "native_loader_verified_buffers"
+      "layout_status": "native_loader_verified_buffers",
+      "script_placement_ids": [
+        "rom.script.main.line.08661",
+        "rom.script.main.line.08746",
+        "rom.script.main.line.25400",
+        "rom.script.main.line.25402",
+        "rom.script.main.line.25404",
+        "rom.script.main.line.25493"
+      ],
+      "script_state_status": "script_contexts_recorded_runtime_activation_unverified"
     },
     {
       "id": "rom.scene.049",
@@ -115968,7 +116031,12 @@
       "status": "requires_previous_scene_state",
       "predecessor_scene": null,
       "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
-      "layout_status": "native_loader_verified_buffers"
+      "layout_status": "native_loader_verified_buffers",
+      "script_placement_ids": [
+        "rom.script.main.line.25613",
+        "rom.script.main.line.25674"
+      ],
+      "script_state_status": "script_contexts_recorded_runtime_activation_unverified"
     },
     {
       "id": "rom.scene.051",
@@ -116223,7 +116291,16 @@
       "status": "requires_previous_scene_state",
       "predecessor_scene": null,
       "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
-      "layout_status": "native_loader_verified_buffers"
+      "layout_status": "native_loader_verified_buffers",
+      "script_placement_ids": [
+        "rom.script.main.line.09324",
+        "rom.script.main.line.09326",
+        "rom.script.main.line.25926",
+        "rom.script.main.line.27058",
+        "rom.script.main.line.27158",
+        "rom.script.main.line.27160"
+      ],
+      "script_state_status": "script_contexts_recorded_runtime_activation_unverified"
     },
     {
       "id": "rom.scene.055",
@@ -116574,7 +116651,11 @@
       "status": "requires_previous_scene_state",
       "predecessor_scene": null,
       "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
-      "layout_status": "native_loader_verified_buffers"
+      "layout_status": "native_loader_verified_buffers",
+      "script_placement_ids": [
+        "rom.script.main.line.27524"
+      ],
+      "script_state_status": "script_contexts_recorded_runtime_activation_unverified"
     },
     {
       "id": "rom.scene.062",
@@ -116806,7 +116887,13 @@
       "status": "requires_previous_scene_state",
       "predecessor_scene": null,
       "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
-      "layout_status": "native_loader_verified_buffers"
+      "layout_status": "native_loader_verified_buffers",
+      "script_placement_ids": [
+        "rom.script.main.line.10053",
+        "rom.script.main.line.10200",
+        "rom.script.main.line.28861"
+      ],
+      "script_state_status": "script_contexts_recorded_runtime_activation_unverified"
     },
     {
       "id": "rom.scene.067",
@@ -116902,7 +116989,13 @@
       "status": "requires_previous_scene_state",
       "predecessor_scene": null,
       "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
-      "layout_status": "native_loader_verified_buffers"
+      "layout_status": "native_loader_verified_buffers",
+      "script_placement_ids": [
+        "rom.script.main.line.28962",
+        "rom.script.main.line.29286",
+        "rom.script.main.line.29289"
+      ],
+      "script_state_status": "script_contexts_recorded_runtime_activation_unverified"
     },
     {
       "id": "rom.scene.069",
@@ -117293,7 +117386,14 @@
       "status": "requires_previous_scene_state",
       "predecessor_scene": null,
       "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
-      "layout_status": "native_loader_verified_buffers"
+      "layout_status": "native_loader_verified_buffers",
+      "script_placement_ids": [
+        "rom.script.main.line.31328",
+        "rom.script.main.line.31392",
+        "rom.script.main.line.31395",
+        "rom.script.main.line.31398"
+      ],
+      "script_state_status": "script_contexts_recorded_runtime_activation_unverified"
     },
     {
       "id": "rom.scene.076",
@@ -117431,7 +117531,17 @@
       "status": "requires_previous_scene_state",
       "predecessor_scene": null,
       "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
-      "layout_status": "native_loader_verified_buffers"
+      "layout_status": "native_loader_verified_buffers",
+      "script_placement_ids": [
+        "rom.script.main.line.10890",
+        "rom.script.main.line.10891",
+        "rom.script.main.line.10968",
+        "rom.script.main.line.10969",
+        "rom.script.main.line.31907",
+        "rom.script.main.line.32405",
+        "rom.script.main.line.32407"
+      ],
+      "script_state_status": "script_contexts_recorded_runtime_activation_unverified"
     },
     {
       "id": "rom.scene.079",
@@ -117542,7 +117652,12 @@
       "status": "requires_previous_scene_state",
       "predecessor_scene": null,
       "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
-      "layout_status": "native_loader_verified_buffers"
+      "layout_status": "native_loader_verified_buffers",
+      "script_placement_ids": [
+        "rom.script.main.line.32276",
+        "rom.script.main.line.32278"
+      ],
+      "script_state_status": "script_contexts_recorded_runtime_activation_unverified"
     },
     {
       "id": "rom.scene.081",
@@ -117633,7 +117748,11 @@
       "status": "requires_previous_scene_state",
       "predecessor_scene": null,
       "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
-      "layout_status": "native_loader_verified_buffers"
+      "layout_status": "native_loader_verified_buffers",
+      "script_placement_ids": [
+        "rom.script.main.line.31609"
+      ],
+      "script_state_status": "script_contexts_recorded_runtime_activation_unverified"
     },
     {
       "id": "rom.scene.083",
@@ -117707,7 +117826,13 @@
       "status": "requires_previous_scene_state",
       "predecessor_scene": null,
       "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
-      "layout_status": "native_loader_verified_buffers"
+      "layout_status": "native_loader_verified_buffers",
+      "script_placement_ids": [
+        "rom.script.main.line.31738",
+        "rom.script.main.line.31740",
+        "rom.script.main.line.31742"
+      ],
+      "script_state_status": "script_contexts_recorded_runtime_activation_unverified"
     },
     {
       "id": "rom.scene.084",
@@ -117850,7 +117975,11 @@
       "status": "requires_previous_scene_state",
       "predecessor_scene": null,
       "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
-      "layout_status": "native_loader_verified_buffers"
+      "layout_status": "native_loader_verified_buffers",
+      "script_placement_ids": [
+        "rom.script.main.line.33256"
+      ],
+      "script_state_status": "script_contexts_recorded_runtime_activation_unverified"
     },
     {
       "id": "rom.scene.087",
@@ -117998,7 +118127,14 @@
       "status": "requires_previous_scene_state",
       "predecessor_scene": null,
       "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
-      "layout_status": "native_loader_verified_buffers"
+      "layout_status": "native_loader_verified_buffers",
+      "script_placement_ids": [
+        "rom.script.main.line.11416",
+        "rom.script.main.line.11418",
+        "rom.script.main.line.11420",
+        "rom.script.main.line.33625"
+      ],
+      "script_state_status": "script_contexts_recorded_runtime_activation_unverified"
     },
     {
       "id": "rom.scene.090",
@@ -118089,7 +118225,13 @@
       "status": "requires_previous_scene_state",
       "predecessor_scene": null,
       "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
-      "layout_status": "native_loader_verified_buffers"
+      "layout_status": "native_loader_verified_buffers",
+      "script_placement_ids": [
+        "rom.script.main.line.11634",
+        "rom.script.main.line.11859",
+        "rom.script.main.line.11965"
+      ],
+      "script_state_status": "script_contexts_recorded_runtime_activation_unverified"
     },
     {
       "id": "rom.scene.092",
@@ -118584,7 +118726,12 @@
       "status": "requires_previous_scene_state",
       "predecessor_scene": null,
       "buffer_semantics": "append_to_first_free_slot_not_in_place_patch",
-      "layout_status": "native_loader_verified_buffers"
+      "layout_status": "native_loader_verified_buffers",
+      "script_placement_ids": [
+        "rom.script.main.line.01287",
+        "rom.script.main.line.33427"
+      ],
+      "script_state_status": "script_contexts_recorded_runtime_activation_unverified"
     },
     {
       "id": "rom.scene.101",
@@ -119470,6 +119617,8 @@
     }
   ],
   "investigation_sha256": "61a37b0d5603773dc12ef1033f7816c4a3d323054218df346de7b7f3a61ed356",
+  "scene_events_sha256": "663f3b2b9ad7f9fe910dc1367f8bd9f66a5a1e40613206aea1cc005c5913915d",
+  "scene_states_sha256": "29aa437b7a0fbc7e6af18c26fd1f1aa4c29ebddfde7729c5e9e67cb38a2db220",
   "standalone_backgrounds": [
     {
       "id": "rom.resource.00321DF4.CHAR",
@@ -125536,12 +125685,15 @@
   },
   "coverage_scope": {
     "included": "previously extracted graphics and static scene structures only",
+    "partially_audited": [
+      "main_event_script_graphics_commands"
+    ],
     "not_audited": [
       "music",
       "sound_effects",
       "text",
       "dialogue",
-      "event_scripts",
+      "complete_event_script_semantics",
       "runtime_sprite_scene_links"
     ]
   },

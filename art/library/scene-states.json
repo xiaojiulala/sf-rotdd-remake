@@ -1,0 +1,4165 @@
+{
+  "schema_version": 1,
+  "rom_sha256": "16018e876c3f2fe6592473abae6800816ede878f86b1716beb611f16862718c4",
+  "scene_events_sha256": "663f3b2b9ad7f9fe910dc1367f8bd9f66a5a1e40613206aea1cc005c5913915d",
+  "summary": {
+    "map_state_recipes": 47,
+    "native_real_map_patch_cases": 47,
+    "default_states_assigned": 0
+  },
+  "states": [
+    {
+      "id": "rom.map-state.003.aux002.s0.x20.y0",
+      "base_selector_id": 3,
+      "auxiliary_selector_id": 2,
+      "source_slot": 0,
+      "destination_tile_xy": [
+        20,
+        0
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.33523",
+          "line": 33523,
+          "label": 1602,
+          "rom_offset": 4214086,
+          "lexical_guards": [
+            {
+              "line": 33520,
+              "expression": "(%n10>=60)",
+              "branch": true
+            }
+          ],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 33519,
+          "auxiliary_load_lines": [
+            33522
+          ]
+        }
+      ],
+      "image": "scene-states/base003-aux002-s0-x20-y0/composite.png",
+      "location_image": "scene-states/base003-aux002-s0-x20-y0/patch-location.png",
+      "before_image": "scene-states/base003-aux002-s0-x20-y0/before.png",
+      "width": 384,
+      "height": 352,
+      "tile_px": 8,
+      "directory": "scene-states/base003-aux002-s0-x20-y0",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 48,
+          "height": 44,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "0ff8ecd0b31ceea787da1d7d6993c58604b4fe65a6b4f7f3425ab002429f3376",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "0d1292b8d1a679523c6c6ef5900cfae5f40059e439a47e3a14ddc9a18eed426e",
+              "width": 48,
+              "height": 44,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 48,
+          "height": 44,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "44c7c1093e84c81e03db546f367c464597aca80c4b884a38114f852f3e5d1f49",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "10e2103ee73921931a7828ebdf325d3a3a64c7a90cc1da5c0ca6fe17b1e3dd78",
+              "width": 48,
+              "height": 44,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7253980,
+        7257068,
+        7302728,
+        7277580
+      ],
+      "palette_offset": 7312984
+    },
+    {
+      "id": "rom.map-state.008.aux010.s0.x66.y78",
+      "base_selector_id": 8,
+      "auxiliary_selector_id": 10,
+      "source_slot": 0,
+      "destination_tile_xy": [
+        66,
+        78
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.05966",
+          "line": 5966,
+          "label": 146,
+          "rom_offset": 3973016,
+          "lexical_guards": [],
+          "evidence": "registration_context_candidate",
+          "base_load_line": 16211,
+          "auxiliary_load_lines": [
+            5965
+          ]
+        },
+        {
+          "placement_id": "rom.script.main.line.16215",
+          "line": 16215,
+          "label": 148,
+          "rom_offset": 4065219,
+          "lexical_guards": [
+            {
+              "line": 16212,
+              "expression": "(%n10>=60)",
+              "branch": true
+            }
+          ],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 16211,
+          "auxiliary_load_lines": [
+            16214
+          ]
+        }
+      ],
+      "image": "scene-states/base008-aux010-s0-x66-y78/composite.png",
+      "location_image": "scene-states/base008-aux010-s0-x66-y78/patch-location.png",
+      "before_image": "scene-states/base008-aux010-s0-x66-y78/before.png",
+      "width": 792,
+      "height": 768,
+      "tile_px": 8,
+      "directory": "scene-states/base008-aux010-s0-x66-y78",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 99,
+          "height": 96,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "4f77d656df7fc2aa7ab0cc5037cb7d428915d115a8fd2ac2bcb3ca34c12c5116",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "e459f0aa986fa9b792874e96dc8640a14194513e4daa214ba30eed867d674c39",
+              "width": 99,
+              "height": 96,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [
+        {
+          "requested": 4752,
+          "capacity": 4800
+        }
+      ],
+      "banks": [
+        7369308,
+        7372396,
+        7382652,
+        7392908
+      ],
+      "palette_offset": 7402140
+    },
+    {
+      "id": "rom.map-state.009.aux010.s0.x66.y78",
+      "base_selector_id": 9,
+      "auxiliary_selector_id": 10,
+      "source_slot": 0,
+      "destination_tile_xy": [
+        66,
+        78
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.05966",
+          "line": 5966,
+          "label": 146,
+          "rom_offset": 3973016,
+          "lexical_guards": [],
+          "evidence": "registration_context_candidate",
+          "base_load_line": 16220,
+          "auxiliary_load_lines": [
+            5965
+          ]
+        },
+        {
+          "placement_id": "rom.script.main.line.06154",
+          "line": 6154,
+          "label": 167,
+          "rom_offset": 3974393,
+          "lexical_guards": [],
+          "evidence": "registration_context_candidate",
+          "base_load_line": 16220,
+          "auxiliary_load_lines": [
+            6153
+          ]
+        },
+        {
+          "placement_id": "rom.script.main.line.16224",
+          "line": 16224,
+          "label": 172,
+          "rom_offset": 4065278,
+          "lexical_guards": [
+            {
+              "line": 16221,
+              "expression": "(%n10>=60)",
+              "branch": true
+            }
+          ],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 16220,
+          "auxiliary_load_lines": [
+            16223
+          ]
+        }
+      ],
+      "image": "scene-states/base009-aux010-s0-x66-y78/composite.png",
+      "location_image": "scene-states/base009-aux010-s0-x66-y78/patch-location.png",
+      "before_image": "scene-states/base009-aux010-s0-x66-y78/before.png",
+      "width": 792,
+      "height": 768,
+      "tile_px": 8,
+      "directory": "scene-states/base009-aux010-s0-x66-y78",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 99,
+          "height": 96,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "4f77d656df7fc2aa7ab0cc5037cb7d428915d115a8fd2ac2bcb3ca34c12c5116",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "e459f0aa986fa9b792874e96dc8640a14194513e4daa214ba30eed867d674c39",
+              "width": 99,
+              "height": 96,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [
+        {
+          "requested": 4752,
+          "capacity": 4800
+        }
+      ],
+      "banks": [
+        7369308,
+        7372396,
+        7382652,
+        7392908
+      ],
+      "palette_offset": 7402140
+    },
+    {
+      "id": "rom.map-state.012.aux013.s0.x70.y66",
+      "base_selector_id": 12,
+      "auxiliary_selector_id": 13,
+      "source_slot": 0,
+      "destination_tile_xy": [
+        70,
+        66
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.17995",
+          "line": 17995,
+          "label": 779,
+          "rom_offset": 4080285,
+          "lexical_guards": [
+            {
+              "line": 17945,
+              "expression": "(%n10<130)",
+              "branch": false
+            }
+          ],
+          "evidence": "registration_context_candidate",
+          "base_load_line": 17701,
+          "auxiliary_load_lines": [
+            17702
+          ]
+        }
+      ],
+      "image": "scene-states/base012-aux013-s0-x70-y66/composite.png",
+      "location_image": "scene-states/base012-aux013-s0-x70-y66/patch-location.png",
+      "before_image": "scene-states/base012-aux013-s0-x70-y66/before.png",
+      "width": 832,
+      "height": 768,
+      "tile_px": 8,
+      "directory": "scene-states/base012-aux013-s0-x70-y66",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 104,
+          "height": 96,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "5af68ee738578b22d8bd7632c303f3131354f8724e1c7684e2494f194c0d3fc3",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "fc2e8d34787135b8923ef2dd1922cd904e976dba430f3af69439e3d4e66d60b1",
+              "width": 104,
+              "height": 96,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 104,
+          "height": 96,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "9bee8da2574cadd932955acdf28b42b9e74be7c02a989a81226bd0f5c41700ba",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "2754e815d3b9b701a7a79308f7e2eef7673362a1fed70e375b692c08a6f55afa",
+              "width": 104,
+              "height": 96,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7449412,
+        7257068,
+        7267324,
+        7452500
+      ],
+      "palette_offset": 7461732
+    },
+    {
+      "id": "rom.map-state.012.aux013.s2.x24.y44",
+      "base_selector_id": 12,
+      "auxiliary_selector_id": 13,
+      "source_slot": 2,
+      "destination_tile_xy": [
+        24,
+        44
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.17705",
+          "line": 17705,
+          "label": 770,
+          "rom_offset": 4077758,
+          "lexical_guards": [
+            {
+              "line": 17703,
+              "expression": "(%n10==180)",
+              "branch": true
+            }
+          ],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 17701,
+          "auxiliary_load_lines": [
+            17702
+          ]
+        }
+      ],
+      "image": "scene-states/base012-aux013-s2-x24-y44/composite.png",
+      "location_image": "scene-states/base012-aux013-s2-x24-y44/patch-location.png",
+      "before_image": "scene-states/base012-aux013-s2-x24-y44/before.png",
+      "width": 832,
+      "height": 768,
+      "tile_px": 8,
+      "directory": "scene-states/base012-aux013-s2-x24-y44",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 104,
+          "height": 96,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "cf91c556ccb441aae61273601edf056b0a08b49a766086fa327eaa045ef50954",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "a4c14404f397b20b65da0aa3af4fe76b855a554cb88a13a194edeb00d13cf9c9",
+              "width": 104,
+              "height": 96,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 104,
+          "height": 96,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "9bee8da2574cadd932955acdf28b42b9e74be7c02a989a81226bd0f5c41700ba",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "2754e815d3b9b701a7a79308f7e2eef7673362a1fed70e375b692c08a6f55afa",
+              "width": 104,
+              "height": 96,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7449412,
+        7257068,
+        7267324,
+        7452500
+      ],
+      "palette_offset": 7461732
+    },
+    {
+      "id": "rom.map-state.014.aux015.s0.x70.y66",
+      "base_selector_id": 14,
+      "auxiliary_selector_id": 15,
+      "source_slot": 0,
+      "destination_tile_xy": [
+        70,
+        66
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.17995",
+          "line": 17995,
+          "label": 779,
+          "rom_offset": 4080285,
+          "lexical_guards": [
+            {
+              "line": 17945,
+              "expression": "(%n10<130)",
+              "branch": false
+            }
+          ],
+          "evidence": "registration_context_candidate",
+          "base_load_line": 18486,
+          "auxiliary_load_lines": [
+            18487
+          ]
+        },
+        {
+          "placement_id": "rom.script.main.line.18490",
+          "line": 18490,
+          "label": 803,
+          "rom_offset": 4083522,
+          "lexical_guards": [
+            {
+              "line": 18488,
+              "expression": "(%n10>=140)",
+              "branch": true
+            }
+          ],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 18486,
+          "auxiliary_load_lines": [
+            18487
+          ]
+        }
+      ],
+      "image": "scene-states/base014-aux015-s0-x70-y66/composite.png",
+      "location_image": "scene-states/base014-aux015-s0-x70-y66/patch-location.png",
+      "before_image": "scene-states/base014-aux015-s0-x70-y66/before.png",
+      "width": 832,
+      "height": 640,
+      "tile_px": 8,
+      "directory": "scene-states/base014-aux015-s0-x70-y66",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 104,
+          "height": 80,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "b007b85968a645765a03e7ab737830096b5bdfbfaf8f2270a1e21e1f2672b138",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "fcb077aa56eb67debb6e5a6098eebc9c75d0670126a5b54fe8af6dd300280fe8",
+              "width": 104,
+              "height": 80,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 104,
+          "height": 80,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "edf2f072a488ceeb8a30af19a55812af8e1e9290f8bc453930907e05689f28ae",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "bc5b9d87692bb5daadfb86e9c8e3f04ac64cc49c085f056e97f695ab802e12df",
+              "width": 104,
+              "height": 80,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7449412,
+        7257068,
+        7267324,
+        7452500
+      ],
+      "palette_offset": 7472588
+    },
+    {
+      "id": "rom.map-state.018.aux019.s0.x58.y95",
+      "base_selector_id": 18,
+      "auxiliary_selector_id": 19,
+      "source_slot": 0,
+      "destination_tile_xy": [
+        58,
+        95
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.18982",
+          "line": 18982,
+          "label": 817,
+          "rom_offset": 4088207,
+          "lexical_guards": [
+            {
+              "line": 18979,
+              "expression": "(%n10>=130)",
+              "branch": true
+            }
+          ],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 18978,
+          "auxiliary_load_lines": [
+            18981
+          ]
+        }
+      ],
+      "image": "scene-states/base018-aux019-s0-x58-y95/composite.png",
+      "location_image": "scene-states/base018-aux019-s0-x58-y95/patch-location.png",
+      "before_image": "scene-states/base018-aux019-s0-x58-y95/before.png",
+      "width": 1024,
+      "height": 1024,
+      "tile_px": 8,
+      "directory": "scene-states/base018-aux019-s0-x58-y95",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 128,
+          "height": 128,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "894826cab68dba1a5a2a24d1670c9564d9235f45499c60c809c2016931ef8940",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "6545ae0272b1b5b19146ea9b3b00143f791c3f3fd0df73e609451a3b64e24030",
+              "width": 128,
+              "height": 128,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 128,
+          "height": 128,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "51c4de171c284a62a1684e7fbf8e63c15bf015709c1d1d42c9d47c1304912771",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "69d9ca68535f8a19a5ed5f1ea1a2fa63a3b1951c5a96fe7c709d5365cc722be7",
+              "width": 128,
+              "height": 128,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7449412,
+        7510316,
+        7267324,
+        7520572
+      ],
+      "palette_offset": 7529804
+    },
+    {
+      "id": "rom.map-state.018.aux020.s0.x96.y90",
+      "base_selector_id": 18,
+      "auxiliary_selector_id": 20,
+      "source_slot": 0,
+      "destination_tile_xy": [
+        96,
+        90
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.19865",
+          "line": 19865,
+          "label": 854,
+          "rom_offset": 4096300,
+          "lexical_guards": [],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 19863,
+          "auxiliary_load_lines": [
+            19864
+          ]
+        }
+      ],
+      "image": "scene-states/base018-aux020-s0-x96-y90/composite.png",
+      "location_image": "scene-states/base018-aux020-s0-x96-y90/patch-location.png",
+      "before_image": "scene-states/base018-aux020-s0-x96-y90/before.png",
+      "width": 1024,
+      "height": 1024,
+      "tile_px": 8,
+      "directory": "scene-states/base018-aux020-s0-x96-y90",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 128,
+          "height": 128,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "0b80a49ed998af17adc55c552ec623b1437a35711c1fe659c41eede600763439",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "0696c31e1544eff219683303a1a337f80f2071a6fb39b559a25cde54195497fb",
+              "width": 128,
+              "height": 128,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 128,
+          "height": 128,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "2e27d29f2f7f62550863701813719f623dad247039f795e6a49ec30199097606",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "69d9ca68535f8a19a5ed5f1ea1a2fa63a3b1951c5a96fe7c709d5365cc722be7",
+              "width": 128,
+              "height": 128,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7449412,
+        7510316,
+        7267324,
+        7520572
+      ],
+      "palette_offset": 7529804
+    },
+    {
+      "id": "rom.map-state.025.aux026.s0.x74.y74",
+      "base_selector_id": 25,
+      "auxiliary_selector_id": 26,
+      "source_slot": 0,
+      "destination_tile_xy": [
+        74,
+        74
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.06696",
+          "line": 6696,
+          "label": 210,
+          "rom_offset": 3978588,
+          "lexical_guards": [],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 6694,
+          "auxiliary_load_lines": [
+            6695
+          ]
+        },
+        {
+          "placement_id": "rom.script.main.line.20236",
+          "line": 20236,
+          "label": 881,
+          "rom_offset": 4099200,
+          "lexical_guards": [
+            {
+              "line": 20234,
+              "expression": "((%n10>=10)&&(%n10<210))",
+              "branch": true
+            }
+          ],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 20229,
+          "auxiliary_load_lines": [
+            20230
+          ]
+        }
+      ],
+      "image": "scene-states/base025-aux026-s0-x74-y74/composite.png",
+      "location_image": "scene-states/base025-aux026-s0-x74-y74/patch-location.png",
+      "before_image": "scene-states/base025-aux026-s0-x74-y74/before.png",
+      "width": 768,
+      "height": 768,
+      "tile_px": 8,
+      "directory": "scene-states/base025-aux026-s0-x74-y74",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 96,
+          "height": 96,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "43958da1920cd3ad4e708c8692b9b588147a7d20b6005f4003dc62ffc23b7dc5",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "e1fd0c32f56c0b3a9eae8c450c066d32279d5e1e3fe697d4f7f8d6c06d0a4d20",
+              "width": 96,
+              "height": 96,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7369308,
+        7372396,
+        7570208,
+        7392908
+      ],
+      "palette_offset": 7580464
+    },
+    {
+      "id": "rom.map-state.025.aux026.s1.x74.y74",
+      "base_selector_id": 25,
+      "auxiliary_selector_id": 26,
+      "source_slot": 1,
+      "destination_tile_xy": [
+        74,
+        74
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.20241",
+          "line": 20241,
+          "label": 881,
+          "rom_offset": 4099235,
+          "lexical_guards": [
+            {
+              "line": 20239,
+              "expression": "(%n10>=10)",
+              "branch": true
+            }
+          ],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 20229,
+          "auxiliary_load_lines": [
+            20230
+          ]
+        }
+      ],
+      "image": "scene-states/base025-aux026-s1-x74-y74/composite.png",
+      "location_image": "scene-states/base025-aux026-s1-x74-y74/patch-location.png",
+      "before_image": "scene-states/base025-aux026-s1-x74-y74/before.png",
+      "width": 768,
+      "height": 768,
+      "tile_px": 8,
+      "directory": "scene-states/base025-aux026-s1-x74-y74",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 96,
+          "height": 96,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "8a0a46b94987bf8ba3c33ea57cd1ff2263eb4e6d5e4af84b23d90f9a8e831639",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "25b764fc3e99bd0fc07e0e0fa43bf563e81c7a3e46ecde5159c2aefb2ab852ad",
+              "width": 96,
+              "height": 96,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7369308,
+        7372396,
+        7570208,
+        7392908
+      ],
+      "palette_offset": 7580464
+    },
+    {
+      "id": "rom.map-state.028.aux029.s0.x20.y26",
+      "base_selector_id": 28,
+      "auxiliary_selector_id": 29,
+      "source_slot": 0,
+      "destination_tile_xy": [
+        20,
+        26
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.21146",
+          "line": 21146,
+          "label": 934,
+          "rom_offset": 4106816,
+          "lexical_guards": [
+            {
+              "line": 21142,
+              "expression": "(%n0)",
+              "branch": true
+            }
+          ],
+          "evidence": "registration_context_candidate",
+          "base_load_line": 20961,
+          "auxiliary_load_lines": [
+            20962
+          ]
+        }
+      ],
+      "image": "scene-states/base028-aux029-s0-x20-y26/composite.png",
+      "location_image": "scene-states/base028-aux029-s0-x20-y26/patch-location.png",
+      "before_image": "scene-states/base028-aux029-s0-x20-y26/before.png",
+      "width": 768,
+      "height": 768,
+      "tile_px": 8,
+      "directory": "scene-states/base028-aux029-s0-x20-y26",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 96,
+          "height": 96,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "1e57d932fdee01076753f02442bfcdf122f0592beb7d7d133a4c344aa09827a4",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "6b6aec1a767e9fc5c44dd9d70a8032c141526b740078a40203172443cc2d4ebd",
+              "width": 96,
+              "height": 96,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 96,
+          "height": 96,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "2137c3e5592e5f3dfa3f0bd10fc92df7c1a3b2404204f430afde28f28ed344a6",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "2e4efe762cf2fad070b459689a9e546f2675baca95fb57db34ef1c95711e16d6",
+              "width": 96,
+              "height": 96,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7253980,
+        7257068,
+        7603676,
+        7350344
+      ],
+      "palette_offset": 7613932
+    },
+    {
+      "id": "rom.map-state.028.aux029.s1.x20.y26",
+      "base_selector_id": 28,
+      "auxiliary_selector_id": 29,
+      "source_slot": 1,
+      "destination_tile_xy": [
+        20,
+        26
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.21148",
+          "line": 21148,
+          "label": 934,
+          "rom_offset": 4106836,
+          "lexical_guards": [
+            {
+              "line": 21142,
+              "expression": "(%n0)",
+              "branch": true
+            }
+          ],
+          "evidence": "registration_context_candidate",
+          "base_load_line": 20961,
+          "auxiliary_load_lines": [
+            20962
+          ]
+        }
+      ],
+      "image": "scene-states/base028-aux029-s1-x20-y26/composite.png",
+      "location_image": "scene-states/base028-aux029-s1-x20-y26/patch-location.png",
+      "before_image": "scene-states/base028-aux029-s1-x20-y26/before.png",
+      "width": 768,
+      "height": 768,
+      "tile_px": 8,
+      "directory": "scene-states/base028-aux029-s1-x20-y26",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 96,
+          "height": 96,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "8fe9f385e29453b716abea1842d94ed2998b21f6835a855ffa81e2d3513ff155",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "c801a9ac8e0161efa508cf2cbf1f62765c3c7a18f98775c94cc9c53b55008a31",
+              "width": 96,
+              "height": 96,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 96,
+          "height": 96,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "a6dac4adc682131788ed7f0e808a4d5194e0c125d0aef93ce5bedce8fe4a0dd8",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "4a326ce6907f78ff2e289b00cf775c296fcdf2ec4fdaf53a971e364325a9691d",
+              "width": 96,
+              "height": 96,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7253980,
+        7257068,
+        7603676,
+        7350344
+      ],
+      "palette_offset": 7613932
+    },
+    {
+      "id": "rom.map-state.028.aux029.s2.x20.y26",
+      "base_selector_id": 28,
+      "auxiliary_selector_id": 29,
+      "source_slot": 2,
+      "destination_tile_xy": [
+        20,
+        26
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.20965",
+          "line": 20965,
+          "label": 927,
+          "rom_offset": 4105129,
+          "lexical_guards": [
+            {
+              "line": 20963,
+              "expression": "(%n10>=110)",
+              "branch": true
+            }
+          ],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 20961,
+          "auxiliary_load_lines": [
+            20962
+          ]
+        },
+        {
+          "placement_id": "rom.script.main.line.21150",
+          "line": 21150,
+          "label": 934,
+          "rom_offset": 4106856,
+          "lexical_guards": [
+            {
+              "line": 21142,
+              "expression": "(%n0)",
+              "branch": true
+            }
+          ],
+          "evidence": "registration_context_candidate",
+          "base_load_line": 20961,
+          "auxiliary_load_lines": [
+            20962
+          ]
+        }
+      ],
+      "image": "scene-states/base028-aux029-s2-x20-y26/composite.png",
+      "location_image": "scene-states/base028-aux029-s2-x20-y26/patch-location.png",
+      "before_image": "scene-states/base028-aux029-s2-x20-y26/before.png",
+      "width": 768,
+      "height": 768,
+      "tile_px": 8,
+      "directory": "scene-states/base028-aux029-s2-x20-y26",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 96,
+          "height": 96,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "c5dc5f2ab4e2bf0fda8e3b0f6c0ec854dbe031e74ca23045606821f3d78a9935",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "bef5ab087d4c374cc011a6c05110c3f21ac64a39ecc8b2cfc041fbcc8ce1d4e6",
+              "width": 96,
+              "height": 96,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 96,
+          "height": 96,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "ae6fa52ebeb36570025033f367b41f44c7facfe2b55082bac96f07556afe78dc",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "2ec360fc356830db41f8cb86bbc24f6d6c0bb17f48e5a314716c7d3aa9d9c52e",
+              "width": 96,
+              "height": 96,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7253980,
+        7257068,
+        7603676,
+        7350344
+      ],
+      "palette_offset": 7613932
+    },
+    {
+      "id": "rom.map-state.033.aux034.s0.x30.y44",
+      "base_selector_id": 33,
+      "auxiliary_selector_id": 34,
+      "source_slot": 0,
+      "destination_tile_xy": [
+        30,
+        44
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.22460",
+          "line": 22460,
+          "label": 998,
+          "rom_offset": 4117929,
+          "lexical_guards": [],
+          "evidence": "registration_context_candidate",
+          "base_load_line": 22169,
+          "auxiliary_load_lines": [
+            22170
+          ]
+        }
+      ],
+      "image": "scene-states/base033-aux034-s0-x30-y44/composite.png",
+      "location_image": "scene-states/base033-aux034-s0-x30-y44/patch-location.png",
+      "before_image": "scene-states/base033-aux034-s0-x30-y44/before.png",
+      "width": 640,
+      "height": 1024,
+      "tile_px": 8,
+      "directory": "scene-states/base033-aux034-s0-x30-y44",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 80,
+          "height": 128,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "d26ce767e229e9145cf6befeb66cd2fb5b074005ed8065405eb339947591732b",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "88b9f47be336bff60d8b85a86f87b20f682a25fc9c2f871599e038eb9f6035eb",
+              "width": 80,
+              "height": 128,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 80,
+          "height": 128,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "e46d110993d836894423ca35877d6e5572eaaef0ee87dbe35feb698b288c21ab",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "f92cfa4948820cf21762e5a3951eeb73c3bda4d2b3592907db01c42e081817e3",
+              "width": 80,
+              "height": 128,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7253980,
+        7257068,
+        7267324,
+        7520572
+      ],
+      "palette_offset": 7662628
+    },
+    {
+      "id": "rom.map-state.033.aux034.s1.x30.y44",
+      "base_selector_id": 33,
+      "auxiliary_selector_id": 34,
+      "source_slot": 1,
+      "destination_tile_xy": [
+        30,
+        44
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.22463",
+          "line": 22463,
+          "label": 998,
+          "rom_offset": 4117958,
+          "lexical_guards": [],
+          "evidence": "registration_context_candidate",
+          "base_load_line": 22169,
+          "auxiliary_load_lines": [
+            22170
+          ]
+        }
+      ],
+      "image": "scene-states/base033-aux034-s1-x30-y44/composite.png",
+      "location_image": "scene-states/base033-aux034-s1-x30-y44/patch-location.png",
+      "before_image": "scene-states/base033-aux034-s1-x30-y44/before.png",
+      "width": 640,
+      "height": 1024,
+      "tile_px": 8,
+      "directory": "scene-states/base033-aux034-s1-x30-y44",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 80,
+          "height": 128,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "baa7fe6843146a154e03ef90bd571acfaffb8f9806fbe493d03585b607e4d2e4",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "88b9f47be336bff60d8b85a86f87b20f682a25fc9c2f871599e038eb9f6035eb",
+              "width": 80,
+              "height": 128,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 80,
+          "height": 128,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "e46d110993d836894423ca35877d6e5572eaaef0ee87dbe35feb698b288c21ab",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "f92cfa4948820cf21762e5a3951eeb73c3bda4d2b3592907db01c42e081817e3",
+              "width": 80,
+              "height": 128,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7253980,
+        7257068,
+        7267324,
+        7520572
+      ],
+      "palette_offset": 7662628
+    },
+    {
+      "id": "rom.map-state.044.aux045.s0.x104.y26",
+      "base_selector_id": 44,
+      "auxiliary_selector_id": 45,
+      "source_slot": 0,
+      "destination_tile_xy": [
+        104,
+        26
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.08351",
+          "line": 8351,
+          "label": 327,
+          "rom_offset": 3991116,
+          "lexical_guards": [],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 8349,
+          "auxiliary_load_lines": [
+            8350
+          ]
+        }
+      ],
+      "image": "scene-states/base044-aux045-s0-x104-y26/composite.png",
+      "location_image": "scene-states/base044-aux045-s0-x104-y26/patch-location.png",
+      "before_image": "scene-states/base044-aux045-s0-x104-y26/before.png",
+      "width": 1024,
+      "height": 488,
+      "tile_px": 8,
+      "directory": "scene-states/base044-aux045-s0-x104-y26",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 128,
+          "height": 61,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "8437ec9c70ff950518df8469d0a8fed0c06bf8077df05559b8dfd86bd48eb339",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "b4816f295b943a568d17813347badc72aab673882b0d5605d5f238f1a64d73bb",
+              "width": 128,
+              "height": 61,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7369308,
+        7730000,
+        7570208,
+        7392908
+      ],
+      "palette_offset": 7816996
+    },
+    {
+      "id": "rom.map-state.047.aux048.s0.x12.y72",
+      "base_selector_id": 47,
+      "auxiliary_selector_id": 48,
+      "source_slot": 0,
+      "destination_tile_xy": [
+        12,
+        72
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.25400",
+          "line": 25400,
+          "label": 1143,
+          "rom_offset": 4143540,
+          "lexical_guards": [
+            {
+              "line": 25363,
+              "expression": "(%n10<80)",
+              "branch": true
+            },
+            {
+              "line": 25371,
+              "expression": "((%n0)&&(%n10<68))",
+              "branch": true
+            }
+          ],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 25374,
+          "auxiliary_load_lines": [
+            25375
+          ]
+        }
+      ],
+      "image": "scene-states/base047-aux048-s0-x12-y72/composite.png",
+      "location_image": "scene-states/base047-aux048-s0-x12-y72/patch-location.png",
+      "before_image": "scene-states/base047-aux048-s0-x12-y72/before.png",
+      "width": 576,
+      "height": 960,
+      "tile_px": 8,
+      "directory": "scene-states/base047-aux048-s0-x12-y72",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 72,
+          "height": 120,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "1c08885f154f479972e465d1014999d2ef1c52150f72ece37097b1222a38b7aa",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "7d7073b2ee8145a6a5fe5a4a276901986aae6d66c50531194dac878400aa9b04",
+              "width": 72,
+              "height": 120,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 72,
+          "height": 120,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "52d4c352812557240ddfdf01f66aecd565b477363ce1ff6876da9b998bb044d0",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "ccade091c5125be27c464407473601dfed67385d415cd8f83c725d4459d004a1",
+              "width": 72,
+              "height": 120,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7253980,
+        7257068,
+        7267324,
+        7435172
+      ],
+      "palette_offset": 7844708
+    },
+    {
+      "id": "rom.map-state.047.aux048.s1.x12.y72",
+      "base_selector_id": 47,
+      "auxiliary_selector_id": 48,
+      "source_slot": 1,
+      "destination_tile_xy": [
+        12,
+        72
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.25402",
+          "line": 25402,
+          "label": 1143,
+          "rom_offset": 4143559,
+          "lexical_guards": [
+            {
+              "line": 25363,
+              "expression": "(%n10<80)",
+              "branch": true
+            },
+            {
+              "line": 25371,
+              "expression": "((%n0)&&(%n10<68))",
+              "branch": true
+            }
+          ],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 25374,
+          "auxiliary_load_lines": [
+            25375
+          ]
+        }
+      ],
+      "image": "scene-states/base047-aux048-s1-x12-y72/composite.png",
+      "location_image": "scene-states/base047-aux048-s1-x12-y72/patch-location.png",
+      "before_image": "scene-states/base047-aux048-s1-x12-y72/before.png",
+      "width": 576,
+      "height": 960,
+      "tile_px": 8,
+      "directory": "scene-states/base047-aux048-s1-x12-y72",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 72,
+          "height": 120,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "b7cfe3715be9d407a1f340645770aaeaff0b33b19b2c46fe67241e1dab3d8a98",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "3248a7367d5904dc58bf9c749bcd0307d0c325d730f2b2e810f7213340287e9b",
+              "width": 72,
+              "height": 120,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 72,
+          "height": 120,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "e625a9baecc58d6aa072b47de0c6df77a25b9f3bc11e381e82645310a466f45f",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "5378d8919b588a60fc8dc6278d42fcbd730ef34047430078f3e5a7cbdc4ae9e9",
+              "width": 72,
+              "height": 120,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7253980,
+        7257068,
+        7267324,
+        7435172
+      ],
+      "palette_offset": 7844708
+    },
+    {
+      "id": "rom.map-state.047.aux048.s2.x12.y72",
+      "base_selector_id": 47,
+      "auxiliary_selector_id": 48,
+      "source_slot": 2,
+      "destination_tile_xy": [
+        12,
+        72
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.08661",
+          "line": 8661,
+          "label": 342,
+          "rom_offset": 3993739,
+          "lexical_guards": [],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 8659,
+          "auxiliary_load_lines": [
+            8660
+          ]
+        },
+        {
+          "placement_id": "rom.script.main.line.25404",
+          "line": 25404,
+          "label": 1143,
+          "rom_offset": 4143578,
+          "lexical_guards": [
+            {
+              "line": 25363,
+              "expression": "(%n10<80)",
+              "branch": true
+            },
+            {
+              "line": 25371,
+              "expression": "((%n0)&&(%n10<68))",
+              "branch": true
+            }
+          ],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 25374,
+          "auxiliary_load_lines": [
+            25375
+          ]
+        },
+        {
+          "placement_id": "rom.script.main.line.25493",
+          "line": 25493,
+          "label": 1180,
+          "rom_offset": 4144400,
+          "lexical_guards": [
+            {
+              "line": 25490,
+              "expression": "(%n10>=70)",
+              "branch": true
+            }
+          ],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 25486,
+          "auxiliary_load_lines": [
+            25492
+          ]
+        }
+      ],
+      "image": "scene-states/base047-aux048-s2-x12-y72/composite.png",
+      "location_image": "scene-states/base047-aux048-s2-x12-y72/patch-location.png",
+      "before_image": "scene-states/base047-aux048-s2-x12-y72/before.png",
+      "width": 576,
+      "height": 960,
+      "tile_px": 8,
+      "directory": "scene-states/base047-aux048-s2-x12-y72",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 72,
+          "height": 120,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "74a4104f9474bceef5d1e0c3a138d76228d6cc2e6781cd4949f333812aec33cd",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "2c5338fe46fddb09957a5ec4d8079a752954cda6455e152a6589ffa66791a627",
+              "width": 72,
+              "height": 120,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 72,
+          "height": 120,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "5e6a6a4fffb8de49002daf261015b8ba3555611bb5d5d25bd122a6d5e2cc9e0d",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "7dabd08dcacc92f1b1a5c53b96d5b976c2f622a799ae98d2ef94c9dc239b396e",
+              "width": 72,
+              "height": 120,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7253980,
+        7257068,
+        7267324,
+        7435172
+      ],
+      "palette_offset": 7844708
+    },
+    {
+      "id": "rom.map-state.049.aux050.s0.x56.y37",
+      "base_selector_id": 49,
+      "auxiliary_selector_id": 50,
+      "source_slot": 0,
+      "destination_tile_xy": [
+        56,
+        37
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.25613",
+          "line": 25613,
+          "label": 1185,
+          "rom_offset": 4145463,
+          "lexical_guards": [
+            {
+              "line": 25611,
+              "expression": "(%n10>=95)",
+              "branch": true
+            }
+          ],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 25591,
+          "auxiliary_load_lines": [
+            25592
+          ]
+        },
+        {
+          "placement_id": "rom.script.main.line.25674",
+          "line": 25674,
+          "label": 1195,
+          "rom_offset": 4146260,
+          "lexical_guards": [
+            {
+              "line": 25670,
+              "expression": "(%b2==0)",
+              "branch": true
+            }
+          ],
+          "evidence": "registration_context_candidate",
+          "base_load_line": 25591,
+          "auxiliary_load_lines": [
+            25592
+          ]
+        }
+      ],
+      "image": "scene-states/base049-aux050-s0-x56-y37/composite.png",
+      "location_image": "scene-states/base049-aux050-s0-x56-y37/patch-location.png",
+      "before_image": "scene-states/base049-aux050-s0-x56-y37/before.png",
+      "width": 704,
+      "height": 832,
+      "tile_px": 8,
+      "directory": "scene-states/base049-aux050-s0-x56-y37",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 88,
+          "height": 104,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "fe3b69ab8eefda6241346390db23ceecc8f5cb8d200f243e8debf6b82c6c8085",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "70f399dff9ce7ce93a04cf760e732ade76b02a832939cb195934d5e553e9a3e5",
+              "width": 88,
+              "height": 104,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 88,
+          "height": 104,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "404cf6af4a034c875c8250f86d9e7aee65d1b63afb22f1143361254b4a7e22ac",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "0d19d31d042120aa39427aadb7a1924187196869c091a3c827f1ef11ab18326c",
+              "width": 88,
+              "height": 104,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7860404,
+        7257068,
+        7267324,
+        7435172
+      ],
+      "palette_offset": 7863492
+    },
+    {
+      "id": "rom.map-state.053.aux054.s0.x28.y28",
+      "base_selector_id": 53,
+      "auxiliary_selector_id": 54,
+      "source_slot": 0,
+      "destination_tile_xy": [
+        28,
+        28
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.27160",
+          "line": 27160,
+          "label": 1275,
+          "rom_offset": 4158382,
+          "lexical_guards": [],
+          "evidence": "registration_context_candidate",
+          "base_load_line": 27054,
+          "auxiliary_load_lines": [
+            27055
+          ]
+        }
+      ],
+      "image": "scene-states/base053-aux054-s0-x28-y28/composite.png",
+      "location_image": "scene-states/base053-aux054-s0-x28-y28/patch-location.png",
+      "before_image": "scene-states/base053-aux054-s0-x28-y28/before.png",
+      "width": 1136,
+      "height": 736,
+      "tile_px": 8,
+      "directory": "scene-states/base053-aux054-s0-x28-y28",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 142,
+          "height": 92,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "456387c464b65036fb1559c2dad13ffd4fb21f601419f496a9204902db9645a4",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "b23cb2185a1bb4a4065aad8241af022d5346fa9012b716507042119c60c76dbe",
+              "width": 142,
+              "height": 92,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 142,
+          "height": 92,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "96b05e7863cbc8f18434f0eb47d6527e718753b63de385b45608a77d74ccfbf1",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "8aced5435f26766f12f5a21900ae8365ed9ed9b79d9180a8cb5245201027f853",
+              "width": 142,
+              "height": 92,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7449412,
+        7414660,
+        7267324,
+        7755100
+      ],
+      "palette_offset": 7900060
+    },
+    {
+      "id": "rom.map-state.053.aux054.s1.x28.y28",
+      "base_selector_id": 53,
+      "auxiliary_selector_id": 54,
+      "source_slot": 1,
+      "destination_tile_xy": [
+        28,
+        28
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.09324",
+          "line": 9324,
+          "label": 385,
+          "rom_offset": 3999132,
+          "lexical_guards": [],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 9315,
+          "auxiliary_load_lines": [
+            9316
+          ]
+        },
+        {
+          "placement_id": "rom.script.main.line.27158",
+          "line": 27158,
+          "label": 1275,
+          "rom_offset": 4158363,
+          "lexical_guards": [],
+          "evidence": "registration_context_candidate",
+          "base_load_line": 27054,
+          "auxiliary_load_lines": [
+            27055
+          ]
+        }
+      ],
+      "image": "scene-states/base053-aux054-s1-x28-y28/composite.png",
+      "location_image": "scene-states/base053-aux054-s1-x28-y28/patch-location.png",
+      "before_image": "scene-states/base053-aux054-s1-x28-y28/before.png",
+      "width": 1136,
+      "height": 736,
+      "tile_px": 8,
+      "directory": "scene-states/base053-aux054-s1-x28-y28",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 142,
+          "height": 92,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "45c7859af34535b606342b5d038aaf49bfa34e9eb85f44499738aed87482022d",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "53e75570bc7e67e86aae8bcecde4e31c7f52e4e5a07d3dbd50154e7d39a102f0",
+              "width": 142,
+              "height": 92,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 142,
+          "height": 92,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "96b05e7863cbc8f18434f0eb47d6527e718753b63de385b45608a77d74ccfbf1",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "8aced5435f26766f12f5a21900ae8365ed9ed9b79d9180a8cb5245201027f853",
+              "width": 142,
+              "height": 92,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7449412,
+        7414660,
+        7267324,
+        7755100
+      ],
+      "palette_offset": 7900060
+    },
+    {
+      "id": "rom.map-state.053.aux054.s2.x28.y28",
+      "base_selector_id": 53,
+      "auxiliary_selector_id": 54,
+      "source_slot": 2,
+      "destination_tile_xy": [
+        28,
+        28
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.09326",
+          "line": 9326,
+          "label": 385,
+          "rom_offset": 3999152,
+          "lexical_guards": [],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 9315,
+          "auxiliary_load_lines": [
+            9316
+          ]
+        },
+        {
+          "placement_id": "rom.script.main.line.25926",
+          "line": 25926,
+          "label": 1218,
+          "rom_offset": 4148429,
+          "lexical_guards": [],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 25924,
+          "auxiliary_load_lines": [
+            25925
+          ]
+        },
+        {
+          "placement_id": "rom.script.main.line.27058",
+          "line": 27058,
+          "label": 1268,
+          "rom_offset": 4157463,
+          "lexical_guards": [
+            {
+              "line": 27056,
+              "expression": "((%n10<47)||(%n10>=60))",
+              "branch": true
+            }
+          ],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 27054,
+          "auxiliary_load_lines": [
+            27055
+          ]
+        }
+      ],
+      "image": "scene-states/base053-aux054-s2-x28-y28/composite.png",
+      "location_image": "scene-states/base053-aux054-s2-x28-y28/patch-location.png",
+      "before_image": "scene-states/base053-aux054-s2-x28-y28/before.png",
+      "width": 1136,
+      "height": 736,
+      "tile_px": 8,
+      "directory": "scene-states/base053-aux054-s2-x28-y28",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 142,
+          "height": 92,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "d9341e5f194f84efbdd0feae5105470ee4b5ff199d9a7aec5290bc25512fe68d",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "07683ed3e2ca4e8a7d725d64721afd0be0f191236b3639d96656f5e7adeeff8f",
+              "width": 142,
+              "height": 92,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 142,
+          "height": 92,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "96b05e7863cbc8f18434f0eb47d6527e718753b63de385b45608a77d74ccfbf1",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "8aced5435f26766f12f5a21900ae8365ed9ed9b79d9180a8cb5245201027f853",
+              "width": 142,
+              "height": 92,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7449412,
+        7414660,
+        7267324,
+        7755100
+      ],
+      "palette_offset": 7900060
+    },
+    {
+      "id": "rom.map-state.060.aux061.s0.x120.y35",
+      "base_selector_id": 60,
+      "auxiliary_selector_id": 61,
+      "source_slot": 0,
+      "destination_tile_xy": [
+        120,
+        35
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.27524",
+          "line": 27524,
+          "label": 1295,
+          "rom_offset": 4161547,
+          "lexical_guards": [
+            {
+              "line": 27521,
+              "expression": "(%n10>=30)",
+              "branch": true
+            }
+          ],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 27520,
+          "auxiliary_load_lines": [
+            27523
+          ]
+        }
+      ],
+      "image": "scene-states/base060-aux061-s0-x120-y35/composite.png",
+      "location_image": "scene-states/base060-aux061-s0-x120-y35/patch-location.png",
+      "before_image": "scene-states/base060-aux061-s0-x120-y35/before.png",
+      "width": 1152,
+      "height": 832,
+      "tile_px": 8,
+      "directory": "scene-states/base060-aux061-s0-x120-y35",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 144,
+          "height": 104,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "80570ec27598b82798a3e98804d44e2c9a0b16d72b8157b717c14a60eaf25523",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "da48a671ea64ad1e94cf5e09fee901a3c20f75c1a05ca9f7737d3de2973d8305",
+              "width": 144,
+              "height": 104,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 144,
+          "height": 104,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "496f77eaead367221640b536143290434352b36af165c97d8e6d6888aac06ea6",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "631b0b588de0cdc7b153fcb75923e489417480271f1fd22ac041ebd6af307a31",
+              "width": 144,
+              "height": 104,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7253980,
+        7960232,
+        7267324,
+        7970488
+      ],
+      "palette_offset": 7979720
+    },
+    {
+      "id": "rom.map-state.064.aux066.s0.x32.y88",
+      "base_selector_id": 64,
+      "auxiliary_selector_id": 66,
+      "source_slot": 0,
+      "destination_tile_xy": [
+        32,
+        88
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.28861",
+          "line": 28861,
+          "label": 1362,
+          "rom_offset": 4172805,
+          "lexical_guards": [
+            {
+              "line": 28858,
+              "expression": "(%n10>=160)",
+              "branch": true
+            }
+          ],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 28857,
+          "auxiliary_load_lines": [
+            28860
+          ]
+        }
+      ],
+      "image": "scene-states/base064-aux066-s0-x32-y88/composite.png",
+      "location_image": "scene-states/base064-aux066-s0-x32-y88/patch-location.png",
+      "before_image": "scene-states/base064-aux066-s0-x32-y88/before.png",
+      "width": 768,
+      "height": 768,
+      "tile_px": 8,
+      "directory": "scene-states/base064-aux066-s0-x32-y88",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 96,
+          "height": 96,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "b04439c163a26cee7ef60aadf36de0a40dca87b7b279e19eb78be2dbd87ad58d",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "069d2e13d91336da41fc8c62a19a6f177671ecb4a74bd6dbaa6ede58e4805399",
+              "width": 96,
+              "height": 96,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7369308,
+        7372396,
+        7570208,
+        8005320
+      ],
+      "palette_offset": 8014552
+    },
+    {
+      "id": "rom.map-state.065.aux066.s0.x32.y88",
+      "base_selector_id": 65,
+      "auxiliary_selector_id": 66,
+      "source_slot": 0,
+      "destination_tile_xy": [
+        32,
+        88
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.10053",
+          "line": 10053,
+          "label": 434,
+          "rom_offset": 4004776,
+          "lexical_guards": [],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 10051,
+          "auxiliary_load_lines": [
+            10052
+          ]
+        }
+      ],
+      "image": "scene-states/base065-aux066-s0-x32-y88/composite.png",
+      "location_image": "scene-states/base065-aux066-s0-x32-y88/patch-location.png",
+      "before_image": "scene-states/base065-aux066-s0-x32-y88/before.png",
+      "width": 768,
+      "height": 768,
+      "tile_px": 8,
+      "directory": "scene-states/base065-aux066-s0-x32-y88",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 96,
+          "height": 96,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "b04439c163a26cee7ef60aadf36de0a40dca87b7b279e19eb78be2dbd87ad58d",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "069d2e13d91336da41fc8c62a19a6f177671ecb4a74bd6dbaa6ede58e4805399",
+              "width": 96,
+              "height": 96,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7369308,
+        7372396,
+        7570208,
+        8005320
+      ],
+      "palette_offset": 8014552
+    },
+    {
+      "id": "rom.map-state.067.aux068.s0.x80.y46",
+      "base_selector_id": 67,
+      "auxiliary_selector_id": 68,
+      "source_slot": 0,
+      "destination_tile_xy": [
+        80,
+        46
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.29286",
+          "line": 29286,
+          "label": 1376,
+          "rom_offset": 4177065,
+          "lexical_guards": [],
+          "evidence": "registration_context_candidate",
+          "base_load_line": 28958,
+          "auxiliary_load_lines": [
+            28959
+          ]
+        }
+      ],
+      "image": "scene-states/base067-aux068-s0-x80-y46/composite.png",
+      "location_image": "scene-states/base067-aux068-s0-x80-y46/patch-location.png",
+      "before_image": "scene-states/base067-aux068-s0-x80-y46/before.png",
+      "width": 1088,
+      "height": 1088,
+      "tile_px": 8,
+      "directory": "scene-states/base067-aux068-s0-x80-y46",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 136,
+          "height": 136,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "63cf7455d536d56bbbaa0bd52babe3995ea439a366074e76b5b2924bad6cf282",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "f27de1ff01e162fdcd9f7205057e707d88ca0118caa59817acfe581f5a427ff8",
+              "width": 136,
+              "height": 136,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 136,
+          "height": 136,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "77e35aa7429b1904c2bfe1697c9a10ba7f6e97ecd68cebcf499f07fb8ac3de43",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "6aaeccec7ca43531033a918d33fe066b2bd82552ea252bdd84d4fe513270f71f",
+              "width": 136,
+              "height": 136,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        8025900,
+        7257068,
+        7267324,
+        7970488
+      ],
+      "palette_offset": 8028988
+    },
+    {
+      "id": "rom.map-state.067.aux068.s1.x80.y46",
+      "base_selector_id": 67,
+      "auxiliary_selector_id": 68,
+      "source_slot": 1,
+      "destination_tile_xy": [
+        80,
+        46
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.28962",
+          "line": 28962,
+          "label": 1365,
+          "rom_offset": 4173623,
+          "lexical_guards": [
+            {
+              "line": 28960,
+              "expression": "(%n10>=120)",
+              "branch": true
+            }
+          ],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 28958,
+          "auxiliary_load_lines": [
+            28959
+          ]
+        },
+        {
+          "placement_id": "rom.script.main.line.29289",
+          "line": 29289,
+          "label": 1376,
+          "rom_offset": 4177093,
+          "lexical_guards": [],
+          "evidence": "registration_context_candidate",
+          "base_load_line": 28958,
+          "auxiliary_load_lines": [
+            28959
+          ]
+        }
+      ],
+      "image": "scene-states/base067-aux068-s1-x80-y46/composite.png",
+      "location_image": "scene-states/base067-aux068-s1-x80-y46/patch-location.png",
+      "before_image": "scene-states/base067-aux068-s1-x80-y46/before.png",
+      "width": 1088,
+      "height": 1088,
+      "tile_px": 8,
+      "directory": "scene-states/base067-aux068-s1-x80-y46",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 136,
+          "height": 136,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "63cf7455d536d56bbbaa0bd52babe3995ea439a366074e76b5b2924bad6cf282",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "f27de1ff01e162fdcd9f7205057e707d88ca0118caa59817acfe581f5a427ff8",
+              "width": 136,
+              "height": 136,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 136,
+          "height": 136,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "77e35aa7429b1904c2bfe1697c9a10ba7f6e97ecd68cebcf499f07fb8ac3de43",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "6aaeccec7ca43531033a918d33fe066b2bd82552ea252bdd84d4fe513270f71f",
+              "width": 136,
+              "height": 136,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        8025900,
+        7257068,
+        7267324,
+        7970488
+      ],
+      "palette_offset": 8028988
+    },
+    {
+      "id": "rom.map-state.074.aux075.s0.x26.y31",
+      "base_selector_id": 74,
+      "auxiliary_selector_id": 75,
+      "source_slot": 0,
+      "destination_tile_xy": [
+        26,
+        31
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.31392",
+          "line": 31392,
+          "label": 1490,
+          "rom_offset": 4194794,
+          "lexical_guards": [
+            {
+              "line": 31386,
+              "expression": "(%n0)",
+              "branch": true
+            }
+          ],
+          "evidence": "registration_context_candidate",
+          "base_load_line": 31324,
+          "auxiliary_load_lines": [
+            31325
+          ]
+        }
+      ],
+      "image": "scene-states/base074-aux075-s0-x26-y31/composite.png",
+      "location_image": "scene-states/base074-aux075-s0-x26-y31/patch-location.png",
+      "before_image": "scene-states/base074-aux075-s0-x26-y31/before.png",
+      "width": 512,
+      "height": 1024,
+      "tile_px": 8,
+      "directory": "scene-states/base074-aux075-s0-x26-y31",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 64,
+          "height": 128,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "f7bb3d5ca73688df7b23ac1679a2e2d6f146bdb3e14cc360d4631f28bea717f1",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "dda88ccc61d48ef1331f1835fb19b0624417d3c8418fbcff889885d1f4ab5de2",
+              "width": 64,
+              "height": 128,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 64,
+          "height": 128,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "0931e940838731163463dbfca8ebb43c67061b9691072f7a3d87399dd239e490",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "3d19da585554013ecc26c442daf138f49747d3b95a0d60937b942137bf2fcee7",
+              "width": 64,
+              "height": 128,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7253980,
+        7257068,
+        7267324,
+        7350344
+      ],
+      "palette_offset": 8114392
+    },
+    {
+      "id": "rom.map-state.074.aux075.s1.x26.y31",
+      "base_selector_id": 74,
+      "auxiliary_selector_id": 75,
+      "source_slot": 1,
+      "destination_tile_xy": [
+        26,
+        31
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.31395",
+          "line": 31395,
+          "label": 1490,
+          "rom_offset": 4194823,
+          "lexical_guards": [
+            {
+              "line": 31386,
+              "expression": "(%n0)",
+              "branch": true
+            }
+          ],
+          "evidence": "registration_context_candidate",
+          "base_load_line": 31324,
+          "auxiliary_load_lines": [
+            31325
+          ]
+        }
+      ],
+      "image": "scene-states/base074-aux075-s1-x26-y31/composite.png",
+      "location_image": "scene-states/base074-aux075-s1-x26-y31/patch-location.png",
+      "before_image": "scene-states/base074-aux075-s1-x26-y31/before.png",
+      "width": 512,
+      "height": 1024,
+      "tile_px": 8,
+      "directory": "scene-states/base074-aux075-s1-x26-y31",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 64,
+          "height": 128,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "16efa8c9aac725befe76154a619a901db1958614d935c121c7f4edc274a883cf",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "260edb6b62f4059650877ed599bac81d97ac63fbaf497e0433a8773fd23e1ece",
+              "width": 64,
+              "height": 128,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 64,
+          "height": 128,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "0931e940838731163463dbfca8ebb43c67061b9691072f7a3d87399dd239e490",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "3d19da585554013ecc26c442daf138f49747d3b95a0d60937b942137bf2fcee7",
+              "width": 64,
+              "height": 128,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7253980,
+        7257068,
+        7267324,
+        7350344
+      ],
+      "palette_offset": 8114392
+    },
+    {
+      "id": "rom.map-state.074.aux075.s2.x26.y31",
+      "base_selector_id": 74,
+      "auxiliary_selector_id": 75,
+      "source_slot": 2,
+      "destination_tile_xy": [
+        26,
+        31
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.31328",
+          "line": 31328,
+          "label": 1482,
+          "rom_offset": 4194165,
+          "lexical_guards": [
+            {
+              "line": 31326,
+              "expression": "(%n10>=100)",
+              "branch": true
+            }
+          ],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 31324,
+          "auxiliary_load_lines": [
+            31325
+          ]
+        },
+        {
+          "placement_id": "rom.script.main.line.31398",
+          "line": 31398,
+          "label": 1490,
+          "rom_offset": 4194852,
+          "lexical_guards": [
+            {
+              "line": 31386,
+              "expression": "(%n0)",
+              "branch": true
+            }
+          ],
+          "evidence": "registration_context_candidate",
+          "base_load_line": 31324,
+          "auxiliary_load_lines": [
+            31325
+          ]
+        }
+      ],
+      "image": "scene-states/base074-aux075-s2-x26-y31/composite.png",
+      "location_image": "scene-states/base074-aux075-s2-x26-y31/patch-location.png",
+      "before_image": "scene-states/base074-aux075-s2-x26-y31/before.png",
+      "width": 512,
+      "height": 1024,
+      "tile_px": 8,
+      "directory": "scene-states/base074-aux075-s2-x26-y31",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 64,
+          "height": 128,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "88238f82e85b0f32401e6f7aefe9b5d5d852fef54f7b6a3a412ea2797db25bf0",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "da016dce1057a77fd959da17dca524bb66548a2e7e339e8d7af6419e22ed0bfe",
+              "width": 64,
+              "height": 128,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 64,
+          "height": 128,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "0931e940838731163463dbfca8ebb43c67061b9691072f7a3d87399dd239e490",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "3d19da585554013ecc26c442daf138f49747d3b95a0d60937b942137bf2fcee7",
+              "width": 64,
+              "height": 128,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7253980,
+        7257068,
+        7267324,
+        7350344
+      ],
+      "palette_offset": 8114392
+    },
+    {
+      "id": "rom.map-state.076.aux078.s1.x72.y44",
+      "base_selector_id": 76,
+      "auxiliary_selector_id": 78,
+      "source_slot": 1,
+      "destination_tile_xy": [
+        72,
+        44
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.32405",
+          "line": 32405,
+          "label": 1523,
+          "rom_offset": 4203820,
+          "lexical_guards": [],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 32394,
+          "auxiliary_load_lines": [
+            32395
+          ]
+        }
+      ],
+      "image": "scene-states/base076-aux078-s1-x72-y44/composite.png",
+      "location_image": "scene-states/base076-aux078-s1-x72-y44/patch-location.png",
+      "before_image": "scene-states/base076-aux078-s1-x72-y44/before.png",
+      "width": 768,
+      "height": 768,
+      "tile_px": 8,
+      "directory": "scene-states/base076-aux078-s1-x72-y44",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 96,
+          "height": 96,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "b4ab4d3040d6915dd6873d6b21f1a7af9c5760386d9fbc7235d10a138e02dacd",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "8b8b73fd4fd3c2c3ef378a8ed6edf7ec8b256ffd91de6dc7c97c6c33fbe3f691",
+              "width": 96,
+              "height": 96,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7369308,
+        7372396,
+        7570208,
+        8123004
+      ],
+      "palette_offset": 8132236
+    },
+    {
+      "id": "rom.map-state.076.aux078.s2.x72.y44",
+      "base_selector_id": 76,
+      "auxiliary_selector_id": 78,
+      "source_slot": 2,
+      "destination_tile_xy": [
+        72,
+        44
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.31907",
+          "line": 31907,
+          "label": 1504,
+          "rom_offset": 4199242,
+          "lexical_guards": [
+            {
+              "line": 31904,
+              "expression": "(%n10>=90)",
+              "branch": true
+            }
+          ],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 31902,
+          "auxiliary_load_lines": [
+            31906
+          ]
+        },
+        {
+          "placement_id": "rom.script.main.line.32407",
+          "line": 32407,
+          "label": 1523,
+          "rom_offset": 4203840,
+          "lexical_guards": [],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 32394,
+          "auxiliary_load_lines": [
+            32395
+          ]
+        }
+      ],
+      "image": "scene-states/base076-aux078-s2-x72-y44/composite.png",
+      "location_image": "scene-states/base076-aux078-s2-x72-y44/patch-location.png",
+      "before_image": "scene-states/base076-aux078-s2-x72-y44/before.png",
+      "width": 768,
+      "height": 768,
+      "tile_px": 8,
+      "directory": "scene-states/base076-aux078-s2-x72-y44",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 96,
+          "height": 96,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "7c616559962350c009af2c46f53fa8d94c11a65e2887c6693dc5fac6e3802aba",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "8b8b73fd4fd3c2c3ef378a8ed6edf7ec8b256ffd91de6dc7c97c6c33fbe3f691",
+              "width": 96,
+              "height": 96,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7369308,
+        7372396,
+        7570208,
+        8123004
+      ],
+      "palette_offset": 8132236
+    },
+    {
+      "id": "rom.map-state.077.aux078.s0.x42.y86",
+      "base_selector_id": 77,
+      "auxiliary_selector_id": 78,
+      "source_slot": 0,
+      "destination_tile_xy": [
+        42,
+        86
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.10891",
+          "line": 10891,
+          "label": 506,
+          "rom_offset": 4010957,
+          "lexical_guards": [],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 10888,
+          "auxiliary_load_lines": [
+            10889
+          ]
+        }
+      ],
+      "image": "scene-states/base077-aux078-s0-x42-y86/composite.png",
+      "location_image": "scene-states/base077-aux078-s0-x42-y86/patch-location.png",
+      "before_image": "scene-states/base077-aux078-s0-x42-y86/before.png",
+      "width": 768,
+      "height": 768,
+      "tile_px": 8,
+      "directory": "scene-states/base077-aux078-s0-x42-y86",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 96,
+          "height": 96,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "9633999ec0e633bb5ab5723b53c5852c211414d17ca8a1b3ca21c7cc7c499c0c",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "f8b2c010cfe663037226ddb6d471a25f5f542060107e2a2d5c645b36a2626897",
+              "width": 96,
+              "height": 96,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7369308,
+        7372396,
+        7570208,
+        8123004
+      ],
+      "palette_offset": 8132236
+    },
+    {
+      "id": "rom.map-state.077.aux078.s2.x72.y42",
+      "base_selector_id": 77,
+      "auxiliary_selector_id": 78,
+      "source_slot": 2,
+      "destination_tile_xy": [
+        72,
+        42
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.10890",
+          "line": 10890,
+          "label": 506,
+          "rom_offset": 4010945,
+          "lexical_guards": [],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 10888,
+          "auxiliary_load_lines": [
+            10889
+          ]
+        }
+      ],
+      "image": "scene-states/base077-aux078-s2-x72-y42/composite.png",
+      "location_image": "scene-states/base077-aux078-s2-x72-y42/patch-location.png",
+      "before_image": "scene-states/base077-aux078-s2-x72-y42/before.png",
+      "width": 768,
+      "height": 768,
+      "tile_px": 8,
+      "directory": "scene-states/base077-aux078-s2-x72-y42",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 96,
+          "height": 96,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "3e28f1d88d0c4caf32339ec7127a65d57765adb7d001d68166639807c484c136",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "42997b55644f9bb1f997fea2154bc2500fe925a64a10df5060050ea424d2613e",
+              "width": 96,
+              "height": 96,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7369308,
+        7372396,
+        7570208,
+        8123004
+      ],
+      "palette_offset": 8132236
+    },
+    {
+      "id": "rom.map-state.079.aux080.s0.x40.y4",
+      "base_selector_id": 79,
+      "auxiliary_selector_id": 80,
+      "source_slot": 0,
+      "destination_tile_xy": [
+        40,
+        4
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.32276",
+          "line": 32276,
+          "label": 1523,
+          "rom_offset": 4202529,
+          "lexical_guards": [],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 32227,
+          "auxiliary_load_lines": [
+            32228
+          ]
+        }
+      ],
+      "image": "scene-states/base079-aux080-s0-x40-y4/composite.png",
+      "location_image": "scene-states/base079-aux080-s0-x40-y4/patch-location.png",
+      "before_image": "scene-states/base079-aux080-s0-x40-y4/before.png",
+      "width": 768,
+      "height": 1152,
+      "tile_px": 8,
+      "directory": "scene-states/base079-aux080-s0-x40-y4",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 96,
+          "height": 144,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "83d00c3b6b7b5924573392089f2cfbe6277d2ccea6dc95a5ec77f765822a5bd1",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "90a104e9bf7b69de8662ebc53ff21b58af53c3a1ae824ba362e0e7ba15aca073",
+              "width": 96,
+              "height": 144,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 96,
+          "height": 144,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "bed4a59094d8ec21e69064bc558f55c84939702d745ed9cda68c1f1dfa184b77",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "71c642b31e5890a15ef92f3cbeba34edfb6e2e9f63079ecbda13a89d426f7d8b",
+              "width": 96,
+              "height": 144,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7752012,
+        7372396,
+        7646448,
+        8143372
+      ],
+      "palette_offset": 8152604
+    },
+    {
+      "id": "rom.map-state.079.aux080.s1.x40.y4",
+      "base_selector_id": 79,
+      "auxiliary_selector_id": 80,
+      "source_slot": 1,
+      "destination_tile_xy": [
+        40,
+        4
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.32278",
+          "line": 32278,
+          "label": 1523,
+          "rom_offset": 4202548,
+          "lexical_guards": [],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 32227,
+          "auxiliary_load_lines": [
+            32228
+          ]
+        }
+      ],
+      "image": "scene-states/base079-aux080-s1-x40-y4/composite.png",
+      "location_image": "scene-states/base079-aux080-s1-x40-y4/patch-location.png",
+      "before_image": "scene-states/base079-aux080-s1-x40-y4/before.png",
+      "width": 768,
+      "height": 1152,
+      "tile_px": 8,
+      "directory": "scene-states/base079-aux080-s1-x40-y4",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 96,
+          "height": 144,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "fc0cd0fd0a618c7da7764c4652a5688263da813b1906d710c4d74af2391e509a",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "90a104e9bf7b69de8662ebc53ff21b58af53c3a1ae824ba362e0e7ba15aca073",
+              "width": 96,
+              "height": 144,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 96,
+          "height": 144,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "92e1e92eddf6c4adc3c9aa03f44fc4dc19704bf802e2c024dfeff7b3c1e9164e",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "71c642b31e5890a15ef92f3cbeba34edfb6e2e9f63079ecbda13a89d426f7d8b",
+              "width": 96,
+              "height": 144,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7752012,
+        7372396,
+        7646448,
+        8143372
+      ],
+      "palette_offset": 8152604
+    },
+    {
+      "id": "rom.map-state.081.aux082.s0.x26.y106",
+      "base_selector_id": 81,
+      "auxiliary_selector_id": 82,
+      "source_slot": 0,
+      "destination_tile_xy": [
+        26,
+        106
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.31609",
+          "line": 31609,
+          "label": 1492,
+          "rom_offset": 4196484,
+          "lexical_guards": [
+            {
+              "line": 31606,
+              "expression": "(%n10==130)",
+              "branch": true
+            }
+          ],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 31605,
+          "auxiliary_load_lines": [
+            31608
+          ]
+        }
+      ],
+      "image": "scene-states/base081-aux082-s0-x26-y106/composite.png",
+      "location_image": "scene-states/base081-aux082-s0-x26-y106/patch-location.png",
+      "before_image": "scene-states/base081-aux082-s0-x26-y106/before.png",
+      "width": 832,
+      "height": 1440,
+      "tile_px": 8,
+      "directory": "scene-states/base081-aux082-s0-x26-y106",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 104,
+          "height": 180,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "7e4bcd2b8a69b4fdf3938ff4ab52e44ab28d443ef184536b2aebaa3c85eb8be7",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "b1ab8dac707555cd006fa10a391dfc4497a7e2ae6d83ae8697e84df4be575418",
+              "width": 104,
+              "height": 180,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 104,
+          "height": 180,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "093958722e23993eebc2603f3cc9137e0e49585dfad12d169411751a9f4af095",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "2c11b2ce8fb0796ceadeeea1a4715b2479c33ebc6b2b095c359c634b59d1527f",
+              "width": 104,
+              "height": 180,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7253980,
+        7257068,
+        7267324,
+        7350344
+      ],
+      "palette_offset": 8164732
+    },
+    {
+      "id": "rom.map-state.081.aux083.s0.x32.y41",
+      "base_selector_id": 81,
+      "auxiliary_selector_id": 83,
+      "source_slot": 0,
+      "destination_tile_xy": [
+        32,
+        41
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.31738",
+          "line": 31738,
+          "label": 1498,
+          "rom_offset": 4197773,
+          "lexical_guards": [
+            {
+              "line": 31710,
+              "expression": "(%b5)",
+              "branch": true
+            }
+          ],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 31730,
+          "auxiliary_load_lines": [
+            31731
+          ]
+        }
+      ],
+      "image": "scene-states/base081-aux083-s0-x32-y41/composite.png",
+      "location_image": "scene-states/base081-aux083-s0-x32-y41/patch-location.png",
+      "before_image": "scene-states/base081-aux083-s0-x32-y41/before.png",
+      "width": 832,
+      "height": 1440,
+      "tile_px": 8,
+      "directory": "scene-states/base081-aux083-s0-x32-y41",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 104,
+          "height": 180,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "644f17c569554d770aca145889ba75a5df588d3a83701eaf23e80543ca7d3d78",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "c14ac954bb6cf28497efbde7f6ab087247b3efd88f20447c5f67e410f388656b",
+              "width": 104,
+              "height": 180,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 104,
+          "height": 180,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "e7993aaf5217a5c63f41dbb803788c78988928d51a947545a152d5793f7715ff",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "01813ae06f4ffd205b164c567cf0329666d1f878d63a4a111ff12ce2621bc851",
+              "width": 104,
+              "height": 180,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7253980,
+        7257068,
+        7267324,
+        7350344
+      ],
+      "palette_offset": 8164732
+    },
+    {
+      "id": "rom.map-state.081.aux083.s1.x32.y41",
+      "base_selector_id": 81,
+      "auxiliary_selector_id": 83,
+      "source_slot": 1,
+      "destination_tile_xy": [
+        32,
+        41
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.31740",
+          "line": 31740,
+          "label": 1498,
+          "rom_offset": 4197793,
+          "lexical_guards": [
+            {
+              "line": 31710,
+              "expression": "(%b5)",
+              "branch": true
+            }
+          ],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 31730,
+          "auxiliary_load_lines": [
+            31731
+          ]
+        }
+      ],
+      "image": "scene-states/base081-aux083-s1-x32-y41/composite.png",
+      "location_image": "scene-states/base081-aux083-s1-x32-y41/patch-location.png",
+      "before_image": "scene-states/base081-aux083-s1-x32-y41/before.png",
+      "width": 832,
+      "height": 1440,
+      "tile_px": 8,
+      "directory": "scene-states/base081-aux083-s1-x32-y41",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 104,
+          "height": 180,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "973eed615ec4b4938f0c06d956562e7eff82353c15930bfe958680153985dbd7",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "d010027fb6f6323a6efe669f0d31bc08474202137c6e4bc84b445b074c787638",
+              "width": 104,
+              "height": 180,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 104,
+          "height": 180,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "e7993aaf5217a5c63f41dbb803788c78988928d51a947545a152d5793f7715ff",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "01813ae06f4ffd205b164c567cf0329666d1f878d63a4a111ff12ce2621bc851",
+              "width": 104,
+              "height": 180,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7253980,
+        7257068,
+        7267324,
+        7350344
+      ],
+      "palette_offset": 8164732
+    },
+    {
+      "id": "rom.map-state.081.aux083.s2.x32.y41",
+      "base_selector_id": 81,
+      "auxiliary_selector_id": 83,
+      "source_slot": 2,
+      "destination_tile_xy": [
+        32,
+        41
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.31742",
+          "line": 31742,
+          "label": 1498,
+          "rom_offset": 4197813,
+          "lexical_guards": [
+            {
+              "line": 31710,
+              "expression": "(%b5)",
+              "branch": true
+            }
+          ],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 31730,
+          "auxiliary_load_lines": [
+            31731
+          ]
+        }
+      ],
+      "image": "scene-states/base081-aux083-s2-x32-y41/composite.png",
+      "location_image": "scene-states/base081-aux083-s2-x32-y41/patch-location.png",
+      "before_image": "scene-states/base081-aux083-s2-x32-y41/before.png",
+      "width": 832,
+      "height": 1440,
+      "tile_px": 8,
+      "directory": "scene-states/base081-aux083-s2-x32-y41",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 104,
+          "height": 180,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "e63988351fe058873f5cf3bbfea986e3902bc73e9f855e6b2b4e49d453318f10",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "2d5e08fb9b556eb5aca1c8c57ef765fe97fab221ed5dc14b0ef9fe4b2e9f0d26",
+              "width": 104,
+              "height": 180,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 104,
+          "height": 180,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "e7993aaf5217a5c63f41dbb803788c78988928d51a947545a152d5793f7715ff",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "01813ae06f4ffd205b164c567cf0329666d1f878d63a4a111ff12ce2621bc851",
+              "width": 104,
+              "height": 180,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7253980,
+        7257068,
+        7267324,
+        7350344
+      ],
+      "palette_offset": 8164732
+    },
+    {
+      "id": "rom.map-state.085.aux086.s0.x8.y16",
+      "base_selector_id": 85,
+      "auxiliary_selector_id": 86,
+      "source_slot": 0,
+      "destination_tile_xy": [
+        8,
+        16
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.33256",
+          "line": 33256,
+          "label": 1590,
+          "rom_offset": 4211879,
+          "lexical_guards": [
+            {
+              "line": 33253,
+              "expression": "(%n10>=50)",
+              "branch": true
+            }
+          ],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 33252,
+          "auxiliary_load_lines": [
+            33255
+          ]
+        }
+      ],
+      "image": "scene-states/base085-aux086-s0-x8-y16/composite.png",
+      "location_image": "scene-states/base085-aux086-s0-x8-y16/patch-location.png",
+      "before_image": "scene-states/base085-aux086-s0-x8-y16/before.png",
+      "width": 512,
+      "height": 768,
+      "tile_px": 8,
+      "directory": "scene-states/base085-aux086-s0-x8-y16",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 64,
+          "height": 96,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "27689b3128350e342c17c03047b25878b2a816dada484bc9023f08e01e337818",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "e36fac9502051cff3f27d1ed0db3aeee8f3c8ccac2893b0e49086f281105c4ac",
+              "width": 64,
+              "height": 96,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 64,
+          "height": 96,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "d127d45ebe3be22f57984e637a20cdef4276253030b1ffcda6acafb174bac3df",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "e88189a93942e4925e383f7ef1e896ca81f84ab6e0e44f089a37fc4ec45ed233",
+              "width": 64,
+              "height": 96,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7253980,
+        7257068,
+        7302728,
+        7926372
+      ],
+      "palette_offset": 8202976
+    },
+    {
+      "id": "rom.map-state.088.aux089.s0.x44.y4",
+      "base_selector_id": 88,
+      "auxiliary_selector_id": 89,
+      "source_slot": 0,
+      "destination_tile_xy": [
+        44,
+        4
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.11416",
+          "line": 11416,
+          "label": 550,
+          "rom_offset": 4014932,
+          "lexical_guards": [],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 11319,
+          "auxiliary_load_lines": [
+            11412
+          ]
+        },
+        {
+          "placement_id": "rom.script.main.line.11416",
+          "line": 11416,
+          "label": 550,
+          "rom_offset": 4014932,
+          "lexical_guards": [],
+          "evidence": "registration_context_candidate",
+          "base_load_line": 11319,
+          "auxiliary_load_lines": [
+            11412
+          ]
+        }
+      ],
+      "image": "scene-states/base088-aux089-s0-x44-y4/composite.png",
+      "location_image": "scene-states/base088-aux089-s0-x44-y4/patch-location.png",
+      "before_image": "scene-states/base088-aux089-s0-x44-y4/before.png",
+      "width": 792,
+      "height": 768,
+      "tile_px": 8,
+      "directory": "scene-states/base088-aux089-s0-x44-y4",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 99,
+          "height": 96,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "16ef8a79cb16771922ea3d163c3d35d188974e8858605e80016325c29266bb81",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "a0d2faf4754061e288ec527baf038e76d0cbb52bb5a7d3c1caf9045fa2107226",
+              "width": 99,
+              "height": 96,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [
+        {
+          "requested": 4752,
+          "capacity": 4800
+        }
+      ],
+      "banks": [
+        7253980,
+        7636192,
+        7267324,
+        8218692
+      ],
+      "palette_offset": 8227924
+    },
+    {
+      "id": "rom.map-state.088.aux089.s1.x44.y4",
+      "base_selector_id": 88,
+      "auxiliary_selector_id": 89,
+      "source_slot": 1,
+      "destination_tile_xy": [
+        44,
+        4
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.11418",
+          "line": 11418,
+          "label": 550,
+          "rom_offset": 4014950,
+          "lexical_guards": [],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 11319,
+          "auxiliary_load_lines": [
+            11412
+          ]
+        },
+        {
+          "placement_id": "rom.script.main.line.11418",
+          "line": 11418,
+          "label": 550,
+          "rom_offset": 4014950,
+          "lexical_guards": [],
+          "evidence": "registration_context_candidate",
+          "base_load_line": 11319,
+          "auxiliary_load_lines": [
+            11412
+          ]
+        }
+      ],
+      "image": "scene-states/base088-aux089-s1-x44-y4/composite.png",
+      "location_image": "scene-states/base088-aux089-s1-x44-y4/patch-location.png",
+      "before_image": "scene-states/base088-aux089-s1-x44-y4/before.png",
+      "width": 792,
+      "height": 768,
+      "tile_px": 8,
+      "directory": "scene-states/base088-aux089-s1-x44-y4",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 99,
+          "height": 96,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "43376056e3dc91ab989346f4ec3232f060536b5cdf45a796abcb6d4d154ac278",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "84c05697ec4ad8d63db55808949f19b02e57b6d43689aa122f609a7379a53232",
+              "width": 99,
+              "height": 96,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [
+        {
+          "requested": 4752,
+          "capacity": 4800
+        }
+      ],
+      "banks": [
+        7253980,
+        7636192,
+        7267324,
+        8218692
+      ],
+      "palette_offset": 8227924
+    },
+    {
+      "id": "rom.map-state.088.aux089.s2.x44.y4",
+      "base_selector_id": 88,
+      "auxiliary_selector_id": 89,
+      "source_slot": 2,
+      "destination_tile_xy": [
+        44,
+        4
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.11420",
+          "line": 11420,
+          "label": 550,
+          "rom_offset": 4014968,
+          "lexical_guards": [],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 11319,
+          "auxiliary_load_lines": [
+            11412
+          ]
+        },
+        {
+          "placement_id": "rom.script.main.line.11420",
+          "line": 11420,
+          "label": 550,
+          "rom_offset": 4014968,
+          "lexical_guards": [],
+          "evidence": "registration_context_candidate",
+          "base_load_line": 11319,
+          "auxiliary_load_lines": [
+            11412
+          ]
+        },
+        {
+          "placement_id": "rom.script.main.line.33625",
+          "line": 33625,
+          "label": 1611,
+          "rom_offset": 4214936,
+          "lexical_guards": [
+            {
+              "line": 33622,
+              "expression": "(%n10>=80)",
+              "branch": true
+            }
+          ],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 33621,
+          "auxiliary_load_lines": [
+            33624
+          ]
+        }
+      ],
+      "image": "scene-states/base088-aux089-s2-x44-y4/composite.png",
+      "location_image": "scene-states/base088-aux089-s2-x44-y4/patch-location.png",
+      "before_image": "scene-states/base088-aux089-s2-x44-y4/before.png",
+      "width": 792,
+      "height": 768,
+      "tile_px": 8,
+      "directory": "scene-states/base088-aux089-s2-x44-y4",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 99,
+          "height": 96,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "b39e3045a3aec157c63363dff1fda0ff8d242394e6f0a56560c9a0036bb49721",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "e863cfe3541044bf9ea7e444d7597b0a2c331c2d050afdb80049bd9fdfc19e09",
+              "width": 99,
+              "height": 96,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [
+        {
+          "requested": 4752,
+          "capacity": 4800
+        }
+      ],
+      "banks": [
+        7253980,
+        7636192,
+        7267324,
+        8218692
+      ],
+      "palette_offset": 8227924
+    },
+    {
+      "id": "rom.map-state.092.aux091.s0.x30.y6",
+      "base_selector_id": 92,
+      "auxiliary_selector_id": 91,
+      "source_slot": 0,
+      "destination_tile_xy": [
+        30,
+        6
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.11634",
+          "line": 11634,
+          "label": 568,
+          "rom_offset": 4016631,
+          "lexical_guards": [],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 11632,
+          "auxiliary_load_lines": [
+            11633
+          ]
+        },
+        {
+          "placement_id": "rom.script.main.line.11859",
+          "line": 11859,
+          "label": 571,
+          "rom_offset": 4018592,
+          "lexical_guards": [],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 11857,
+          "auxiliary_load_lines": [
+            11858
+          ]
+        }
+      ],
+      "image": "scene-states/base092-aux091-s0-x30-y6/composite.png",
+      "location_image": "scene-states/base092-aux091-s0-x30-y6/patch-location.png",
+      "before_image": "scene-states/base092-aux091-s0-x30-y6/before.png",
+      "width": 768,
+      "height": 768,
+      "tile_px": 8,
+      "directory": "scene-states/base092-aux091-s0-x30-y6",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 96,
+          "height": 96,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "92dcb17cfe8529a5af5619f11433628022bde5805dcec639a9b6d6fab701c784",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "d7487f6bb024623038ff261caf8f76e0f5fea5bae2e1d9bf98b7aeda955f7fc2",
+              "width": 96,
+              "height": 96,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 96,
+          "height": 96,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "4441cab52540faca1b523529c2c4cea67733cad0e5ee68dbdba10713e3229c37",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "606f558e014930f9c1669f03c71c28945c4631568e39cd308c6c7f4077c7bfb9",
+              "width": 96,
+              "height": 96,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7253980,
+        7636192,
+        7603676,
+        8218692
+      ],
+      "palette_offset": 8234152
+    },
+    {
+      "id": "rom.map-state.099.aux100.s0.x14.y28",
+      "base_selector_id": 99,
+      "auxiliary_selector_id": 100,
+      "source_slot": 0,
+      "destination_tile_xy": [
+        14,
+        28
+      ],
+      "script_uses": [
+        {
+          "placement_id": "rom.script.main.line.01287",
+          "line": 1287,
+          "label": 56,
+          "rom_offset": 3931324,
+          "lexical_guards": [],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 1285,
+          "auxiliary_load_lines": [
+            1286
+          ]
+        },
+        {
+          "placement_id": "rom.script.main.line.33427",
+          "line": 33427,
+          "label": 1596,
+          "rom_offset": 4213177,
+          "lexical_guards": [],
+          "evidence": "script_control_flow_witness",
+          "base_load_line": 33425,
+          "auxiliary_load_lines": [
+            33426
+          ]
+        }
+      ],
+      "image": "scene-states/base099-aux100-s0-x14-y28/composite.png",
+      "location_image": "scene-states/base099-aux100-s0-x14-y28/patch-location.png",
+      "before_image": "scene-states/base099-aux100-s0-x14-y28/before.png",
+      "width": 1024,
+      "height": 384,
+      "tile_px": 8,
+      "directory": "scene-states/base099-aux100-s0-x14-y28",
+      "layers": [
+        {
+          "name": "BG0",
+          "width": 128,
+          "height": 48,
+          "map_file": "BG0-map.bin",
+          "map_sha256": "050fd58e221eb3a4a6cb4d301786e752584f2c10f560611d8988975dc523f017",
+          "attributes": [
+            {
+              "file": "BG0-attributes-0.bin",
+              "sha256": "526541ee1ec30d8730deeaa3f74c9176499d54839dab7f0fc44e7cf40dbab32e",
+              "width": 128,
+              "height": 48,
+              "implicit_tail_materialized": false
+            }
+          ]
+        },
+        {
+          "name": "BG1",
+          "width": 128,
+          "height": 48,
+          "map_file": "BG1-map.bin",
+          "map_sha256": "6fafc60db657a380c11d6262698da1acf2794018b1507a29dfbb7286e1d04e4d",
+          "attributes": [
+            {
+              "file": "BG1-attributes-0.bin",
+              "sha256": "9d9ee0061e1db26d203c6c04a475e0454b1f53dfe780e8cc745a11cf76031df3",
+              "width": 128,
+              "height": 48,
+              "implicit_tail_materialized": false
+            }
+          ]
+        }
+      ],
+      "native_full_destination_byte_exact": true,
+      "default_state": false,
+      "activation": "requires_script_state_review",
+      "collision_semantics": "not_decoded",
+      "base_render_slots": {
+        "BG0": 0,
+        "BG1": 0
+      },
+      "composition": "BG0+BG1 only; alternate BG10 and runtime blending not selected",
+      "allocator_capacity_adjustments": [],
+      "banks": [
+        7369308,
+        7372396,
+        7382652,
+        8005320
+      ],
+      "palette_offset": 8275928
+    }
+  ],
+  "contract": {
+    "coordinate_unit": "8px background tile",
+    "source_slot_range": [
+      0,
+      2
+    ],
+    "destination_primary_slot": 0,
+    "require_within_bounds": true,
+    "attribute_x_alignment_tiles": 2,
+    "patch_width_alignment_tiles": 2,
+    "map_bytes_per_tile": 2,
+    "attribute_row_stride_bytes": "ceil(width_tiles / 2)",
+    "automatic_activation": false,
+    "mode": "one_patch_from_fresh_base",
+    "collision_grid": "not_inferred_from_attribute_bytes"
+  },
+  "limitations": [
+    "Each preview applies one patch to a fresh base; earlier patches or event order may change the actual state.",
+    "Script guards, callbacks and gameplay reachability remain unverified; no preview is a default state.",
+    "These previews do not include actors, camera, palette effects, BG10 selection or complete collision semantics."
+  ]
+}

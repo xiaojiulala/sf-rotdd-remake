@@ -88,7 +88,7 @@ def palette_usage(tiles,layer,bpp,full_upload=False):
 
 class LoaderProbe:
     """Isolated native loaders: real parsing/decode; allocation and queued DMA stubbed."""
-    def __init__(self,rom):
+    def __init__(self,rom,reserve_sizes=None):
         from unicorn import Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_HOOK_CODE
         from unicorn.arm_const import UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_R3, UC_ARM_REG_SP, UC_ARM_REG_LR, UC_ARM_REG_PC
         self.regs=[UC_ARM_REG_R0,UC_ARM_REG_R1,UC_ARM_REG_R2,UC_ARM_REG_R3]
@@ -99,17 +99,21 @@ class LoaderProbe:
         cpu.mem_write(0x8000000,rom)
         self.cursor=0x2100000
         self.allocations=[]
+        self.allocation_requests=[]
+        reserve_sizes=reserve_sizes or {}
         self.transfers=[]
         self.palettes=[]
         def hook(cpu,address,size,unused):
             r=[cpu.reg_read(reg) for reg in self.regs]
             if address in (0x8000450,0x800A5B4):
-                length=r[1] if address==0x800A5B4 else r[0]
+                requested=r[1] if address==0x800A5B4 else r[0]
+                length=max(requested,reserve_sizes.get(requested,0)) if address==0x8000450 else requested
                 if not 0<length<=0x400000: raise ResourceError('unexpected native allocation')
                 pointer=self.cursor; self.cursor+=(length+31)//32*32+32
                 if self.cursor>=0x2700000: raise ResourceError('native arena full')
                 cpu.mem_write(pointer,bytes(length)+b'\xA5'*32)
                 self.allocations.append((pointer,length))
+                self.allocation_requests.append({'requested':requested,'capacity':length})
                 cpu.reg_write(self.regs[0],pointer)
             elif address==0x8020C44:
                 self.transfers.append({'size':r[1],'source':r[2],'destination':r[3]})
@@ -400,6 +404,7 @@ def validate_semantics(root,data):
 def report(data):
     s=data['summary']
     lines=['# 原素材缺口调查','',f"原先未解释的 {s['resolved_backgrounds']} 个 CHAR 已确认是独立图块背景：{s['four_bit_backgrounds']} 个 4bpp、{s['eight_bit_backgrounds']} 个 8bpp，均有自己的 PAL 和 BG0/MAPS，没有人物 FORM 是正常结构。",'',
+           '后续事件关联与坐标已整理至 [SCENE-EVENTS.md](SCENE-EVENTS.md)，对应预览和 Windows 接入约定见 [SCENE-STATES.md](SCENE-STATES.md)。下文保留加载机制调查，运行时触发条件仍待验证。',
            '执行原 ROM 的加载函数，逐字节核对布局，并捕获实际图块上传、清零尾块和背景颜色模式；分配器、释放和 DMA 排队接口由隔离桩代替。不是完整硬件或实际游戏画面验证。',
            f"预览使用各资源自带 PAL。常规 8bpp 加载器上传前 160 色，4bpp 上传第 10 色板组；光芒背景 0069C9E8 的调用方随后通过 0x080206C0 上传全部 256 色，该调用也已执行核对。计入已确认的后续调用后，仍依赖未上传颜色的背景为 {s['backgrounds_using_inherited_palette_indices']} 个。预览仍不是实际游戏截图。",'',
            '## 增量入口','',f"{s['incremental_scenes']} 个入口共 {s['incremental_layers']} 个图层的布局和属性已展开，并与原加载器的 RAM 结果逐字节比对。",'',

@@ -2,7 +2,9 @@
 
 **素材集中入口：[光明力量素材库](art/library/README.md)**。包含当前高清源图、权威台账、全游戏原始资源技术索引、制作标准与版本交付规则。
 
-当前工作先整理原素材，暂停新增翻新图。[缺口调查](art/library/INVESTIGATION.md)已将 35 个无 FORM 的 CHAR 确认为独立背景，展开并验证 25 个增量入口的 67 个图层；前序状态、放置和运行时槽位选择仍待追踪。[首批人物核对](art/library/SEMANTIC-REVIEW.md)记录六组 Demo 精灵的外观、形态朝向和借用用途，正式姓名未确认。打开 `build/original-library-organized/index.html` 可查看新增背景、全部精灵帧序及场景 001 的三组配对变体。
+当前工作先整理原素材，暂停新增翻新图。[缺口调查](art/library/INVESTIGATION.md)已将 35 个无 FORM 的 CHAR 确认为独立背景，展开并验证 25 个增量入口的 67 个图层，加载与补丁复制机制已验证。[首批人物核对](art/library/SEMANTIC-REVIEW.md)记录六组 Demo 精灵的外观、形态朝向和借用用途，正式姓名未确认。打开 `build/original-library-organized/index.html` 可查看新增背景、全部精灵帧序及场景 001 的三组配对变体。
+
+后续[事件脚本关联](art/library/SCENE-EVENTS.md)已记录 25 个增量入口的主图、槽号和坐标，生成 47 种独立[地图状态预览与接入数据](art/library/SCENE-STATES.md)。全部用真实基础布局执行原补丁函数核对；查看页可切换补丁前后及位置框。每个组合只应用一次补丁，未设为默认地图，剧情条件、累计补丁顺序和属性通行含义仍待验证。
 
 当前 `game/` 是 Godot 4.3 第一章流程试玩：城堡探索、人物对话、键盘战斗与检查点存档。
 默认运行 `game/scenes/chapter.tscn`；旧战棋场景仍由 `main.tscn` 承载。

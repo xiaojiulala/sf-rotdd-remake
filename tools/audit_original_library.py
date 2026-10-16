@@ -62,6 +62,8 @@ def build(root, src):
     payloads, pixels, sequences, backgrounds = defaultdict(list),defaultdict(list),defaultdict(list),defaultdict(list)
     groups, unresolved = [], []
     investigation=read(root/"art/library/original-investigation.json")
+    scene_events=read(root/"art/library/scene-events.json")
+    scene_states=read(root/"art/library/scene-states.json")
     if digest(src/"investigation/manifest.json")!=digest(root/"art/library/original-investigation.json"):
         raise ValueError("investigation output differs from registered findings")
     backgrounds_resolved={b["id"]:b for b in investigation["backgrounds"]}
@@ -168,6 +170,8 @@ def build(root, src):
             details=partial_resolved[scene["id"]]
             scene["buffer_semantics"]=details["buffer_semantics"]
             scene["layout_status"]="native_loader_verified_buffers"
+            scene["script_placement_ids"]=sorted({p["id"] for p in scene_events["placements"] for c in p["contexts"] if scene["selector_id"] in c["auxiliary_selector_ids"]})
+            scene["script_state_status"]="script_contexts_recorded_runtime_activation_unverified"
             scene["dependencies"]=[d for d in scene["dependencies"] if d["role"]!="incremental_layout_container"]
             for layer in details["layers"]:
                 key=resource_ref(layer["map_offset"],scene["selector_id"],"incremental_layout")
@@ -188,6 +192,7 @@ def build(root, src):
         "empty_alpha_frames":empty_frames,"unreferenced_forms":sum(len(g["unreferenced_forms"]) for g in groups),
         "unparsed_graphics":len(unresolved),"scenes":len(coverage),
         "resolved_standalone_backgrounds":len(backgrounds_resolved),
+        "script_map_state_recipes":len(scene_states["states"]),
         "static_backgrounds":sum(s["status"]=="static_background_available" for s in coverage),
         "partial_updates":sum(s["kind"]=="partial_update" for s in coverage),
         "no_base_load_entries":sum(s["kind"]=="no_base_load" for s in coverage),
@@ -197,11 +202,14 @@ def build(root, src):
     return {"schema_version":1,"rom_sha256":manifest["rom_sha256"],"classification_sha256":digest(classified_path),
         "summary":summary,"sprite_groups":groups,"unparsed_graphics":unresolved,"scene_coverage":coverage,
         "investigation_sha256":digest(root/"art/library/original-investigation.json"),
+        "scene_events_sha256":digest(root/"art/library/scene-events.json"),
+        "scene_states_sha256":digest(root/"art/library/scene-states.json"),
         "standalone_backgrounds":investigation["backgrounds"],"base_variant_warnings":investigation["base_variant_warnings"],
         "resource_scene_references":[{"id":key,"scene_selector_ids":sorted(value)} for key,value in sorted(reverse.items())],
         "duplicates":duplicates,"timing":{"unit":"raw_update_counter","seconds_verified":False,"preview_loop_is_original_behavior":False},
         "coverage_scope":{"included":"previously extracted graphics and static scene structures only",
-            "not_audited":["music","sound_effects","text","dialogue","event_scripts","runtime_sprite_scene_links"]},
+            "partially_audited":["main_event_script_graphics_commands"],
+            "not_audited":["music","sound_effects","text","dialogue","complete_event_script_semantics","runtime_sprite_scene_links"]},
         "policy":{"automatic_merge":False,"near_duplicate_matching":False,"identity_inference":False}}
 
 
@@ -212,6 +220,8 @@ def validate(root,data):
     lookup = {e["id"]:e for e in classified["entries"]}
     if data["investigation_sha256"]!=digest(root/"art/library/original-investigation.json"):
         raise ValueError("stale investigation reference")
+    if data["scene_events_sha256"]!=digest(root/"art/library/scene-events.json") or data["scene_states_sha256"]!=digest(root/"art/library/scene-states.json"):
+        raise ValueError("stale scene script/state reference")
     groups = data["sprite_groups"]
     expected = {e["id"] for e in classified["entries"] if e["kind"]=="sprite"}
     if len(groups) != len(expected) or {g["id"] for g in groups} != expected:
@@ -261,13 +271,13 @@ def report(data):
         "- 所有重复集合保留在 [original-audit.json](original-audit.json)，可逐项追溯。",
         "", "## 待处理与范围边界", "",
         f"1. 原 35 个无 FORM 的 CHAR 已确认是独立背景，本轮未解释图形块余 {s['unparsed_graphics']} 个（仅指此批，不代表全 ROM 覆盖）；详见 [缺口调查](INVESTIGATION.md)。",
-        "2. 增量更新场景需追踪前序状态；本轮不猜测其对应的完整地图或前驱。",
+        "2. 增量场景的主地图、槽号和坐标已记录脚本路径，见 [事件关联](SCENE-EVENTS.md)与[状态接入约定](SCENE-STATES.md)；触发条件和默认状态未作运行验证。",
         "3. 无基础加载入口不等于空白场景，可能沿用既有画面。",
         "4. 人物身份、动作用途、朝向、运行时场景关联均未确认。已记录的地图依赖仅来自场景加载器。",
         "5. 动画时长保留原始计数；预览速率与循环只是查看方式，不作为原版秒数和播放规则。",
-        "6. 音乐、音效、文本、对白与事件脚本未在这次图形审计中清点。",
+        "6. 音乐、音效、文本、对白与完整事件语义尚未清点；本轮仅追踪主事件文件中的地图指令。",
         f"7. 未被已解析动画组引用的形态图 {s['unreferenced_forms']} 张，透明空帧 {s['empty_alpha_frames']} 张，均保留。",
-        "", "## 下一轮工作", "", "35 个背景已查明；继续追踪增量入口的缓冲槽选用、放置和前序；人物首批外观与 Demo 用途记录见 semantic-reviews.json，正式身份仍待原游戏证据。复用关系只在证据充分时确认。", "",
+        "", "## 下一轮工作", "", "35 个背景已查明；增量入口已有脚本坐标与状态预览，继续核实条件、事件执行顺序和未串通的分支。人物首批外观与 Demo 用途记录见 semantic-reviews.json，正式身份仍待原游戏证据。复用关系只在证据充分时确认。", "",
         "## 未解释图形块", "", "| 资源 | 解码大小 | 已知原因 |", "|---|---:|---|"]
     lines += [f"| `{e['id']}` | {e['size']} | {e['reason']} |" for e in data["unparsed_graphics"]]
     lines += ["", "## 需前序状态的场景", "", ", ".join(f"`{s['id']}`" for s in data["scene_coverage"] if s["kind"]=="partial_update"), ""]
@@ -278,7 +288,9 @@ def package(root,src,target,data):
     target.mkdir(parents=True,exist_ok=True)
     files = []
     # Preserve all previously extracted resource and scene files, including raw bytes.
-    for folder in ("resources","scenes","investigation"):
+    if digest(src/"scene-states/manifest.json")!=digest(root/"art/library/scene-states.json"):
+        raise ValueError("scene-state files differ from registered state data")
+    for folder in ("resources","scenes","investigation","scene-states"):
         for path in sorted((src/folder).rglob("*")):
             if path.is_file():
                 relative = path.relative_to(src)
@@ -307,14 +319,31 @@ def package(root,src,target,data):
             entry["semantic_review_details"]=reviews[entry["id"]]
             entry["label"]=reviews[entry["id"]]["display_label"]+" / "+entry["source_key"]
     classified["organized"] = True
+    state_data=read(root/"art/library/scene-states.json")
+    classified["categories"].append({"id":"script_map_state","name":"脚本地图状态预览（触发条件未验证）"})
+    for state in state_data["states"]:
+        x,y=state["destination_tile_xy"]
+        classified["entries"].append({"id":state["id"],"kind":"derived_map_state","category":"script_map_state",
+            "label":f"主图 {state['base_selector_id']:03d} + 增量 {state['auxiliary_selector_id']:03d} / 槽 {state['source_slot']} @({x},{y})",
+            "source_key":state["id"],"confidence":"structural","evidence":"script literals and native full-destination comparison; activation unverified",
+            "identity_status":"not_a_character","form_count":0,"preview":state["image"],
+            "frame_files":[state["image"],state["before_image"],state["location_image"]],
+            "frame_labels":["补丁后（触发条件未验证）","基础图（比较用）","补丁位置"],"scene_state":state})
+    try:
+        from .classify_original_assets import summarize
+    except ImportError:
+        from classify_original_assets import summarize
+    classified["summary"]=summarize(classified["entries"])
     classified["audit_summary"] = data["summary"]
     text = (root/"tools/templates/original-classification.html").read_text(encoding="utf-8")
     (target/"index.html").write_text(text.replace("__CLASSIFICATION_DATA__",json.dumps(classified,ensure_ascii=False).replace("<","\\u003c")),encoding="utf-8")
     (target/"audit.json").write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     (target/"AUDIT.md").write_text(report(data),encoding="utf-8")
-    (target/"README.txt").write_text("这是已提取图形资源整理包，不等于全游戏素材齐全。\n打开 index.html 浏览分类、全部形态与原始动画帧序。\n原 35 个无 FORM 图形块已确认为背景，图片保存在 investigation/backgrounds。25 个增量入口的 67 个布局已展开；前序状态、放置与运行时选择仍待追踪。\n场景 001 的三组同槽配对图仅供预览，不代表已确认默认状态。动画秒数尚待确认。\n音乐、音效、文本、事件脚本未纳入本次清点。\n",encoding="utf-8")
+    (target/"README.txt").write_text("这是已提取图形资源整理包，不等于全游戏素材齐全。\n打开 index.html 浏览分类、全部形态与原始动画帧序。\n原 35 个无 FORM 图形块已确认为背景，图片保存在 investigation/backgrounds。25 个增量入口已有脚本主图、槽号与坐标关联，47 个单补丁状态提供前后和位置框对比；条件与累计事件顺序未验证。\n场景 001 的三组同槽配对图仅供预览，不代表已确认默认状态。动画秒数尚待确认。\n音乐、音效、文本与完整事件语义尚未清点；仅追踪主事件文件地图指令。\n",encoding="utf-8")
     for source,name in [(root/"art/library/INVESTIGATION.md","INVESTIGATION.md"),(root/"art/library/semantic-reviews.json","semantic-reviews.json"),(root/"art/library/SEMANTIC-REVIEW.md","SEMANTIC-REVIEW.md")]:
         shutil.copyfile(source,target/name);files.append(target/name)
+    for name in ("scene-events.json","SCENE-EVENTS.md","scene-states.json","SCENE-STATES.md"):
+        shutil.copyfile(root/"art/library"/name,target/name);files.append(target/name)
     files += [target/name for name in ("index.html","audit.json","AUDIT.md","README.txt")]
     checksums = [hashlib.sha256(p.read_bytes()).hexdigest()+"  "+p.relative_to(target).as_posix() for p in files]
     (target/"SHA256SUMS.txt").write_text("\n".join(checksums)+"\n",encoding="utf-8")
