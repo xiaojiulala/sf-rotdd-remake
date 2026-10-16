@@ -1,0 +1,332 @@
+#!/usr/bin/env python3
+"""Audit extracted originals, animation structure, exact duplicates and scene links."""
+import argparse
+from collections import defaultdict
+import hashlib
+import json
+from pathlib import Path
+import struct
+import zipfile
+import shutil
+
+from PIL import Image
+
+try:
+    from .classify_original_assets import read, digest, safe_source, verify as verify_classification
+except ImportError:
+    from classify_original_assets import read, digest, safe_source, verify as verify_classification
+
+
+def identifier(record):
+    return f"rom.resource.{record['rom_offset']:08X}.{record['tag']}"
+
+
+def signature(value):
+    return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode("utf-8")).hexdigest()
+
+
+def duplicate_sets(groups):
+    return [{"sha256":key,"members":members} for key,members in sorted(groups.items()) if len(members)>1]
+
+
+def animation_check(animations, count):
+    referenced = set()
+    for animation in animations:
+        for frame in animation["frames"]:
+            index, duration = frame["form"],frame["duration_raw"]
+            if type(index) is not int or not 0 <= index < count:
+                raise ValueError("animation references missing form")
+            if type(duration) is not int or duration < 0:
+                raise ValueError("invalid animation duration")
+            referenced.add(index)
+    return sorted(set(range(count))-referenced)
+
+
+def pixel_digest(path):
+    with Image.open(path) as image:
+        rgba = image.convert("RGBA")
+        return hashlib.sha256(struct.pack("<II",*rgba.size)+rgba.tobytes()).hexdigest(),list(rgba.size),rgba.getchannel("A").getbbox() is None
+
+
+def build(root, src):
+    classified_path = root/"art/library/original-classification.json"
+    classified = read(classified_path)
+    verify_classification(root,classified)
+    manifest, scenes = read(src/"manifest.json"),read(src/"scenes/manifest.json")
+    original_index = read(root/"art/library/original-index.json")
+    if manifest["rom_sha256"] != classified["rom_sha256"] or scenes["rom_sha256"] != classified["rom_sha256"]:
+        raise ValueError("mixed-ROM audit")
+    for path,key in [(src/"manifest.json","resource_manifest_sha256"),(src/"scenes/manifest.json","scene_manifest_sha256")]:
+        if digest(path) != original_index["provenance"][key]:
+            raise ValueError("source manifests differ from the registered index")
+    payloads, pixels, sequences, backgrounds = defaultdict(list),defaultdict(list),defaultdict(list),defaultdict(list)
+    groups, unresolved = [], []
+    categories = {e["id"]:e["category"] for e in classified["entries"]}
+    records = {r["rom_offset"]:r for r in manifest["resources"]}
+    reverse = defaultdict(set)
+    coverage = []
+    decoded_bytes, empty_frames = 0,0
+    for record in manifest["resources"]:
+        resource_id = identifier(record)
+        directory = record["directory"]
+        decoded = safe_source(src,directory+"/decoded.bin")
+        if hashlib.sha256(decoded.read_bytes()).hexdigest() != record["sha256"]:
+            raise ValueError("decoded bytes changed: "+resource_id)
+        decoded_bytes += decoded.stat().st_size
+        payloads[(record["tag"],record["sha256"])].append(resource_id)
+        count = record.get("rendered_forms",0)
+        if not count:
+            if record["tag"] in ("CHAR","CHAS","CHAC"):
+                unresolved.append({"id":resource_id,"status":"decoded_bytes_without_sprite_forms",
+                    "reason":record.get("sprite_metadata_note",record.get("render_warning","no_form_metadata")),
+                    "decoded_file":directory+"/decoded.bin","metadata_file":directory+"/metadata.json",
+                    "size":decoded.stat().st_size,"next_action":"confirm resource format before attempting sprite rendering"})
+            continue
+        metadata = record["sprite"]
+        if count != len(metadata["forms"]):
+            raise ValueError("form metadata/render count mismatch: "+resource_id)
+        frames = []
+        for index in range(count):
+            path = f"{directory}/forms/form_{index:04d}.png"
+            pixel_hash,size,empty = pixel_digest(safe_source(src,path))
+            if size != [metadata["canvas"]["width"],metadata["canvas"]["height"]]:
+                raise ValueError("form canvas mismatch: "+path)
+            empty_frames += empty
+            frame_id = f"{resource_id}.form.{index:04d}"
+            frames.append({"index":index,"path":path,"rgba_sha256":pixel_hash,"empty_alpha":empty})
+            pixels[pixel_hash].append(frame_id)
+        files = list((src/directory/"forms").glob("form_*.png"))
+        if len(files) != count:
+            raise ValueError("unexpected form files: "+directory)
+        animations = []
+        for index, animation in enumerate(metadata["animations"]):
+            animations.append({"id":f"{resource_id}.anim.{index:03d}","index":index,"action_name":None,"direction":None,
+                "xy_raw":animation["xy_raw"],"frames":animation["frames"],
+                "duration_raw_total":sum(f["duration_raw"] for f in animation["frames"]),
+                "repeat_behavior":"not_assigned","semantic_status":"unverified"})
+        unreferenced = animation_check(animations,count)
+        group = {"id":resource_id,"source_key":Path(directory).name,"category":categories[resource_id],
+            "identity_status":"unverified","scene_usage_status":"not_traced","form_count":count,
+            "canvas":metadata["canvas"],"metadata_file":directory+"/metadata.json",
+            "frames":frames,"animations":animations,"unreferenced_forms":unreferenced}
+        groups.append(group)
+        # Exact projection + timing only. Equal signatures do not establish equal roles.
+        sequence_hash = signature({"frames":[f["rgba_sha256"] for f in frames],"canvas":metadata["canvas"],"animations":metadata["animations"]})
+        sequences[sequence_hash].append(resource_id)
+    missing_refs = []
+    def resource_ref(offset, scene, role):
+        if offset not in records:
+            missing_refs.append({"scene":scene,"offset":offset,"role":role})
+            return None
+        key = identifier(records[offset])
+        reverse[key].add(scene)
+        return key
+    for scene in scenes["scenes"]:
+        sid = scene["scene_id"]
+        item = {"id":f"rom.scene.{sid:03d}","selector_id":sid,"kind":scene["kind"],"dependencies":[],
+            "actor_usage":"not_traced","events":"not_traced","collision_semantics":"not_verified"}
+        if scene.get("status") == "background_layers_reconstructed":
+            image = scene["image"]
+            pixel_hash,size,_ = pixel_digest(safe_source(src,image))
+            if size != [scene["width"],scene["height"]]:
+                raise ValueError("scene size mismatch")
+            backgrounds[pixel_hash].append(item["id"])
+            item.update(status="static_background_available",image=image,rgba_sha256=pixel_hash)
+        elif scene["kind"] == "partial_update":
+            item.update(status="requires_previous_scene_state",predecessor_scene=None)
+        else:
+            item.update(status="no_base_load_not_proof_of_blank_scene")
+        for slot,bank in enumerate(scene.get("banks",[])):
+            item["dependencies"].append({"role":"tile_bank","slot":slot,"id":f"rom.bank.{bank:08X}"})
+        if scene.get("palette_offset") is not None:
+            item["dependencies"].append({"role":"palette","id":f"rom.palette.{scene['palette_offset']:08X}"})
+        for layer in scene.get("layers",[]):
+            key = resource_ref(layer["map_offset"],sid,"layout")
+            item["dependencies"].append({"role":"layout","layer":layer["name"],"id":key})
+            for attribute in layer.get("attributes",[]):
+                key = resource_ref(attribute["rom_offset"],sid,"attributes")
+                item["dependencies"].append({"role":"attributes","layer":layer["name"],"id":key})
+        for update in scene.get("updates",[]):
+            offset = update["layout_offset"]
+            if offset in records:
+                key = resource_ref(offset,sid,"incremental_layout")
+                item["dependencies"].append({"role":"incremental_layout","id":key})
+            else:
+                # Loader inputs can point at a BG container, not at the MAPS child.
+                item["dependencies"].append({"role":"incremental_layout_container","rom_offset":offset,"id":None,"resolution":"not_expanded"})
+        coverage.append(item)
+    known_dependencies = {e["id"] for e in classified["entries"]}
+    for scene in coverage:
+        for dependency in scene["dependencies"]:
+            if dependency["id"] is not None and dependency["id"] not in known_dependencies:
+                missing_refs.append({"scene":scene["selector_id"],"id":dependency["id"]})
+    if missing_refs:
+        raise ValueError("scene dependencies absent from original index: "+str(missing_refs[:4]))
+    duplicates = {"decoded_payloads":[{"tag":tag,"sha256":sha,"members":members} for (tag,sha),members in sorted(payloads.items()) if len(members)>1],
+        "rgba_frames":duplicate_sets(pixels),"rendered_sequences":duplicate_sets(sequences),"scene_backgrounds":duplicate_sets(backgrounds)}
+    summary = {"resources_checked":len(manifest["resources"]),"decoded_bytes_checked":decoded_bytes,
+        "sprite_groups":len(groups),"form_files_checked":sum(g["form_count"] for g in groups),
+        "animation_groups":sum(len(g["animations"]) for g in groups),"animation_steps":sum(len(a["frames"]) for g in groups for a in g["animations"]),
+        "empty_alpha_frames":empty_frames,"unreferenced_forms":sum(len(g["unreferenced_forms"]) for g in groups),
+        "unparsed_graphics":len(unresolved),"scenes":len(coverage),
+        "static_backgrounds":sum(s["status"]=="static_background_available" for s in coverage),
+        "partial_updates":sum(s["kind"]=="partial_update" for s in coverage),
+        "no_base_load_entries":sum(s["kind"]=="no_base_load" for s in coverage),
+        "unique_rgba_frames":len(pixels),"exact_repeated_frame_instances":sum(len(v)-1 for v in pixels.values()),
+        "unique_static_background_images":len(backgrounds),
+        "exact_sequence_duplicate_sets":len(duplicates["rendered_sequences"])}
+    return {"schema_version":1,"rom_sha256":manifest["rom_sha256"],"classification_sha256":digest(classified_path),
+        "summary":summary,"sprite_groups":groups,"unparsed_graphics":unresolved,"scene_coverage":coverage,
+        "resource_scene_references":[{"id":key,"scene_selector_ids":sorted(value)} for key,value in sorted(reverse.items())],
+        "duplicates":duplicates,"timing":{"unit":"raw_update_counter","seconds_verified":False,"preview_loop_is_original_behavior":False},
+        "coverage_scope":{"included":"previously extracted graphics and static scene structures only",
+            "not_audited":["music","sound_effects","text","dialogue","event_scripts","runtime_sprite_scene_links"]},
+        "policy":{"automatic_merge":False,"near_duplicate_matching":False,"identity_inference":False}}
+
+
+def validate(root,data):
+    classified = read(root/"art/library/original-classification.json")
+    if data["schema_version"] != 1 or data["rom_sha256"] != classified["rom_sha256"] or data["classification_sha256"] != digest(root/"art/library/original-classification.json"):
+        raise ValueError("stale or incompatible audit")
+    lookup = {e["id"]:e for e in classified["entries"]}
+    groups = data["sprite_groups"]
+    expected = {e["id"] for e in classified["entries"] if e["kind"]=="sprite"}
+    if len(groups) != len(expected) or {g["id"] for g in groups} != expected:
+        raise ValueError("audit sprite coverage mismatch")
+    frame_ids, scene_ids = set(),set()
+    for group in groups:
+        if group["form_count"] != lookup[group["id"]]["form_count"] or len(group["frames"]) != group["form_count"]:
+            raise ValueError("audit frame coverage mismatch")
+        if [f["index"] for f in group["frames"]] != list(range(group["form_count"])):
+            raise ValueError("audit form index mismatch")
+        if animation_check(group["animations"],group["form_count"]) != group["unreferenced_forms"]:
+            raise ValueError("audit unreferenced-form mismatch")
+        for index, animation in enumerate(group["animations"]):
+            if animation["id"] != f"{group['id']}.anim.{index:03d}" or animation["duration_raw_total"] != sum(f["duration_raw"] for f in animation["frames"]):
+                raise ValueError("audit animation identity/timing mismatch")
+        frame_ids.update(f"{group['id']}.form.{f['index']:04d}" for f in group["frames"])
+    for scene in data["scene_coverage"]:
+        scene_ids.add(scene["id"])
+        if any(d["id"] not in lookup and not (d["id"] is None and d["role"]=="incremental_layout_container" and type(d.get("rom_offset")) is int) for d in scene["dependencies"]):
+            raise ValueError("unknown scene reference")
+    if len(scene_ids) != len(data["scene_coverage"]) or scene_ids != {e["id"] for e in classified["entries"] if e["kind"]=="scene"}:
+        raise ValueError("audit scene coverage mismatch")
+    if data["timing"]["seconds_verified"] or data["timing"]["preview_loop_is_original_behavior"] or any(data["policy"].values()):
+        raise ValueError("unsupported inference or merge policy")
+    for kind,valid in [("rgba_frames",frame_ids),("rendered_sequences",expected),("scene_backgrounds",scene_ids),("decoded_payloads",set(lookup))]:
+        for duplicate in data["duplicates"][kind]:
+            if len(duplicate["members"]) < 2 or set(duplicate["members"])-valid:
+                raise ValueError("invalid exact-duplicate reference")
+    s = data["summary"]
+    if s["sprite_groups"] != len(groups) or s["form_files_checked"] != len(frame_ids) or s["animation_groups"] != sum(len(g["animations"]) for g in groups):
+        raise ValueError("audit counts mismatch")
+
+
+def report(data):
+    s = data["summary"]
+    lines = ["# 已提取原始图形 · 整理审计", "", "本报告整理已提取文件，不代表全游戏素材已齐全。此阶段暂停新增翻新素材。", "",
+        "## 已核对", "",f"- {s['resources_checked']} 个资源块：decoded.bin 的 SHA-256 与原清单逐个一致。",
+        f"- {s['sprite_groups']} 组精灵、{s['form_files_checked']} 张形态 PNG：文件存在、尺寸和动画引用已核对。",
+        f"- {s['animation_groups']} 个动画组、{s['animation_steps']} 个帧序项：保留原始帧号、时长计数、XY 字段；未猜测动作名称和方向。",
+        f"- {s['static_backgrounds']} 个基础背景条目、{s['partial_updates']} 个增量更新入口、{s['no_base_load_entries']} 个无基础加载入口：分别记录依赖。",
+        "", "## 仅按完全一致记录重复", "",
+        f"- {s['form_files_checked']} 张形态图中，严格 RGBA 像素与画布尺寸一致的唯一图像为 {s['unique_rgba_frames']} 张；重复实例 {s['exact_repeated_frame_instances']} 张。",
+        f"- {s['static_backgrounds']} 个背景条目对应 {s['unique_static_background_images']} 张严格像素不同的静态组合图。",
+        f"- 相同成品帧序与原始动画字段的精灵组重复集合：{s['exact_sequence_duplicate_sets']} 组。",
+        "- 没有删除、合并或更改任何原始资源；像素相同也不证明身份、逻辑或运行时用途相同。",
+        "- decoded_payloads 仅表示同标签解码字节一致；不同色板和 FORM/PART/动画仍可能导致不同图像。",
+        "- 所有重复集合保留在 [original-audit.json](original-audit.json)，可逐项追溯。",
+        "", "## 待处理与范围边界", "",
+        f"1. {s['unparsed_graphics']} 个图形块已有解码字节，但缺少可解析的精灵形态元数据；先确认类型，不能称为全部解压失败。",
+        "2. 增量更新场景需追踪前序状态；本轮不猜测其对应的完整地图或前驱。",
+        "3. 无基础加载入口不等于空白场景，可能沿用既有画面。",
+        "4. 人物身份、动作用途、朝向、运行时场景关联均未确认。已记录的地图依赖仅来自场景加载器。",
+        "5. 动画时长保留原始计数；预览速率与循环只是查看方式，不作为原版秒数和播放规则。",
+        "6. 音乐、音效、文本、对白与事件脚本未在这次图形审计中清点。",
+        f"7. 未被已解析动画组引用的形态图 {s['unreferenced_forms']} 张，透明空帧 {s['empty_alpha_frames']} 张，均保留。",
+        "", "## 下一轮工作", "", "优先确认无 FORM 图形块的实际类型；追踪增量场景前序；对人物及动作分批做名称／用途核对。复用关系只在证据充分时确认。", "",
+        "## 未解释图形块", "", "| 资源 | 解码大小 | 已知原因 |", "|---|---:|---|"]
+    lines += [f"| `{e['id']}` | {e['size']} | {e['reason']} |" for e in data["unparsed_graphics"]]
+    lines += ["", "## 需前序状态的场景", "", ", ".join(f"`{s['id']}`" for s in data["scene_coverage"] if s["kind"]=="partial_update"), ""]
+    return "\n".join(lines)
+
+
+def package(root,src,target,data):
+    target.mkdir(parents=True,exist_ok=True)
+    files = []
+    # Preserve all previously extracted resource and scene files, including raw bytes.
+    for folder in ("resources","scenes"):
+        for path in sorted((src/folder).rglob("*")):
+            if path.is_file():
+                relative = path.relative_to(src)
+                safe_source(src,relative.as_posix())
+                destination = target/relative
+                destination.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(path,destination)
+                files.append(destination)
+    shutil.copyfile(src/"manifest.json",target/"manifest.json")
+    files.append(target/"manifest.json")
+    classified = read(root/"art/library/original-classification.json")
+    groups = {g["id"]:g for g in data["sprite_groups"]}
+    for entry in classified["entries"]:
+        if entry.get("extraction_relative_image"):
+            entry["preview"] = entry["extraction_relative_image"]
+        if entry["id"] in groups:
+            group = groups[entry["id"]]
+            entry.update(animations=group["animations"],frame_files=[f["path"] for f in group["frames"]],frame_flags=[f["empty_alpha"] for f in group["frames"]],
+                unreferenced_forms=group["unreferenced_forms"])
+    classified["organized"] = True
+    classified["audit_summary"] = data["summary"]
+    text = (root/"tools/templates/original-classification.html").read_text(encoding="utf-8")
+    (target/"index.html").write_text(text.replace("__CLASSIFICATION_DATA__",json.dumps(classified,ensure_ascii=False).replace("<","\\u003c")),encoding="utf-8")
+    (target/"audit.json").write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    (target/"AUDIT.md").write_text(report(data),encoding="utf-8")
+    (target/"README.txt").write_text("这是已提取图形资源整理包，不等于全游戏素材齐全。\n打开 index.html 浏览分类、全部形态与原始动画帧序。\n35 个无形态图形块及原始布局/属性均保留为原始文件。动画秒数、动作含义和场景前序尚待确认。\n音乐、音效、文本、事件脚本未纳入本次清点。\n",encoding="utf-8")
+    files += [target/name for name in ("index.html","audit.json","AUDIT.md","README.txt")]
+    checksums = [hashlib.sha256(p.read_bytes()).hexdigest()+"  "+p.relative_to(target).as_posix() for p in files]
+    (target/"SHA256SUMS.txt").write_text("\n".join(checksums)+"\n",encoding="utf-8")
+    files.append(target/"SHA256SUMS.txt")
+    zip_path = target.with_suffix(".zip")
+    with zipfile.ZipFile(zip_path,"w",zipfile.ZIP_DEFLATED) as archive:
+        for path in files:
+            archive.write(path,path.relative_to(target).as_posix())
+    print(f"ORIGINAL_ORGANIZED_PACK: {zip_path} ({len(files)} files)")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root",type=Path,default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--src",type=Path)
+    parser.add_argument("--out",type=Path)
+    parser.add_argument("--check",action="store_true")
+    args = parser.parse_args()
+    root = args.root.resolve()
+    path = root/"art/library/original-audit.json"
+    try:
+        if args.check:
+            if args.src or args.out:
+                raise ValueError("--check does not accept source/output")
+            data = read(path)
+        else:
+            if args.src is None:
+                raise ValueError("--src is required")
+            data = build(root,args.src)
+        validate(root,data)
+        text = report(data)
+        if args.check:
+            if (path.parent/"AUDIT.md").read_text(encoding="utf-8") != text:
+                raise ValueError("audit report is stale")
+        else:
+            path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+            (path.parent/"AUDIT.md").write_text(text,encoding="utf-8")
+            if args.out:
+                package(root,args.src,args.out,data)
+    except (OSError,ValueError,KeyError) as error:
+        print("ORIGINAL_AUDIT: FAILED: "+str(error))
+        return 1
+    print("ORIGINAL_AUDIT: PASSED "+json.dumps(data["summary"],sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
