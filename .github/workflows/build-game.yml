@@ -78,6 +78,7 @@ jobs:
           python tools/trace_script_battles.py --check
           python tools/trace_regular_record_writer.py --check
           python tools/catalog_initial_characters.py --check
+          python tools/catalog_name_glyphs.py --check
           python tools/validate_art.py
           python -m unittest discover -s tests
 
@@ -215,6 +216,7 @@ jobs:
           python tools/trace_script_battles.py --check
           python tools/trace_regular_record_writer.py --check
           python tools/catalog_initial_characters.py --check
+          python tools/catalog_name_glyphs.py --check
       - name: Download existing ROM release asset
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -236,11 +238,12 @@ jobs:
           python tools/trace_script_battles.py --rom rom/sf_rotdd.gba --src out/rotdd
           python tools/trace_regular_record_writer.py --rom rom/sf_rotdd.gba --src out/rotdd
           python tools/catalog_initial_characters.py --rom rom/sf_rotdd.gba --src out/rotdd
+          python tools/catalog_name_glyphs.py --rom rom/sf_rotdd.gba --src out/rotdd
       - name: Build classified originals preview package
         run: |
           python tools/classify_original_assets.py --src out/rotdd --out build/original-library
           python tools/audit_original_library.py --src out/rotdd --out build/original-library-organized
-          git diff --exit-code -- art/library/original-classification.json art/library/CLASSIFICATION.md art/library/original-audit.json art/library/AUDIT.md art/library/original-investigation.json art/library/INVESTIGATION.md art/library/scene-events.json art/library/SCENE-EVENTS.md art/library/scene-states.json art/library/SCENE-STATES.md art/library/people-ui.json art/library/PEOPLE-UI.md art/library/battle-graphics.json art/library/BATTLE-GRAPHICS.md art/library/battle-actions.json art/library/BATTLE-ACTIONS.md art/library/battle-records.json art/library/BATTLE-RECORDS.md art/library/script-battles.json art/library/SCRIPT-BATTLES.md art/library/regular-record-writer.json art/library/REGULAR-RECORD-WRITER.md art/library/initial-characters.json art/library/INITIAL-CHARACTERS.md
+          git diff --exit-code -- art/library/original-classification.json art/library/CLASSIFICATION.md art/library/original-audit.json art/library/AUDIT.md art/library/original-investigation.json art/library/INVESTIGATION.md art/library/scene-events.json art/library/SCENE-EVENTS.md art/library/scene-states.json art/library/SCENE-STATES.md art/library/people-ui.json art/library/PEOPLE-UI.md art/library/battle-graphics.json art/library/BATTLE-GRAPHICS.md art/library/battle-actions.json art/library/BATTLE-ACTIONS.md art/library/battle-records.json art/library/BATTLE-RECORDS.md art/library/script-battles.json art/library/SCRIPT-BATTLES.md art/library/regular-record-writer.json art/library/REGULAR-RECORD-WRITER.md art/library/initial-characters.json art/library/INITIAL-CHARACTERS.md art/library/name-glyphs.json art/library/NAME-GLYPHS.md
       - uses: actions/upload-artifact@v4
         with:
           name: original-assets-classified

@@ -206,7 +206,7 @@ def report(data):
     lines += [f"| {e['resource_id']} | {e['subtype']} | {e['visual_description']} | {e['form_count']} |" for e in data['ui']]
     lines += ['', '## 素材覆盖台账', '', '| 范围 | 状态 | 仍需整理 |','|---|---|---|']
     lines += [f"| {r['area']} | {r['status']} | {r['remaining']} |" for r in data['coverage']]
-    lines += ['', '字体尚未定位，不能把图标组或预绘文字作为可输入的完整字库。对疑似字库数据的试排尚未得到有效字形，不纳入正式字库资产。', '',
+    lines += ['', '本表记录这批选择器核对时的覆盖状态。后续已定位初始化姓名使用的真实字形及原展开函数，见 [姓名原字形](NAME-GLYPHS.md)；完整字库范围和 Unicode 映射仍待清点。早期疑似字库的无效试排不纳入正式资产。', '',
               '机器数据见 [people-ui.json](people-ui.json)。完整整理包内打开 people-ui/index.html 可按加载编号核对原图，并检查界面全部形态。', '']
     return '\n'.join(lines)
 

@@ -1,0 +1,1491 @@
+{
+  "schema_version": 1,
+  "rom_sha256": "16018e876c3f2fe6592473abae6800816ede878f86b1716beb611f16862718c4",
+  "initial_characters_sha256": "9ee81b5ea2997f316334086115203292dcb8a75ebd3668ac4887e2ef1d61dd0c",
+  "contract": {
+    "address_function": 134448356,
+    "expansion_function": 134495364,
+    "font_base_rom_offset": 8370688,
+    "token_bias": 16,
+    "glyph_stride": 36,
+    "width": 12,
+    "height": 12,
+    "bits_per_pixel": 2,
+    "pixel_order": "row_major_high_bits_first",
+    "native_mode_zero_replaces_zero_with": 9,
+    "native_mode_one_preserves_zero": true,
+    "runtime_palette_verified": false,
+    "diagnostic_palette": true,
+    "complete_font_extent_verified": false,
+    "full_unicode_mapping_verified": false,
+    "scope": "only distinct glyphs referenced by the 33 initialized slot names"
+  },
+  "code_sha256": [
+    {
+      "start": 230628,
+      "end": 230660,
+      "sha256": "c9116982b69b1adbee7e2804436c4b03b3d55390aebb29ec8c87ce4c5d6e5cc1"
+    },
+    {
+      "start": 277636,
+      "end": 277752,
+      "sha256": "d7de91a9f5ffba8c1b65997c41c2a7cb1a168faf878cfebc2e3a58338a13b21d"
+    }
+  ],
+  "summary": {
+    "names": 33,
+    "distinct_glyphs": 58,
+    "native_address_cases": 58,
+    "native_expansion_cases": 116,
+    "unicode_names_transcribed": 0
+  },
+  "glyphs": [
+    {
+      "token": 59,
+      "rom_offset": 8372236,
+      "raw_hex": "00000001558006aa601a001818001818001818001818061818019804006801559802aaa8",
+      "raw_file": "name-glyphs/glyph-003B.bin",
+      "image": "name-glyphs/glyph-003B.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-003B-mode-0.bin",
+          "sha256": "f8f1baf86edf82a9943ca138f8990e803b993205030bc13b649ecf1f31ce3586"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-003B-mode-1.bin",
+          "sha256": "eb22b16ba5128be2e3111193d1324973d97d2a276a59a7a74c9b7176eccb5e5b"
+        }
+      ]
+    },
+    {
+      "token": 274,
+      "rom_offset": 8379976,
+      "raw_hex": "55955669aa9a6680185a159866199869999861959855aa986a8018600018600158a002a8",
+      "raw_file": "name-glyphs/glyph-0112.bin",
+      "image": "name-glyphs/glyph-0112.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0112-mode-0.bin",
+          "sha256": "d762ef4e12fa4e742630266c3971c4dc7fdf80978c0f6ab7e9b9f20af8acb972"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0112-mode-1.bin",
+          "sha256": "a614b7fa63e7b25a5dac2461c0ff5841acf072e1e1296b2f9d2e364153c62411"
+        }
+      ]
+    },
+    {
+      "token": 275,
+      "rom_offset": 8380012,
+      "raw_hex": "0018001555561aaaa668601aa06028555556a9a9aa01618002968000596055aa96aa802a",
+      "raw_file": "name-glyphs/glyph-0113.bin",
+      "image": "name-glyphs/glyph-0113.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0113-mode-0.bin",
+          "sha256": "b6705b77c413237ddf4c47ed1f98337b75dbcbd3c0b8d3c32682434e03c3601e"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0113-mode-1.bin",
+          "sha256": "7ad64dd72391725b39dbdd3d7e6bcce5537664929744db592a84919ae1319f5e"
+        }
+      ]
+    },
+    {
+      "token": 276,
+      "rom_offset": 8380048,
+      "raw_hex": "0000181555561a9a9a1818181818181555581aaaa81800001800061800061555562aaaaa",
+      "raw_file": "name-glyphs/glyph-0114.bin",
+      "image": "name-glyphs/glyph-0114.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0114-mode-0.bin",
+          "sha256": "fd0f72bd1d91e7b981932c334141fa8afeb735b8c1eb93b67eda82289897dc0b"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0114-mode-1.bin",
+          "sha256": "1e53398cce6ce939c0f9cd6e1aee997646f5006e2434befa857ea248cc3d25c9"
+        }
+      ]
+    },
+    {
+      "token": 277,
+      "rom_offset": 8380084,
+      "raw_hex": "0018001818602619a00996801555582a9aa8001800555556aa9aaa001800001800002800",
+      "raw_file": "name-glyphs/glyph-0115.bin",
+      "image": "name-glyphs/glyph-0115.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0115-mode-0.bin",
+          "sha256": "e45fb862f29194a342c794503c021fb89bb51a5be38bf51f9eaf813feabfadad"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0115-mode-1.bin",
+          "sha256": "384d2d8ccd859dd5aedd4942a0ecb639ce3c13ea8cc0c18e272a2682a1d5592c"
+        }
+      ]
+    },
+    {
+      "token": 279,
+      "rom_offset": 8380156,
+      "raw_hex": "006600555556aa699a65555656a9aaa655985665986656686666666655969aa6a6280a0a",
+      "raw_file": "name-glyphs/glyph-0117.bin",
+      "image": "name-glyphs/glyph-0117.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0117-mode-0.bin",
+          "sha256": "574d3944e45aecbe81d0679ebaa964c733b61fc6bbb5613b16677db3ff41a712"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0117-mode-1.bin",
+          "sha256": "ce2beddfd81463087c3cc05fc0fdf146a60583f1d2c98557c93721df3fbb9e26"
+        }
+      ]
+    },
+    {
+      "token": 280,
+      "rom_offset": 8380192,
+      "raw_hex": "0018001555582a9aa8001800555556aa69aa0661601a619869a1a6a6818a5a1580a82a80",
+      "raw_file": "name-glyphs/glyph-0118.bin",
+      "image": "name-glyphs/glyph-0118.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0118-mode-0.bin",
+          "sha256": "fcc65dacd7efc235096479db2d7810f0efc7583a85cb5b460a42b2e0ba11c211"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0118-mode-1.bin",
+          "sha256": "8a33f27188a810cf340e52d1a846422a328b721d7b1b44e3d5b8aada09fed36f"
+        }
+      ]
+    },
+    {
+      "token": 281,
+      "rom_offset": 8380228,
+      "raw_hex": "018180555556a9a9aa629a80981556261a9a0666681aa6a0581980986a6015a0962a802a",
+      "raw_file": "name-glyphs/glyph-0119.bin",
+      "image": "name-glyphs/glyph-0119.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0119-mode-0.bin",
+          "sha256": "a8601b91b2b7f616c0cacb7afa4120a72a0f99284dab8d3f4557664429bdcf70"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0119-mode-1.bin",
+          "sha256": "88c53c8eda6dfc2e6105637be3bc95cde97d1cad9ba2cb20151d3316c1537b7f"
+        }
+      ]
+    },
+    {
+      "token": 282,
+      "rom_offset": 8380264,
+      "raw_hex": "0186600685585656a6a6a95605555a0659980555580a9aa855555699a69a6a69a6a0a28a",
+      "raw_file": "name-glyphs/glyph-011A.bin",
+      "image": "name-glyphs/glyph-011A.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-011A-mode-0.bin",
+          "sha256": "b1faed51f9d344a87299775ebb4aba9a7ebcce7b0067c98f6cabcc0efbcdf9dd"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-011A-mode-1.bin",
+          "sha256": "16d505457c2b9d3cc7ec3ce210a45a71906756bcab8c5ae1b208fceac519e30f"
+        }
+      ]
+    },
+    {
+      "token": 283,
+      "rom_offset": 8380300,
+      "raw_hex": "0018001818182618680a19a0555558aaaa980000181555582aaa98000018555558aaaaa8",
+      "raw_file": "name-glyphs/glyph-011B.bin",
+      "image": "name-glyphs/glyph-011B.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-011B-mode-0.bin",
+          "sha256": "524671d9757d5ce91b1a929ba06d4efc425885aa8f01c75e961047989e1606c4"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-011B-mode-1.bin",
+          "sha256": "394c3f2f73b5655b84965cab17825ad2640cde3f83d1e7bbc29f5e88f88855b9"
+        }
+      ]
+    },
+    {
+      "token": 284,
+      "rom_offset": 8380336,
+      "raw_hex": "001800005558016a681699a02a5680159a002a555601aa9a1661682a96a0556a00aaa000",
+      "raw_file": "name-glyphs/glyph-011C.bin",
+      "image": "name-glyphs/glyph-011C.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-011C-mode-0.bin",
+          "sha256": "ec440a486a908997fe7d44487898ffed4bc0091631fc2aa520481e9403403cac"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-011C-mode-1.bin",
+          "sha256": "19648d6e428f8e041b9ebfb338b93eb647ec37a3b760b9cbb4fb7a6184f95a13"
+        }
+      ]
+    },
+    {
+      "token": 285,
+      "rom_offset": 8380372,
+      "raw_hex": "1555581a9a981955981a9a9818661819a9981555582a9a9819a666198a6669556aa2aaa0",
+      "raw_file": "name-glyphs/glyph-011D.bin",
+      "image": "name-glyphs/glyph-011D.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-011D-mode-0.bin",
+          "sha256": "0263004e47229cc5385380ab6d54ddefe19ebfd5071680d08ed43d609573d584"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-011D-mode-1.bin",
+          "sha256": "edf05a64c5a53bac047ec54e132be36655a126f5448da5167530b6690068b6dc"
+        }
+      ]
+    },
+    {
+      "token": 286,
+      "rom_offset": 8380408,
+      "raw_hex": "0180000180180555561a9a9a681868a199a0019a600698981a1826681806a1580a02a800",
+      "raw_file": "name-glyphs/glyph-011E.bin",
+      "image": "name-glyphs/glyph-011E.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-011E-mode-0.bin",
+          "sha256": "040f583a595173e43a9d2642ee0c85c254ca5b0608c208347e626c644134d407"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-011E-mode-1.bin",
+          "sha256": "2f442b6ee22e908bdcd7f6061f0062fbe2da4dd52fbd363f6225603ef9a69d62"
+        }
+      ]
+    },
+    {
+      "token": 287,
+      "rom_offset": 8380444,
+      "raw_hex": "00018001556001a9a001818001618001998001998001a9860681861a0186680156a002aa",
+      "raw_file": "name-glyphs/glyph-011F.bin",
+      "image": "name-glyphs/glyph-011F.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-011F-mode-0.bin",
+          "sha256": "f5b8d2f497ca709094a775e289c4ff78c4afdffd5fa0fc6b830701cc5875cf04"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-011F-mode-1.bin",
+          "sha256": "a018cb383997fe60c0eb6d52412e0a4c7e12237e8d19a5bb2bb0e896dc978c8d"
+        }
+      ]
+    },
+    {
+      "token": 288,
+      "rom_offset": 8380480,
+      "raw_hex": "0018000018601555582a9aa8001800555556aa9aaa00660001a9800682605a0096a8002a",
+      "raw_file": "name-glyphs/glyph-0120.bin",
+      "image": "name-glyphs/glyph-0120.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0120-mode-0.bin",
+          "sha256": "4547c1012e80da6599119ac4de4a561ed80d890e149413731cabb4bace3fcca9"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0120-mode-1.bin",
+          "sha256": "7092b18d4ff1f2d51e0a9457429e3b39d1ea93c4d4bd1fc8721fb969acb2f1f7"
+        }
+      ]
+    },
+    {
+      "token": 289,
+      "rom_offset": 8380516,
+      "raw_hex": "5555586aaa98660198698198626698609a1860661861a9986681986a0298600058a000a8",
+      "raw_file": "name-glyphs/glyph-0121.bin",
+      "image": "name-glyphs/glyph-0121.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0121-mode-0.bin",
+          "sha256": "f92c1843980fb82c9bfdf2b22d53ed30258b612f2abba71421496b8ed59065b7"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0121-mode-1.bin",
+          "sha256": "b7dbd64edbddcdede7eb35edfeab41a0671223edbc3c0a44f15fbec781751f04"
+        }
+      ]
+    },
+    {
+      "token": 290,
+      "rom_offset": 8380552,
+      "raw_hex": "0061800062600061565556aaaa6a180098680019a000168000660605a9865a8256a800aa",
+      "raw_file": "name-glyphs/glyph-0122.bin",
+      "image": "name-glyphs/glyph-0122.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0122-mode-0.bin",
+          "sha256": "84c02c4711350f995a87871806c417b7e0e42716b4f74d5496b02593c7962bca"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0122-mode-1.bin",
+          "sha256": "0772b9c17265035d6687f3aa5d3ce60b4b23b63e122c73c63379077ac1e063ce"
+        }
+      ]
+    },
+    {
+      "token": 291,
+      "rom_offset": 8380588,
+      "raw_hex": "1555582a9aa8001800555556aaaaaa055560069a6006186006666009a9a0568258aa00a8",
+      "raw_file": "name-glyphs/glyph-0123.bin",
+      "image": "name-glyphs/glyph-0123.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0123-mode-0.bin",
+          "sha256": "1b89e29c623b07b0154c82e0cec68e9121bdf7dd634fd57a71d161b5b219e40e"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0123-mode-1.bin",
+          "sha256": "fac52291ad32bae3ebeb79e51ceeb8fe1d515813af6335645bcec3534bf8f452"
+        }
+      ]
+    },
+    {
+      "token": 292,
+      "rom_offset": 8380624,
+      "raw_hex": "001800001800555556aa9aaa00180000180005556006aa600600600600600555600aaaa0",
+      "raw_file": "name-glyphs/glyph-0124.bin",
+      "image": "name-glyphs/glyph-0124.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0124-mode-0.bin",
+          "sha256": "b406053cb604dce7e1f337ce48a941d6d4c5a0b15569b86e3890c3e17662c572"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0124-mode-1.bin",
+          "sha256": "b47d2406a878da4bfee0a8873bbcfc8b1ca54065d639f480a7d5a56b28498f68"
+        }
+      ]
+    },
+    {
+      "token": 293,
+      "rom_offset": 8380660,
+      "raw_hex": "1800182655560a9a9a61981899986826a6600606605a09a0980660181a981968262aa00a",
+      "raw_file": "name-glyphs/glyph-0125.bin",
+      "image": "name-glyphs/glyph-0125.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0125-mode-0.bin",
+          "sha256": "dae887d67dd50e566e191fc7bdcd0d98eea7f1e631b3770704543384a55073de"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0125-mode-1.bin",
+          "sha256": "5fe46820158aa6df9e3af481a2816e25d6601bb8b8a9a324de02f10be2882e7a"
+        }
+      ]
+    },
+    {
+      "token": 294,
+      "rom_offset": 8380696,
+      "raw_hex": "018180555556a9a9aa01558001a980555556a9a9aa069a60595596aa9aaa555556aaaaaa",
+      "raw_file": "name-glyphs/glyph-0126.bin",
+      "image": "name-glyphs/glyph-0126.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0126-mode-0.bin",
+          "sha256": "57a040d1af1ab48f8ede86d1dab0c5f00f5eefad53c2342c27670cb4fd424b2a"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0126-mode-1.bin",
+          "sha256": "025e638b08f203c6beeca3144d9c60685effcfd38f2f2850bd23a28311665fe0"
+        }
+      ]
+    },
+    {
+      "token": 295,
+      "rom_offset": 8380732,
+      "raw_hex": "006000005558006aa8006000555556aa6aaa00560000696000629800602800600000a000",
+      "raw_file": "name-glyphs/glyph-0127.bin",
+      "image": "name-glyphs/glyph-0127.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0127-mode-0.bin",
+          "sha256": "e32eea68a110d6481160514c3b876c115b330c869f41ebf232260c4cae7f03a7"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0127-mode-1.bin",
+          "sha256": "65a1578788a364949450c3eeb3877220ca25d5a69e46a131724e9f08601bfc48"
+        }
+      ]
+    },
+    {
+      "token": 296,
+      "rom_offset": 8380768,
+      "raw_hex": "18000018555655aa9a9a55981869985661985a619898559818aa981800181801582802a8",
+      "raw_file": "name-glyphs/glyph-0128.bin",
+      "image": "name-glyphs/glyph-0128.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0128-mode-0.bin",
+          "sha256": "7234d4ebe87144dfeafde9b4b8ad469fe46247f8dc7f8492b9f94fae7e44f014"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0128-mode-1.bin",
+          "sha256": "91c5ccc9aa38f4020673738c87bda07885ff4ab1e98671c346b355f59b0cd7a2"
+        }
+      ]
+    },
+    {
+      "token": 297,
+      "rom_offset": 8380804,
+      "raw_hex": "01601856a618a60998556298a6a61815899816629666955a662a98a600180600180a0028",
+      "raw_file": "name-glyphs/glyph-0129.bin",
+      "image": "name-glyphs/glyph-0129.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0129-mode-0.bin",
+          "sha256": "f5945c122c2eacd7f42009edcf4fece83a79f1c1d43583fc7d58fb23377a8963"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0129-mode-1.bin",
+          "sha256": "068482d9b1a0664516ba54085d66e09e9d5ef1296211c89a61c377fb2e0a68a8"
+        }
+      ]
+    },
+    {
+      "token": 298,
+      "rom_offset": 8380840,
+      "raw_hex": "001800555556aa9aaa05556006aa600600600555600a66a000660601a606568556aa0aaa",
+      "raw_file": "name-glyphs/glyph-012A.bin",
+      "image": "name-glyphs/glyph-012A.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-012A-mode-0.bin",
+          "sha256": "861e4994647f7a702ec7976045bcd3719244d732ea7a58939d1cedebc4c8157b"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-012A-mode-1.bin",
+          "sha256": "e99084b65dc84b17b337ea1425f6b9c62354cb14a01526a6c812d8960bc869d3"
+        }
+      ]
+    },
+    {
+      "token": 299,
+      "rom_offset": 8380876,
+      "raw_hex": "060600060980559556a6aaaa06181805981856a618a606680606600609a0565556aaaaaa",
+      "raw_file": "name-glyphs/glyph-012B.bin",
+      "image": "name-glyphs/glyph-012B.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-012B-mode-0.bin",
+          "sha256": "1c9745ddbd1f875922747a6315c87b351a49d0157ceca3b5033291c93c4d24ce"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-012B-mode-1.bin",
+          "sha256": "eb3746d340a012a4a0b95b57e85921844603b6d47c7475bd3cd1f1434c4f1089"
+        }
+      ]
+    },
+    {
+      "token": 300,
+      "rom_offset": 8380912,
+      "raw_hex": "018180555556a999aa155558269a680999a0555556aa56aa019980069a605a1896a8282a",
+      "raw_file": "name-glyphs/glyph-012C.bin",
+      "image": "name-glyphs/glyph-012C.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-012C-mode-0.bin",
+          "sha256": "b165aa8f79b0c029a070653ed6ba659ad5a1433bcc2e7e63eb44d756bdda90b8"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-012C-mode-1.bin",
+          "sha256": "edf0047daff48fa7778fde035d76e0887eab457952408d626e4372f558a776a1"
+        }
+      ]
+    },
+    {
+      "token": 301,
+      "rom_offset": 8380948,
+      "raw_hex": "000560055aa006a6000606001a061815555629a5aa0686601a0698680626a0560a00aa00",
+      "raw_file": "name-glyphs/glyph-012D.bin",
+      "image": "name-glyphs/glyph-012D.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-012D-mode-0.bin",
+          "sha256": "69fb62b37bb2761967b7aeeeee1d3e267684ad03779f32dfb9180d10ab76bc0c"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-012D-mode-1.bin",
+          "sha256": "ae9e89bc810941555785c38852fc344a8c290c00687d217aaf0eb7905e748941"
+        }
+      ]
+    },
+    {
+      "token": 303,
+      "rom_offset": 8381020,
+      "raw_hex": "018180555556a9a9aa155a9829a998555998a9a99805619819999869aa98a181580282a8",
+      "raw_file": "name-glyphs/glyph-012F.bin",
+      "image": "name-glyphs/glyph-012F.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-012F-mode-0.bin",
+          "sha256": "6a7d5ed102662e943492c2376e4edd39eae74e78e9b5a22982814f85343e1697"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-012F-mode-1.bin",
+          "sha256": "d3dd8d2efc5021ee4ba8993b41bc6dbb60a450f543df141723cdfaa05e6dc520"
+        }
+      ]
+    },
+    {
+      "token": 304,
+      "rom_offset": 8381056,
+      "raw_hex": "001806555606a6a986055986069986161986696986a2618601a1860682865a0156a802aa",
+      "raw_file": "name-glyphs/glyph-0130.bin",
+      "image": "name-glyphs/glyph-0130.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0130-mode-0.bin",
+          "sha256": "ce853d31db08564c0b26a1bd22c97fabbbc0dfc214e207886ff2885db8fef9aa"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0130-mode-1.bin",
+          "sha256": "f8bbb5440b8e25853f0500c0879b7f815c95d4a057e73ff99dc7a45140a9e83d"
+        }
+      ]
+    },
+    {
+      "token": 305,
+      "rom_offset": 8381092,
+      "raw_hex": "601800981558265a9869a6689a89a0261660196a961a555a586a9898601818555828aaa8",
+      "raw_file": "name-glyphs/glyph-0131.bin",
+      "image": "name-glyphs/glyph-0131.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0131-mode-0.bin",
+          "sha256": "9903e01860d8d4b460b69272b78ab02bfbb8665a08cb6c02fb4b4b3afdc8af1d"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0131-mode-1.bin",
+          "sha256": "cde4cf1066ef6d58b37ab7967e711cfa66bcb8498123eacea6a4ecbe1f23e210"
+        }
+      ]
+    },
+    {
+      "token": 306,
+      "rom_offset": 8381128,
+      "raw_hex": "1555602aaa600180600181a00681800555580aaa98555598aaaa98000018000568000aa0",
+      "raw_file": "name-glyphs/glyph-0132.bin",
+      "image": "name-glyphs/glyph-0132.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0132-mode-0.bin",
+          "sha256": "82cc181613a4abd2053031819d5151df22227b10964b1f60489c40b75113ae7c"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0132-mode-1.bin",
+          "sha256": "a75613c9ae433b27fd1964d76cecd9ac3f0ea8f8f803063b98c731c96e088fa7"
+        }
+      ]
+    },
+    {
+      "token": 307,
+      "rom_offset": 8381164,
+      "raw_hex": "181800181556566aaa999558169a985a19985955569a699a18629818555618a96a2802a0",
+      "raw_file": "name-glyphs/glyph-0133.bin",
+      "image": "name-glyphs/glyph-0133.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0133-mode-0.bin",
+          "sha256": "6984c2bad8bf747860dc7f3b54c579b2c18f5ce6abf009641dd6293ede442c41"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0133-mode-1.bin",
+          "sha256": "37340cf3e9bcffc15dc17d09f2f034270c0434e0e884911a4bf64d88724948c5"
+        }
+      ]
+    },
+    {
+      "token": 308,
+      "rom_offset": 8381200,
+      "raw_hex": "018180555556a9a9aa5555566aaaa695555a266a681999a026658009a660165a962aa82a",
+      "raw_file": "name-glyphs/glyph-0134.bin",
+      "image": "name-glyphs/glyph-0134.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0134-mode-0.bin",
+          "sha256": "54e637d57325fd87637c160fd3b52aa70dcd42633a9f48a9ee8e31f0ef10eae1"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0134-mode-1.bin",
+          "sha256": "7c03cf6cb5c6d0ec5c72047bdefe6d39dac02c8661aada4d08cf52579e9ee65c"
+        }
+      ]
+    },
+    {
+      "token": 309,
+      "rom_offset": 8381236,
+      "raw_hex": "0005561566a61a66061865561566a61a66061865561566a62aa606001a0601685602a0aa",
+      "raw_file": "name-glyphs/glyph-0135.bin",
+      "image": "name-glyphs/glyph-0135.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0135-mode-0.bin",
+          "sha256": "ae72a11e626cf6d60bc668a1871f8ef661fdd8c53f53c6d107b552c74d022370"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0135-mode-1.bin",
+          "sha256": "fc2165ed023a1ce91a4747061482c07d68887667ac6f32fe4a53e64e4d51afd1"
+        }
+      ]
+    },
+    {
+      "token": 310,
+      "rom_offset": 8381272,
+      "raw_hex": "18000019565656666665566666665a666666655666566666a6665619a66a699660a2aaa0",
+      "raw_file": "name-glyphs/glyph-0136.bin",
+      "image": "name-glyphs/glyph-0136.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0136-mode-0.bin",
+          "sha256": "4bb9aa847b2f2d5442fa23e7537a6d23bb6a5bb9b8ab42c4e6cd9f386a2b62c0"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0136-mode-1.bin",
+          "sha256": "164b74945b4c3e51e47a8112725fe986ae2b7df0e7a49ee7f4be3a6300cb4a01"
+        }
+      ]
+    },
+    {
+      "token": 311,
+      "rom_offset": 8381308,
+      "raw_hex": "0018000018001555581a9a9818181818661818699819a1981682981a00181801582802a8",
+      "raw_file": "name-glyphs/glyph-0137.bin",
+      "image": "name-glyphs/glyph-0137.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0137-mode-0.bin",
+          "sha256": "406bf757c0ddcd23aa48d28c3ea6d04bc7acade4bbf013007823ad31f2640f80"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0137-mode-1.bin",
+          "sha256": "f0bcfb3061c04a9a2b6c3a783b9904c4becced8a45c1fdf829d1c9ca556c8618"
+        }
+      ]
+    },
+    {
+      "token": 312,
+      "rom_offset": 8381344,
+      "raw_hex": "5561806aa1806065565866a665998a69a9806661805a666068a660555a98aa682600a00a",
+      "raw_file": "name-glyphs/glyph-0138.bin",
+      "image": "name-glyphs/glyph-0138.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0138-mode-0.bin",
+          "sha256": "718b640e9bc45652e7ae3e92a892c4f3d54fabd28b341610cd8cb8c89abe2ee4"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0138-mode-1.bin",
+          "sha256": "9c10c9a352796be5dc6c927cf9e848acbe9dceb71fb7db60808f0c9405ee7fbb"
+        }
+      ]
+    },
+    {
+      "token": 313,
+      "rom_offset": 8381380,
+      "raw_hex": "0600600601a05565566666a66666066666066665566566a6a6a6060605560606a60a0a0a",
+      "raw_file": "name-glyphs/glyph-0139.bin",
+      "image": "name-glyphs/glyph-0139.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0139-mode-0.bin",
+          "sha256": "9548005114719190d7917ee892c8761022cc7da98727bcba3e181b75d2f35565"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0139-mode-1.bin",
+          "sha256": "1af2f4d4a99fbac77dab6c783f31d20f0086b105ab4b9409f8eb69659f37101c"
+        }
+      ]
+    },
+    {
+      "token": 314,
+      "rom_offset": 8381416,
+      "raw_hex": "19555819aa9819555819a69859559899659819659819659816659616a6a61a0606280a0a",
+      "raw_file": "name-glyphs/glyph-013A.bin",
+      "image": "name-glyphs/glyph-013A.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-013A-mode-0.bin",
+          "sha256": "a2896146d0515019d0297c15151ac79d1df379d64fb65461b3f8f89c29c53083"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-013A-mode-1.bin",
+          "sha256": "ba80d5fc327ae43657bf928173a71bc3dd70f9b8948bd7170ed9b1eea5abc5dc"
+        }
+      ]
+    },
+    {
+      "token": 315,
+      "rom_offset": 8381452,
+      "raw_hex": "6006189955562aa6aa6655589666982655581a66985955569a6a6a1898601829602802a0",
+      "raw_file": "name-glyphs/glyph-013B.bin",
+      "image": "name-glyphs/glyph-013B.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-013B-mode-0.bin",
+          "sha256": "8a05d81edc5588b578f15e4909618ebffac3373e3599a68d6124a7e937804d47"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-013B-mode-1.bin",
+          "sha256": "9d4779ed869ff77b7f103d88af2c33b7bd0b5e2e296dc7d85c3b0a410c4d96fc"
+        }
+      ]
+    },
+    {
+      "token": 316,
+      "rom_offset": 8381488,
+      "raw_hex": "0018185555569a9a9a181558181a985595589a9a9818555615aaaa5a9658a96aa602a00a",
+      "raw_file": "name-glyphs/glyph-013C.bin",
+      "image": "name-glyphs/glyph-013C.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-013C-mode-0.bin",
+          "sha256": "cc38c23e1e2133be45d7810194cd7b25a5f993c95139f1faef3a5c34c3ba1a1b"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-013C-mode-1.bin",
+          "sha256": "63dc89b1fbc03f30ddec961a2a680254aaccec063e1a915c6d1b7f4bb212ad7f"
+        }
+      ]
+    },
+    {
+      "token": 317,
+      "rom_offset": 8381524,
+      "raw_hex": "556556a6a9aa15655826a9a8556556aa9aaa01998019a698695a66a5a86a595560aaaaa0",
+      "raw_file": "name-glyphs/glyph-013D.bin",
+      "image": "name-glyphs/glyph-013D.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-013D-mode-0.bin",
+          "sha256": "d78d2f839c8423f4285b51210770bcfaaec8956108a9a20c4245166090a6f8c9"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-013D-mode-1.bin",
+          "sha256": "96875299d18a6e3c47c1b32496146d600623263f909aff490462fc59233964ad"
+        }
+      ]
+    },
+    {
+      "token": 318,
+      "rom_offset": 8381560,
+      "raw_hex": "018180555556a9a9aa1a82802601806a19989669a619a19a5a82689805a0195a802aa800",
+      "raw_file": "name-glyphs/glyph-013E.bin",
+      "image": "name-glyphs/glyph-013E.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-013E-mode-0.bin",
+          "sha256": "60bcf36c997a67bdac88840753fd46e6cd005ace755e31a536532aec5939eb4d"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-013E-mode-1.bin",
+          "sha256": "55f91611c8e26fcb044b2241f8e28a3556086b093df5833f644c2ae3b89cbe90"
+        }
+      ]
+    },
+    {
+      "token": 319,
+      "rom_offset": 8381596,
+      "raw_hex": "18601655596a9a69a01561801a615615619a1a6198555998a666981a6618689a18a02828",
+      "raw_file": "name-glyphs/glyph-013F.bin",
+      "image": "name-glyphs/glyph-013F.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-013F-mode-0.bin",
+          "sha256": "bba35398680232ea0362649e0860bb7413611deb58c5816e2bd55bbc5a0ff48e"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-013F-mode-1.bin",
+          "sha256": "c98ce1d161dda9b613e1c962bc7056532ab9dfd19be4077cfe8b58b32eed1668"
+        }
+      ]
+    },
+    {
+      "token": 320,
+      "rom_offset": 8381632,
+      "raw_hex": "018180555556a9a9aa029a801555602a9a600618581a686628606601a1aa1695802a2a80",
+      "raw_file": "name-glyphs/glyph-0140.bin",
+      "image": "name-glyphs/glyph-0140.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0140-mode-0.bin",
+          "sha256": "562846b00da72c5eff47b62d095194a82615677cc30543e830d148d8e8278d13"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0140-mode-1.bin",
+          "sha256": "461317926dfd0b0f090f151e800c1d1eb7749cba86b20aab7050e2c3ce6923c9"
+        }
+      ]
+    },
+    {
+      "token": 321,
+      "rom_offset": 8381668,
+      "raw_hex": "1818601955561a9a6a55a5a09a9a6018555819aaa61a955a159a985a9818a81558002aa8",
+      "raw_file": "name-glyphs/glyph-0141.bin",
+      "image": "name-glyphs/glyph-0141.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0141-mode-0.bin",
+          "sha256": "a384c056ca1e68a60bf259330358146da3900651aac93f97d2423977fc2535ac"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0141-mode-1.bin",
+          "sha256": "2c9c7d632d03d68734bf8abf403fc06578457ba4e539a35efb14cc0011bcd8ac"
+        }
+      ]
+    },
+    {
+      "token": 322,
+      "rom_offset": 8381704,
+      "raw_hex": "06018066555866a9a855818066555665aa6a965556669a6aa62660060a600605600a0aa0",
+      "raw_file": "name-glyphs/glyph-0142.bin",
+      "image": "name-glyphs/glyph-0142.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0142-mode-0.bin",
+          "sha256": "e6522b7460ee7ab151fb9e9b85791391241192d90df6231a97fc682b6882906c"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0142-mode-1.bin",
+          "sha256": "0b4bda241f165e0a57f1f31d40173d12adc02adec8b3222a9e4228cfdb539046"
+        }
+      ]
+    },
+    {
+      "token": 323,
+      "rom_offset": 8381740,
+      "raw_hex": "0600580655a855a680a6860006061805555656a6aaa60600060606060606560556aa0aaa",
+      "raw_file": "name-glyphs/glyph-0143.bin",
+      "image": "name-glyphs/glyph-0143.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0143-mode-0.bin",
+          "sha256": "aec012aada25b34f01771b612161d5a65cd734f087f679c1ea4ef83817927091"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0143-mode-1.bin",
+          "sha256": "d9b1445f4f20968caf8c2bd5eff60f98e338dc9ffd6d282858ab36a50a74fb8e"
+        }
+      ]
+    },
+    {
+      "token": 324,
+      "rom_offset": 8381776,
+      "raw_hex": "00600005556006aa600600600615a0062a800555580aaa98555598aaaa98000568000aa0",
+      "raw_file": "name-glyphs/glyph-0144.bin",
+      "image": "name-glyphs/glyph-0144.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0144-mode-0.bin",
+          "sha256": "d674e545e72fed2bbb859f53cdfba1ab8338adb660e2ddfd476aa48a16095439"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0144-mode-1.bin",
+          "sha256": "a531c7a31cad4b8f7e4135c732be2214696d6694ec8440e901081ce9f8efe2ee"
+        }
+      ]
+    },
+    {
+      "token": 325,
+      "rom_offset": 8381812,
+      "raw_hex": "0001601559982aa998555556a9a9aa19818019558019a98019826619566656aa96aa002a",
+      "raw_file": "name-glyphs/glyph-0145.bin",
+      "image": "name-glyphs/glyph-0145.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0145-mode-0.bin",
+          "sha256": "3e4d84e81bbeb2ea0c256e542871d791c1729099b91895b6ed63d369be443af1"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0145-mode-1.bin",
+          "sha256": "515d254be4b9676390884fecf6b79726dcbe7ad5a4053543824638d40050022e"
+        }
+      ]
+    },
+    {
+      "token": 326,
+      "rom_offset": 8381848,
+      "raw_hex": "0000181555562a66aa1866181866182666680666600665a00a6680006600555556aaaaaa",
+      "raw_file": "name-glyphs/glyph-0146.bin",
+      "image": "name-glyphs/glyph-0146.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0146-mode-0.bin",
+          "sha256": "5fa52e0d84f7b9eeb777f5374563c78492818222781a37e217bf5b0fc38aea77"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0146-mode-1.bin",
+          "sha256": "dcf5d9462779a31cfee1f8062edd3e370e932ac9ee3f211f4c5676e1b103eece"
+        }
+      ]
+    },
+    {
+      "token": 327,
+      "rom_offset": 8381884,
+      "raw_hex": "018180555556aa9aaa1555582a6aa8555556a6aa6a5a6196a861aa01a1801681802a0280",
+      "raw_file": "name-glyphs/glyph-0147.bin",
+      "image": "name-glyphs/glyph-0147.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0147-mode-0.bin",
+          "sha256": "a2f8dea54b78ef4c7c8398b5465d896ed8794ac1e8807e6ca96407eea638aecf"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0147-mode-1.bin",
+          "sha256": "a16d39087bf0301b642be5eaf295446df4a9fb2c826e902e2d07d1b1ca8b0796"
+        }
+      ]
+    },
+    {
+      "token": 328,
+      "rom_offset": 8381920,
+      "raw_hex": "0606000606180555561aa6aa5819989859681999a01a9a60181860181698181a2628280a",
+      "raw_file": "name-glyphs/glyph-0148.bin",
+      "image": "name-glyphs/glyph-0148.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0148-mode-0.bin",
+          "sha256": "ede92155259a71dfd817fa001466d27acc2dfd6f2f84832e62c6a3a5e16337d6"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0148-mode-1.bin",
+          "sha256": "15f54e12f13b1dcf69cd69ebb81132db4855dba19db70af63f7c5d6f53f7f01d"
+        }
+      ]
+    },
+    {
+      "token": 329,
+      "rom_offset": 8381956,
+      "raw_hex": "0606000606001a6556699aa6569806a666061aa986558186aa82860560065aa15aa802a8",
+      "raw_file": "name-glyphs/glyph-0149.bin",
+      "image": "name-glyphs/glyph-0149.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0149-mode-0.bin",
+          "sha256": "44073c021b2033d86264390f44e6df682bb1431157403edaeeebd2464cd92339"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0149-mode-1.bin",
+          "sha256": "0b32e48df457e2960e94ba1ca37f81e68487775e02b8e2873ce75e4a80a81b4a"
+        }
+      ]
+    },
+    {
+      "token": 1614,
+      "rom_offset": 8428216,
+      "raw_hex": "01558006a680155558669a98a55558069a98555556a6aa6a05556006aa600555600aaaa0",
+      "raw_file": "name-glyphs/glyph-064E.bin",
+      "image": "name-glyphs/glyph-064E.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-064E-mode-0.bin",
+          "sha256": "0e71f528cc5f83f13ba4d187c4317f279d5499f0938875f9cc24a1c465640977"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-064E-mode-1.bin",
+          "sha256": "d03221fd7d2335c012b772df8b5c8a3377f209b3314dac47ca09fb76fe1e0e21"
+        }
+      ]
+    },
+    {
+      "token": 1633,
+      "rom_offset": 8428900,
+      "raw_hex": "006180006260555556aa66aa00661800666801a5a00186800696061966066aa556a00aaa",
+      "raw_file": "name-glyphs/glyph-0661.bin",
+      "image": "name-glyphs/glyph-0661.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-0661-mode-0.bin",
+          "sha256": "68cca6b4f9897e6e9ddbd2e90f50751cea4866428a199055ed5a2f32373e2cec"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-0661-mode-1.bin",
+          "sha256": "c6084bd06543a31aec8338537e86bb2ecda71e814238c2368fa659f2ded1da91"
+        }
+      ]
+    },
+    {
+      "token": 1747,
+      "rom_offset": 8433004,
+      "raw_hex": "018600018600556600a9a60001860001660055a600a986000186060186061585562a8aaa",
+      "raw_file": "name-glyphs/glyph-06D3.bin",
+      "image": "name-glyphs/glyph-06D3.png",
+      "native_expansions": [
+        {
+          "mode": 0,
+          "file": "name-glyphs/glyph-06D3-mode-0.bin",
+          "sha256": "09dc5b9f81e0b85444fec09c69a03d9a854f626ca1b86ff950d8542977b212d4"
+        },
+        {
+          "mode": 1,
+          "file": "name-glyphs/glyph-06D3-mode-1.bin",
+          "sha256": "2fa1eb8b5e665cf8ebb52ab4d9e6d3129c8829348a6728422e3c60bbc87be0ad"
+        }
+      ]
+    }
+  ],
+  "names": [
+    {
+      "slot_id": 0,
+      "name_string_id": 4029,
+      "name_token_units": [
+        306,
+        298,
+        319
+      ],
+      "image": "name-glyphs/slot-00-name.png",
+      "unicode_transcription": null
+    },
+    {
+      "slot_id": 1,
+      "name_string_id": 4030,
+      "name_token_units": [
+        307
+      ],
+      "image": "name-glyphs/slot-01-name.png",
+      "unicode_transcription": null
+    },
+    {
+      "slot_id": 2,
+      "name_string_id": 4031,
+      "name_token_units": [
+        314,
+        286
+      ],
+      "image": "name-glyphs/slot-02-name.png",
+      "unicode_transcription": null
+    },
+    {
+      "slot_id": 3,
+      "name_string_id": 4032,
+      "name_token_units": [
+        297,
+        285
+      ],
+      "image": "name-glyphs/slot-03-name.png",
+      "unicode_transcription": null
+    },
+    {
+      "slot_id": 4,
+      "name_string_id": 4033,
+      "name_token_units": [
+        287,
+        295
+      ],
+      "image": "name-glyphs/slot-04-name.png",
+      "unicode_transcription": null
+    },
+    {
+      "slot_id": 5,
+      "name_string_id": 4034,
+      "name_token_units": [
+        274,
+        311,
+        319,
+        322
+      ],
+      "image": "name-glyphs/slot-05-name.png",
+      "unicode_transcription": null
+    },
+    {
+      "slot_id": 6,
+      "name_string_id": 4035,
+      "name_token_units": [
+        326,
+        317
+      ],
+      "image": "name-glyphs/slot-06-name.png",
+      "unicode_transcription": null
+    },
+    {
+      "slot_id": 7,
+      "name_string_id": 4036,
+      "name_token_units": [
+        290,
+        322
+      ],
+      "image": "name-glyphs/slot-07-name.png",
+      "unicode_transcription": null
+    },
+    {
+      "slot_id": 8,
+      "name_string_id": 4037,
+      "name_token_units": [
+        299,
+        292
+      ],
+      "image": "name-glyphs/slot-08-name.png",
+      "unicode_transcription": null
+    },
+    {
+      "slot_id": 9,
+      "name_string_id": 4038,
+      "name_token_units": [
+        289,
+        281
+      ],
+      "image": "name-glyphs/slot-09-name.png",
+      "unicode_transcription": null
+    },
+    {
+      "slot_id": 10,
+      "name_string_id": 4039,
+      "name_token_units": [
+        275,
+        303
+      ],
+      "image": "name-glyphs/slot-10-name.png",
+      "unicode_transcription": null
+    },
+    {
+      "slot_id": 11,
+      "name_string_id": 4040,
+      "name_token_units": [
+        274,
+        304,
+        288
+      ],
+      "image": "name-glyphs/slot-11-name.png",
+      "unicode_transcription": null
+    },
+    {
+      "slot_id": 12,
+      "name_string_id": 4041,
+      "name_token_units": [
+        321,
+        312
+      ],
+      "image": "name-glyphs/slot-12-name.png",
+      "unicode_transcription": null
+    },
+    {
+      "slot_id": 13,
+      "name_string_id": 4042,
+      "name_token_units": [
+        284,
+        309,
+        290
+      ],
+      "image": "name-glyphs/slot-13-name.png",
+      "unicode_transcription": null
+    },
+    {
+      "slot_id": 14,
+      "name_string_id": 4043,
+      "name_token_units": [
+        305,
+        324
+      ],
+      "image": "name-glyphs/slot-14-name.png",
+      "unicode_transcription": null
+    },
+    {
+      "slot_id": 15,
+      "name_string_id": 4044,
+      "name_token_units": [
+        316,
+        315
+      ],
+      "image": "name-glyphs/slot-15-name.png",
+      "unicode_transcription": null
+    },
+    {
+      "slot_id": 16,
+      "name_string_id": 4045,
+      "name_token_units": [
+        323,
+        299,
+        320
+      ],
+      "image": "name-glyphs/slot-16-name.png",
+      "unicode_transcription": null
+    },
+    {
+      "slot_id": 17,
+      "name_string_id": 4046,
+      "name_token_units": [
+        291
+      ],
+      "image": "name-glyphs/slot-17-name.png",
+      "unicode_transcription": null
+    },
+    {
+      "slot_id": 18,
+      "name_string_id": 4047,
+      "name_token_units": [
+        282,
+        275,
+        310
+      ],
+      "image": "name-glyphs/slot-18-name.png",
+      "unicode_transcription": null
+    },
+    {
+      "slot_id": 19,
+      "name_string_id": 4048,
+      "name_token_units": [
+        293,
+        319
+      ],
+      "image": "name-glyphs/slot-19-name.png",
+      "unicode_transcription": null
+    },
+    {
+      "slot_id": 20,
+      "name_string_id": 4049,
+      "name_token_units": [
+        300,
+        286
+      ],
+      "image": "name-glyphs/slot-20-name.png",
+      "unicode_transcription": null
+    },
+    {
+      "slot_id": 21,
+      "name_string_id": 4050,
+      "name_token_units": [
+        274,
+        308
+      ],
+      "image": "name-glyphs/slot-21-name.png",
+      "unicode_transcription": null
+    },
+    {
+      "slot_id": 22,
+      "name_string_id": 4051,
+      "name_token_units": [
+        276,
+        1614,
+        276,
+        305,
+        328
+      ],
+      "image": "name-glyphs/slot-22-name.png",
+      "unicode_transcription": null
+    },
+    {
+      "slot_id": 23,
+      "name_string_id": 4052,
+      "name_token_units": [
+        297,
+        294,
+        280
+      ],
+      "image": "name-glyphs/slot-23-name.png",
+      "unicode_transcription": null
+    },
+    {
+      "slot_id": 24,
+      "name_string_id": 4053,
+      "name_token_units": [
+        276,
+        1633
+      ],
+      "image": "name-glyphs/slot-24-name.png",
+      "unicode_transcription": null
+    },
+    {
+      "slot_id": 25,
+      "name_string_id": 4054,
+      "name_token_units": [
+        326,
+        283
+      ],
+      "image": "name-glyphs/slot-25-name.png",
+      "unicode_transcription": null
+    },
+    {
+      "slot_id": 26,
+      "name_string_id": 4055,
+      "name_token_units": [
+        1747,
+        313
+      ],
+      "image": "name-glyphs/slot-26-name.png",
+      "unicode_transcription": null
+    },
+    {
+      "slot_id": 27,
+      "name_string_id": 4056,
+      "name_token_units": [
+        325,
+        279
+      ],
+      "image": "name-glyphs/slot-27-name.png",
+      "unicode_transcription": null
+    },
+    {
+      "slot_id": 28,
+      "name_string_id": 4057,
+      "name_token_units": [
+        277,
+        279
+      ],
+      "image": "name-glyphs/slot-28-name.png",
+      "unicode_transcription": null
+    },
+    {
+      "slot_id": 29,
+      "name_string_id": 4058,
+      "name_token_units": [
+        327,
+        301,
+        284
+      ],
+      "image": "name-glyphs/slot-29-name.png",
+      "unicode_transcription": null
+    },
+    {
+      "slot_id": 30,
+      "name_string_id": 4059,
+      "name_token_units": [
+        310,
+        318
+      ],
+      "image": "name-glyphs/slot-30-name.png",
+      "unicode_transcription": null
+    },
+    {
+      "slot_id": 31,
+      "name_string_id": 4060,
+      "name_token_units": [
+        320,
+        328,
+        295
+      ],
+      "image": "name-glyphs/slot-31-name.png",
+      "unicode_transcription": null
+    },
+    {
+      "slot_id": 32,
+      "name_string_id": 4061,
+      "name_token_units": [
+        296,
+        329,
+        295,
+        59
+      ],
+      "image": "name-glyphs/slot-32-name.png",
+      "unicode_transcription": null
+    }
+  ]
+}
