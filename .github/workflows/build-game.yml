@@ -74,6 +74,7 @@ jobs:
           python tools/catalog_people_ui.py --check
           python tools/trace_battle_graphics.py --check
           python tools/trace_battle_actions.py --check
+          python tools/link_battle_records.py --check
           python tools/validate_art.py
           python -m unittest discover -s tests
 
@@ -207,6 +208,7 @@ jobs:
           python tools/catalog_people_ui.py --check
           python tools/trace_battle_graphics.py --check
           python tools/trace_battle_actions.py --check
+          python tools/link_battle_records.py --check
       - name: Download existing ROM release asset
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -224,11 +226,12 @@ jobs:
           python tools/catalog_people_ui.py --rom rom/sf_rotdd.gba --src out/rotdd
           python tools/trace_battle_graphics.py --rom rom/sf_rotdd.gba --src out/rotdd
           python tools/trace_battle_actions.py --rom rom/sf_rotdd.gba --src out/rotdd
+          python tools/link_battle_records.py --rom rom/sf_rotdd.gba --src out/rotdd
       - name: Build classified originals preview package
         run: |
           python tools/classify_original_assets.py --src out/rotdd --out build/original-library
           python tools/audit_original_library.py --src out/rotdd --out build/original-library-organized
-          git diff --exit-code -- art/library/original-classification.json art/library/CLASSIFICATION.md art/library/original-audit.json art/library/AUDIT.md art/library/original-investigation.json art/library/INVESTIGATION.md art/library/scene-events.json art/library/SCENE-EVENTS.md art/library/scene-states.json art/library/SCENE-STATES.md art/library/people-ui.json art/library/PEOPLE-UI.md art/library/battle-graphics.json art/library/BATTLE-GRAPHICS.md art/library/battle-actions.json art/library/BATTLE-ACTIONS.md
+          git diff --exit-code -- art/library/original-classification.json art/library/CLASSIFICATION.md art/library/original-audit.json art/library/AUDIT.md art/library/original-investigation.json art/library/INVESTIGATION.md art/library/scene-events.json art/library/SCENE-EVENTS.md art/library/scene-states.json art/library/SCENE-STATES.md art/library/people-ui.json art/library/PEOPLE-UI.md art/library/battle-graphics.json art/library/BATTLE-GRAPHICS.md art/library/battle-actions.json art/library/BATTLE-ACTIONS.md art/library/battle-records.json art/library/BATTLE-RECORDS.md
       - uses: actions/upload-artifact@v4
         with:
           name: original-assets-classified
