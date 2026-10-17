@@ -190,7 +190,7 @@ def report(data):
     pairs=sorted({(r['kind'],r['low16_nonzero'],r['resource_id']) for r in data['shared_predicate_cases']})
     lines += [f'| {kind} | {flag} | {resource} |' for kind,flag,resource in pairs]
     lines += ['','## 下一批缺口','',
-        '继续追踪战斗入口调用者与角色数据，将编号、姓名、地图形象、头像、战斗形象关联到同一条原始记录；敌方战斗入口、动作组用途、字体、物品名称、音频和地图通行边界尚需整理。','',
+        '第二战斗入口与动作请求已继续核对，见 [后续整理](BATTLE-ACTIONS.md)。仍需追踪调用者与角色数据，将编号、姓名、地图形象、头像、战斗形象关联到同一条原始记录；动作含义、字体、物品名称、音频和地图通行边界尚需整理。','',
         '机器证据见 [battle-graphics.json](battle-graphics.json)。完整整理包内打开 battle-graphics/index.html 可查看图形与每条选表证据。','']
     return '\n'.join(lines)
 
