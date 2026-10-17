@@ -205,6 +205,7 @@ def build(root, src):
         "scene_events_sha256":digest(root/"art/library/scene-events.json"),
         "scene_states_sha256":digest(root/"art/library/scene-states.json"),
         "people_ui_sha256":digest(root/"art/library/people-ui.json"),
+        "battle_graphics_sha256":digest(root/"art/library/battle-graphics.json"),
         "standalone_backgrounds":investigation["backgrounds"],"base_variant_warnings":investigation["base_variant_warnings"],
         "resource_scene_references":[{"id":key,"scene_selector_ids":sorted(value)} for key,value in sorted(reverse.items())],
         "duplicates":duplicates,"timing":{"unit":"raw_update_counter","seconds_verified":False,"preview_loop_is_original_behavior":False},
@@ -226,6 +227,8 @@ def validate(root,data):
     groups = data["sprite_groups"]
     if data['people_ui_sha256'] != digest(root/'art/library/people-ui.json'):
         raise ValueError('stale people/UI reference')
+    if data['battle_graphics_sha256'] != digest(root/'art/library/battle-graphics.json'):
+        raise ValueError('stale battle graphics reference')
     expected = {e["id"] for e in classified["entries"] if e["kind"]=="sprite"}
     if len(groups) != len(expected) or {g["id"] for g in groups} != expected:
         raise ValueError("audit sprite coverage mismatch")
@@ -276,7 +279,7 @@ def report(data):
         f"1. 原 35 个无 FORM 的 CHAR 已确认是独立背景，本轮未解释图形块余 {s['unparsed_graphics']} 个（仅指此批，不代表全 ROM 覆盖）；详见 [缺口调查](INVESTIGATION.md)。",
         "2. 增量场景的主地图、槽号和坐标已记录脚本路径，见 [事件关联](SCENE-EVENTS.md)与[状态接入约定](SCENE-STATES.md)；触发条件和默认状态未作运行验证。",
         "3. 无基础加载入口不等于空白场景，可能沿用既有画面。",
-        "4. 人物正式身份、动作用途和运行时场景关联仍待确认。人物外观与首批朝向核对见 SEMANTIC-REVIEW.md；原生图形选择器输入分支与界面细类见 PEOPLE-UI.md。地图与头像相同编号不构成人物身份关联。",
+        "4. 人物正式身份、动作用途和运行时场景关联仍待确认。人物外观与首批朝向核对见 SEMANTIC-REVIEW.md；图形选择器与界面见 PEOPLE-UI.md；战斗选表、回退及编号 70 条件两侧原图见 BATTLE-GRAPHICS.md。地图与头像相同编号不构成人物身份关联。",
         "5. 动画时长保留原始计数；预览速率与循环只是查看方式，不作为原版秒数和播放规则。",
         "6. 音乐、音效、文本、对白与完整事件语义尚未清点；本轮仅追踪主事件文件中的地图指令。",
         f"7. 未被已解析动画组引用的形态图 {s['unreferenced_forms']} 张，透明空帧 {s['empty_alpha_frames']} 张，均保留。",
@@ -295,7 +298,9 @@ def package(root,src,target,data):
         raise ValueError("scene-state files differ from registered state data")
     if digest(src/'people-ui/manifest.json') != digest(root/'art/library/people-ui.json'):
         raise ValueError('people/UI files differ from registered data')
-    for folder in ("resources","scenes","investigation","scene-states","people-ui"):
+    if digest(src/'battle-graphics/manifest.json') != digest(root/'art/library/battle-graphics.json'):
+        raise ValueError('battle graphics files differ from registered data')
+    for folder in ("resources","scenes","investigation","scene-states","people-ui","battle-graphics"):
         for path in sorted((src/folder).rglob("*")):
             if path.is_file():
                 relative = path.relative_to(src)
@@ -317,7 +322,13 @@ def package(root,src,target,data):
     for r in people_ui['selectors']:
         if 'resource_id' in r:
             selector_refs[r['resource_id']].append({k:r[k] for k in ('kind','selector_id','getter_return')})
+    battle_refs=defaultdict(list)
+    battle_data=read(root/'art/library/battle-graphics.json')
+    for r in battle_data['battle_cases']:
+        battle_refs[r['resource_id']].append({k:r[k] for k in ('selector_id','arg3_flag','arg5','predicate_71668','object_cf0')})
     for entry in classified["entries"]:
+        if entry['id'] in battle_refs:
+            entry['native_battle_selector_cases']=battle_refs[entry['id']]
         if entry['id'] in ui:
             entry['ui_review']=ui[entry['id']]
         if entry['id'] in selector_refs:
@@ -351,14 +362,14 @@ def package(root,src,target,data):
     classified["summary"]=summarize(classified["entries"])
     classified["audit_summary"] = data["summary"]
     text = (root/"tools/templates/original-classification.html").read_text(encoding="utf-8")
-    text=text.replace('<div id="summary"', '<p><a href="people-ui/index.html">人物加载编号与界面全形态核对</a> · <a href="PEOPLE-UI.md">素材覆盖台账</a></p><div id="summary"')
+    text=text.replace('<div id="summary"', '<p><a href="people-ui/index.html">人物加载编号与界面全形态核对</a> · <a href="battle-graphics/index.html">战斗图形与条件分支核对</a> · <a href="PEOPLE-UI.md">素材覆盖台账</a></p><div id="summary"')
     (target/"index.html").write_text(text.replace("__CLASSIFICATION_DATA__",json.dumps(classified,ensure_ascii=False).replace("<","\\u003c")),encoding="utf-8")
     (target/"audit.json").write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     (target/"AUDIT.md").write_text(report(data),encoding="utf-8")
     (target/"README.txt").write_text("这是已提取图形资源整理包，不等于全游戏素材齐全。\n打开 index.html 浏览分类、全部形态与原始动画帧序。\n原 35 个无 FORM 图形块已确认为背景，图片保存在 investigation/backgrounds。25 个增量入口已有脚本主图、槽号与坐标关联，47 个单补丁状态提供前后和位置框对比；条件与累计事件顺序未验证。\n场景 001 的三组同槽配对图仅供预览，不代表已确认默认状态。动画秒数尚待确认。\n音乐、音效、文本与完整事件语义尚未清点；仅追踪主事件文件地图指令。\n",encoding="utf-8")
     for source,name in [(root/"art/library/INVESTIGATION.md","INVESTIGATION.md"),(root/"art/library/semantic-reviews.json","semantic-reviews.json"),(root/"art/library/SEMANTIC-REVIEW.md","SEMANTIC-REVIEW.md")]:
         shutil.copyfile(source,target/name);files.append(target/name)
-    for name in ("scene-events.json","SCENE-EVENTS.md","scene-states.json","SCENE-STATES.md","people-ui.json","PEOPLE-UI.md"):
+    for name in ("scene-events.json","SCENE-EVENTS.md","scene-states.json","SCENE-STATES.md","people-ui.json","PEOPLE-UI.md","battle-graphics.json","BATTLE-GRAPHICS.md"):
         shutil.copyfile(root/"art/library"/name,target/name);files.append(target/name)
     files += [target/name for name in ("index.html","audit.json","AUDIT.md","README.txt")]
     checksums = [hashlib.sha256(p.read_bytes()).hexdigest()+"  "+p.relative_to(target).as_posix() for p in files]

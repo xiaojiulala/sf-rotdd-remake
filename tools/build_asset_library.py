@@ -72,6 +72,7 @@ def library_readme(root, registry, index):
 
 ## 入口
 
+- [战斗图形加载与编号 70 条件分支](BATTLE-GRAPHICS.md) · [逐用例原生选表证据](battle-graphics.json)。完整包中 `battle-graphics/index.html` 展示已验证的输入分支和原图；人物姓名、动作含义仍待核对。
 - [人物编号、界面与素材覆盖台账](PEOPLE-UI.md) · [原生选择器与界面细类数据](people-ui.json)。完整整理包中打开 `people-ui/index.html` 核对加载编号与界面全部形态；姓名与字库映射尚待确认。
 - [翻新素材权威台账](../asset-registry.json)：源文件、ID、版本、SHA-256、验收记录；不要再维护第二份翻新状态清单。
 - [全游戏原始资源索引](original-index.json)：从现有解包结果导入的技术索引，用于后续分类、去重和身份关联。
@@ -137,6 +138,7 @@ python tools/classify_original_assets.py --check
 python tools/trace_scene_events.py --rom rom/sf_rotdd.gba --src out/rotdd-final
 python tools/build_scene_states.py --rom rom/sf_rotdd.gba --src out/rotdd-final
 python tools/catalog_people_ui.py --rom rom/sf_rotdd.gba --src out/rotdd-final
+python tools/trace_battle_graphics.py --rom rom/sf_rotdd.gba --src out/rotdd-final
 # 整理全部已提取图形，保留原始文件并生成逐帧/动画查看包
 python tools/audit_original_library.py --src out/rotdd-final --out build/original-library-organized
 python tools/audit_original_library.py --check
@@ -144,6 +146,7 @@ python tools/investigate_original_gaps.py --check
 python tools/trace_scene_events.py --check
 python tools/build_scene_states.py --check
 python tools/catalog_people_ui.py --check
+python tools/trace_battle_graphics.py --check
 ```
 
 本地完整原素材查看页：`out/rotdd-final/catalog.html`。索引内 `extraction_relative_*` 路径相对于该解包目录，并非仓库中已提交的图片链接。

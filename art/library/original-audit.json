@@ -119620,6 +119620,7 @@
   "scene_events_sha256": "663f3b2b9ad7f9fe910dc1367f8bd9f66a5a1e40613206aea1cc005c5913915d",
   "scene_states_sha256": "29aa437b7a0fbc7e6af18c26fd1f1aa4c29ebddfde7729c5e9e67cb38a2db220",
   "people_ui_sha256": "27374c5069b9d50d95e9ceae34c9338775fe74fdfb467862401aa2d640e4e244",
+  "battle_graphics_sha256": "f8424dc3a152c58a6bda5d0aa13bac92fa2bc8bd63af99861432da42576ab26d",
   "standalone_backgrounds": [
     {
       "id": "rom.resource.00321DF4.CHAR",
