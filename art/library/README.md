@@ -4,7 +4,9 @@
 
 ## 入口
 
-- [常规战斗角色记录写入结构](REGULAR-RECORD-WRITER.md) · [字段来源与原写入证据](regular-record-writer.json)。身份编号和图形编号独立；已验证原写入函数，真实角色接口取值仍待提取。
+- [ROM 初始化角色与名称编码](INITIAL-CHARACTERS.md) · [33 个初始化槽的原数据与图形关联](initial-characters.json)。名称保留原字形令牌；Unicode 映射、队伍加入状态与成长变体待查。
+
+- [常规战斗角色记录写入结构](REGULAR-RECORD-WRITER.md) · [字段来源与原写入证据](regular-record-writer.json)。身份编号和图形编号独立；已验证原写入函数，33 个初始化槽已进一步取得真实接口取值，运行时状态仍待提取。
 - [原事件脚本的战斗演出记录](SCRIPT-BATTLES.md) · [逐指令、图形与动作路由证据](script-battles.json)。16 组演出参数由原构造代码生成；与受控字段组合区分保存，完整剧情执行及常规战斗生成器仍待查。
 - [角色记录与动画组边界](BATTLE-RECORDS.md) · [受控记录关联](battle-records.json)。保留受控输入下的图形与动作表关系、无动画和越界情况；真实剧情配置与人物姓名仍待核对。
 - [第二战斗入口与动作请求](BATTLE-ACTIONS.md) · [加载用例与动作表证据](battle-actions.json)。两个已查入口覆盖当前分类的 133 组战斗图形；动作含义与角色配对仍未确认。
@@ -92,6 +94,7 @@ python tools/trace_battle_actions.py --rom rom/sf_rotdd.gba --src out/rotdd-fina
 python tools/link_battle_records.py --rom rom/sf_rotdd.gba --src out/rotdd-final
 python tools/trace_script_battles.py --rom rom/sf_rotdd.gba --src out/rotdd-final
 python tools/trace_regular_record_writer.py --rom rom/sf_rotdd.gba --src out/rotdd-final
+python tools/catalog_initial_characters.py --rom rom/sf_rotdd.gba --src out/rotdd-final
 # 整理全部已提取图形，保留原始文件并生成逐帧/动画查看包
 python tools/audit_original_library.py --src out/rotdd-final --out build/original-library-organized
 python tools/audit_original_library.py --check
@@ -104,6 +107,7 @@ python tools/trace_battle_actions.py --check
 python tools/link_battle_records.py --check
 python tools/trace_script_battles.py --check
 python tools/trace_regular_record_writer.py --check
+python tools/catalog_initial_characters.py --check
 ```
 
 本地完整原素材查看页：`out/rotdd-final/catalog.html`。索引内 `extraction_relative_*` 路径相对于该解包目录，并非仓库中已提交的图片链接。

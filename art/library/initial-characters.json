@@ -1,0 +1,2002 @@
+{
+  "schema_version": 1,
+  "rom_sha256": "16018e876c3f2fe6592473abae6800816ede878f86b1716beb611f16862718c4",
+  "classification_sha256": "a948ee49cf0e4e4dd97c4bb9c56300d461ce0c3366a535cbfc942030d21a7aa0",
+  "writer_schema_sha256": "b05cc6cbe036112152e0898cdd0390a48b991a0324b80ab9b6bb008297f0a7bc",
+  "native_code_sha256": [
+    {
+      "start": 166756,
+      "end": 166892,
+      "sha256": "06bb9af9356f97a82f0a51384d717c1ceac0c3f00148197265a01ba16f35e7e4"
+    },
+    {
+      "start": 164252,
+      "end": 164348,
+      "sha256": "bbdaa08d972259f18f47b9f1d8fbf83cf5df1b4f6fbc8c161274e10cad2d3fc5"
+    },
+    {
+      "start": 172304,
+      "end": 172828,
+      "sha256": "2c1c62346b5b4517eb532f26209a169631f9abe291fc6f1ffe759f3485d35638"
+    },
+    {
+      "start": 223440,
+      "end": 223540,
+      "sha256": "d0067c7804ee62627f84728adaf315ee9ab2ee8da40f7441d6e0620655df61fc"
+    },
+    {
+      "start": 220072,
+      "end": 220160,
+      "sha256": "45ee5410c82f9cfe01505603ed1fa467ea52b100b12433195686faa792c5c1c3"
+    },
+    {
+      "start": 404012,
+      "end": 404042,
+      "sha256": "ddf0d7d919632bf5716e6007b84218f4d117aa61efa06ec10a47fb3b4e2ea781"
+    }
+  ],
+  "contract": {
+    "initial_manager_constructor": 134384484,
+    "slot_lookup": 134384768,
+    "entity_binding": 134382028,
+    "initialization_row_stride": 20,
+    "character_stride": 344,
+    "name_base_string_id": 4029,
+    "native_character_interfaces": true,
+    "native_status_and_equipment": true,
+    "native_name_lookup": true,
+    "controlled_boundaries": [
+      "node/entity bridge",
+      "neutral map coordinate and terrain lookups",
+      "sprite allocation/init/upload"
+    ],
+    "service_shell": "original service vtable with native class/status getters; other service state zeroed",
+    "battle_object_zeroed_per_slot": true,
+    "native_default_state_fallback": 134621740,
+    "unicode_name_decoding_verified": false,
+    "font_mapping_verified": false,
+    "party_membership_verified": false,
+    "runtime_save_state_loaded": false,
+    "full_regular_battle_pipeline_verified": false,
+    "all_variants_covered": false,
+    "graphic_scope": "initial slot/native selector results; battle uses constructor/default record before action-specific edits"
+  },
+  "summary": {
+    "initial_slots": 33,
+    "encoded_name_entries": 33,
+    "unicode_names_decoded": 0,
+    "distinct_map_resources": 33,
+    "distinct_portrait_resources": 33,
+    "distinct_battle_resources": 33,
+    "native_fallback_cases": 33
+  },
+  "entries": [
+    {
+      "id": "initial.character.00",
+      "slot_id": 0,
+      "initialization_table_rom_offset": 2030072,
+      "initialization_table_raw_hex": "000000010605040603050c082f200500acff1e08",
+      "name_string_id": 4029,
+      "name_rom_offset": 8871076,
+      "name_token_units": [
+        306,
+        298,
+        319
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-00-character.bin",
+          "size": 344,
+          "sha256": "1e0760522cb815842d269db7cf4eb5cbe3b99ee7aa5088b037b42a8ab782f638"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-00-battle-record.bin",
+          "size": 72,
+          "sha256": "a8ffe613878818a01818b43bc17c42efd085bc0321c49f213fe221dcb8466962"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-00-presentation-record.bin",
+          "size": 72,
+          "sha256": "e14b7bb14d45d3a07070b7eec1c8b372a9d081521fb9c709952e34f3ee8eb6b6"
+        }
+      },
+      "record_fields": {
+        "interface_id": 0,
+        "graphic_id": 0,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33571148,
+        "item_value": 47,
+        "stat_selector_3": 12,
+        "stat_selector_4": 12,
+        "stat_selector_5": 8,
+        "stat_selector_6": 8,
+        "stat_selector_2": 1,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 4,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "00000000000000000000000000000000000000004c41000201000000000000002f0000000c000c000800080001000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.001FEAC4.CHAR",
+      "portrait_resource_id": "rom.resource.0057DBF8.CHAS",
+      "battle_resource_id": "rom.resource.00406EA4.CHAS"
+    },
+    {
+      "id": "initial.character.01",
+      "slot_id": 1,
+      "initialization_table_rom_offset": 2030092,
+      "initialization_table_raw_hex": "010103020505070803000b0044000000c0ff1e08",
+      "name_string_id": 4030,
+      "name_rom_offset": 8871084,
+      "name_token_units": [
+        307
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-01-character.bin",
+          "size": 344,
+          "sha256": "9075ff78cece0eab3804fbda6ca35d7256c8faba81be259ddd7e06a8e4fedf9e"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-01-battle-record.bin",
+          "size": 72,
+          "sha256": "d896c755097d2525acafecc7886bf9607d9c7fbda2860f233a1c5ecec5516bc2"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-01-presentation-record.bin",
+          "size": 72,
+          "sha256": "3e90bd02680078da72f5819786f22174101a37c303589bb10bc06dd5ac86955e"
+        }
+      },
+      "record_fields": {
+        "interface_id": 1,
+        "graphic_id": 1,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33571492,
+        "item_value": 68,
+        "stat_selector_3": 13,
+        "stat_selector_4": 13,
+        "stat_selector_5": 0,
+        "stat_selector_6": 0,
+        "stat_selector_2": 2,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 348,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "0100000001000000000000000000000000000000a44200020100000000000000440000000d000d000000000002000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.00203B38.CHAR",
+      "portrait_resource_id": "rom.resource.0057ECAC.CHAS",
+      "battle_resource_id": "rom.resource.004095F0.CHAS"
+    },
+    {
+      "id": "initial.character.02",
+      "slot_id": 2,
+      "initialization_table_rom_offset": 2030112,
+      "initialization_table_raw_hex": "020103080607070803000a0044000000c0ff1e08",
+      "name_string_id": 4031,
+      "name_rom_offset": 8871088,
+      "name_token_units": [
+        314,
+        286
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-02-character.bin",
+          "size": 344,
+          "sha256": "3659588c0f5bff4939f63ea621b1576a4ef0b1f425e238e2d5b912e190683307"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-02-battle-record.bin",
+          "size": 72,
+          "sha256": "975e35f21ce7ecf7efac5046d083e8aa4fda3b31eb60bc753362024285182f43"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-02-presentation-record.bin",
+          "size": 72,
+          "sha256": "6a926d89aedf2def09cc740faef1708c143bb9668f327e277235fe526deed81c"
+        }
+      },
+      "record_fields": {
+        "interface_id": 2,
+        "graphic_id": 2,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33571836,
+        "item_value": 68,
+        "stat_selector_3": 25,
+        "stat_selector_4": 25,
+        "stat_selector_5": 0,
+        "stat_selector_6": 0,
+        "stat_selector_2": 8,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 692,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "0200000002000000000000000000000000000000fc430002010000000000000044000000190019000000000008000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.0020655C.CHAR",
+      "portrait_resource_id": "rom.resource.0057F5DC.CHAS",
+      "battle_resource_id": "rom.resource.0040C8C8.CHAS"
+    },
+    {
+      "id": "initial.character.03",
+      "slot_id": 3,
+      "initialization_table_rom_offset": 2030132,
+      "initialization_table_raw_hex": "0301030107060508030008004b000000c0ff1e08",
+      "name_string_id": 4032,
+      "name_rom_offset": 8871094,
+      "name_token_units": [
+        297,
+        285
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-03-character.bin",
+          "size": 344,
+          "sha256": "a2726b7e41c6f7305666fc9e1698a071f7ea372afe7f79d76390860918253008"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-03-battle-record.bin",
+          "size": 72,
+          "sha256": "f16374c266c5a09155eadac104aba75529830cd4881f672fea0cde38e921bcc7"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-03-presentation-record.bin",
+          "size": 72,
+          "sha256": "854618d7dede2a487c9d9670f976a1919c384dc07afcaa877d1aecbb28a1b374"
+        }
+      },
+      "record_fields": {
+        "interface_id": 3,
+        "graphic_id": 3,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33572180,
+        "item_value": 75,
+        "stat_selector_3": 9,
+        "stat_selector_4": 9,
+        "stat_selector_5": 0,
+        "stat_selector_6": 0,
+        "stat_selector_2": 1,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 1036,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "03000000030000000000000000000000000000005445000201000000000000004b000000090009000000000001000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.0020922C.CHAR",
+      "portrait_resource_id": "rom.resource.0057FEB4.CHAS",
+      "battle_resource_id": "rom.resource.0040F8F8.CHAS"
+    },
+    {
+      "id": "initial.character.04",
+      "slot_id": 4,
+      "initialization_table_rom_offset": 2030152,
+      "initialization_table_raw_hex": "040103080706060803000a0044000000c0ff1e08",
+      "name_string_id": 4033,
+      "name_rom_offset": 8871100,
+      "name_token_units": [
+        287,
+        295
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-04-character.bin",
+          "size": 344,
+          "sha256": "a89924b1fe792dac2323516f90eed7181b81de81a7b6ebaddc19b03988427d4b"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-04-battle-record.bin",
+          "size": 72,
+          "sha256": "1c3370d58475dc6c0cde321f8a847a2a0c7fb5f4e8b065056da148be0be8b1e7"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-04-presentation-record.bin",
+          "size": 72,
+          "sha256": "6ebdbe38522897562605e3fa359fa7762c5f26e313b9997f32c2af9c6adf2023"
+        }
+      },
+      "record_fields": {
+        "interface_id": 4,
+        "graphic_id": 4,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33572524,
+        "item_value": 68,
+        "stat_selector_3": 24,
+        "stat_selector_4": 24,
+        "stat_selector_5": 0,
+        "stat_selector_6": 0,
+        "stat_selector_2": 8,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 1380,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "0400000004000000000000000000000000000000ac460002010000000000000044000000180018000000000008000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.0020BEFC.CHAR",
+      "portrait_resource_id": "rom.resource.00580770.CHAS",
+      "battle_resource_id": "rom.resource.00412B14.CHAS"
+    },
+    {
+      "id": "initial.character.05",
+      "slot_id": 5,
+      "initialization_table_rom_offset": 2030172,
+      "initialization_table_raw_hex": "050103080707070803000a0044000000c0ff1e08",
+      "name_string_id": 4034,
+      "name_rom_offset": 8871106,
+      "name_token_units": [
+        274,
+        311,
+        319,
+        322
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-05-character.bin",
+          "size": 344,
+          "sha256": "bb42506c923b720b815452552bbf990409cb6f86fe41dcd5e8ab119d0a203911"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-05-battle-record.bin",
+          "size": 72,
+          "sha256": "0033035e46c445fc9d0874ef44d4699e6ab510b6bb4b1f8707f606c6d754eb09"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-05-presentation-record.bin",
+          "size": 72,
+          "sha256": "7da4a70e8751cbea78d3be8dfeab20ee8ea7751a68714c576edf2f69325f799f"
+        }
+      },
+      "record_fields": {
+        "interface_id": 5,
+        "graphic_id": 5,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33572868,
+        "item_value": 68,
+        "stat_selector_3": 24,
+        "stat_selector_4": 24,
+        "stat_selector_5": 0,
+        "stat_selector_6": 0,
+        "stat_selector_2": 8,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 1724,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "050000000500000000000000000000000000000004480002010000000000000044000000180018000000000008000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.0020EBCC.CHAR",
+      "portrait_resource_id": "rom.resource.00581084.CHAS",
+      "battle_resource_id": "rom.resource.00415C90.CHAS"
+    },
+    {
+      "id": "initial.character.06",
+      "slot_id": 6,
+      "initialization_table_rom_offset": 2030192,
+      "initialization_table_raw_hex": "0601030405060608030a080044000300c0ff1e08",
+      "name_string_id": 4035,
+      "name_rom_offset": 8871116,
+      "name_token_units": [
+        326,
+        317
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-06-character.bin",
+          "size": 344,
+          "sha256": "853561db701222b7023fc9c32791bb68f67a26d620963af1a1d77daf2490ae26"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-06-battle-record.bin",
+          "size": 72,
+          "sha256": "4eb1869d820b9a958517c7cf6ca4101bce7d745476a5f07444680f43e51d2f00"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-06-presentation-record.bin",
+          "size": 72,
+          "sha256": "6989c402c928c82545a4c976d77222799ce6597078ec2a8e73b68879e8bfbb50"
+        }
+      },
+      "record_fields": {
+        "interface_id": 6,
+        "graphic_id": 6,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33573212,
+        "item_value": 68,
+        "stat_selector_3": 12,
+        "stat_selector_4": 12,
+        "stat_selector_5": 2,
+        "stat_selector_6": 2,
+        "stat_selector_2": 4,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 2068,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "06000000060000000000000000000000000000005c4900020100000000000000440000000c000c000200020004000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.0021189C.CHAR",
+      "portrait_resource_id": "rom.resource.005819A0.CHAS",
+      "battle_resource_id": "rom.resource.00418EA8.CHAS"
+    },
+    {
+      "id": "initial.character.07",
+      "slot_id": 7,
+      "initialization_table_rom_offset": 2030212,
+      "initialization_table_raw_hex": "070201020807040603000c004f000000ccff1e08",
+      "name_string_id": 4036,
+      "name_rom_offset": 8871122,
+      "name_token_units": [
+        290,
+        322
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-07-character.bin",
+          "size": 344,
+          "sha256": "0224663d4f908e207b163cc87094cc1a6746526dc8fab0213b6f9468e82153b1"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-07-battle-record.bin",
+          "size": 72,
+          "sha256": "3b70496fa42b652c75c3d41ec93fe6c1020f1b64c6ce4653ceb667c38d4d21cc"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-07-presentation-record.bin",
+          "size": 72,
+          "sha256": "6b8ab98c002a581ecfe0473b572e051dc68a41e2517f49f362c30bfec90dabad"
+        }
+      },
+      "record_fields": {
+        "interface_id": 7,
+        "graphic_id": 7,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33573556,
+        "item_value": 79,
+        "stat_selector_3": 13,
+        "stat_selector_4": 13,
+        "stat_selector_5": 0,
+        "stat_selector_6": 0,
+        "stat_selector_2": 2,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 2412,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "0700000007000000000000000000000000000000b44a000201000000000000004f0000000d000d000000000002000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.0021456C.CHAR",
+      "portrait_resource_id": "rom.resource.005822AC.CHAS",
+      "battle_resource_id": "rom.resource.0041C000.CHAS"
+    },
+    {
+      "id": "initial.character.08",
+      "slot_id": 8,
+      "initialization_table_rom_offset": 2030232,
+      "initialization_table_raw_hex": "0802010109070406030009002f000000ccff1e08",
+      "name_string_id": 4037,
+      "name_rom_offset": 8871128,
+      "name_token_units": [
+        299,
+        292
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-08-character.bin",
+          "size": 344,
+          "sha256": "41ac8e7cc69b6c89f4da7af7605e5dede00e1a47c5b0f9a1a9962e5ae156815e"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-08-battle-record.bin",
+          "size": 72,
+          "sha256": "8172beb5bce8cf2c679f9042ee419a70a2741e576eda6a586c35a29a05cf3fff"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-08-presentation-record.bin",
+          "size": 72,
+          "sha256": "d7dce1c08ca2a678c461f11950eeed0aca1a0a13d8c9578fd8bffa0c65d04121"
+        }
+      },
+      "record_fields": {
+        "interface_id": 8,
+        "graphic_id": 8,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33573900,
+        "item_value": 47,
+        "stat_selector_3": 9,
+        "stat_selector_4": 9,
+        "stat_selector_5": 0,
+        "stat_selector_6": 0,
+        "stat_selector_2": 1,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 2756,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "08000000080000000000000000000000000000000c4c000201000000000000002f000000090009000000000001000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.0021723C.CHAR",
+      "portrait_resource_id": "rom.resource.00582CAC.CHAS",
+      "battle_resource_id": "rom.resource.0041DE9C.CHAS"
+    },
+    {
+      "id": "initial.character.09",
+      "slot_id": 9,
+      "initialization_table_rom_offset": 2030252,
+      "initialization_table_raw_hex": "090301080a0b04040300090044000000ccff1e08",
+      "name_string_id": 4038,
+      "name_rom_offset": 8871134,
+      "name_token_units": [
+        289,
+        281
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-09-character.bin",
+          "size": 344,
+          "sha256": "011358cc2366a40c5f54131f081727110c1dfdf8a3fa8543654908fa556850fe"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-09-battle-record.bin",
+          "size": 72,
+          "sha256": "464b41880b655abd57639f1ecade2bacca15d99247e983dce48c42474e14c0da"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-09-presentation-record.bin",
+          "size": 72,
+          "sha256": "5591c5dc61c13ae04964e525c5a2dfda3e3e219c3f6597899c103470756a9f1a"
+        }
+      },
+      "record_fields": {
+        "interface_id": 9,
+        "graphic_id": 9,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33574244,
+        "item_value": 68,
+        "stat_selector_3": 15,
+        "stat_selector_4": 15,
+        "stat_selector_5": 0,
+        "stat_selector_6": 0,
+        "stat_selector_2": 8,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 3100,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "0900000009000000000000000000000000000000644d00020100000000000000440000000f000f000000000008000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.00219F0C.CHAR",
+      "portrait_resource_id": "rom.resource.00583590.CHAS",
+      "battle_resource_id": "rom.resource.0041FA90.CHAS"
+    },
+    {
+      "id": "initial.character.10",
+      "slot_id": 10,
+      "initialization_table_rom_offset": 2030272,
+      "initialization_table_raw_hex": "0a04000304030705031e080659000900ccff1e08",
+      "name_string_id": 4039,
+      "name_rom_offset": 8871140,
+      "name_token_units": [
+        275,
+        303
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-10-character.bin",
+          "size": 344,
+          "sha256": "49d47adc8462cbe0c166093709012f6583f5244863e405f3a83c7366b32f8eef"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-10-battle-record.bin",
+          "size": 72,
+          "sha256": "f3590b02350354d63d898c3bec2468dac59f67a4c6c3dcc145e63d9196690380"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-10-presentation-record.bin",
+          "size": 72,
+          "sha256": "f73f0135a9fa1d0de80c89e19d5bd72bd0999b43ec2e7f80ea5bcabb27900ef6"
+        }
+      },
+      "record_fields": {
+        "interface_id": 10,
+        "graphic_id": 10,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33574588,
+        "item_value": 89,
+        "stat_selector_3": 9,
+        "stat_selector_4": 9,
+        "stat_selector_5": 13,
+        "stat_selector_6": 13,
+        "stat_selector_2": 3,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 3444,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "0a0000000a000000000000000000000000000000bc4e0002010000000000000059000000090009000d000d0003000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.0021E244.CHAR",
+      "portrait_resource_id": "rom.resource.00583F1C.CHAS",
+      "battle_resource_id": "rom.resource.00421BC4.CHAS"
+    },
+    {
+      "id": "initial.character.11",
+      "slot_id": 11,
+      "initialization_table_rom_offset": 2030292,
+      "initialization_table_raw_hex": "0b04010f04040705032808065f000900f0ff1e08",
+      "name_string_id": 4040,
+      "name_rom_offset": 8871146,
+      "name_token_units": [
+        274,
+        304,
+        288
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-11-character.bin",
+          "size": 344,
+          "sha256": "80e9fef0b108d509d9fce32f5c3b8a68a0aba7433316d1b1b3febd91d97b5881"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-11-battle-record.bin",
+          "size": 72,
+          "sha256": "6633ee1f06fdf9d1b13cdaf97753a8706abd56fb4f69041cdae657955b55d4bf"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-11-presentation-record.bin",
+          "size": 72,
+          "sha256": "396e00f3663fccfd6d82cef65d896aa0d0bc8c54c5b84bb1198e6d54c0f2575f"
+        }
+      },
+      "record_fields": {
+        "interface_id": 11,
+        "graphic_id": 11,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33574932,
+        "item_value": 95,
+        "stat_selector_3": 17,
+        "stat_selector_4": 17,
+        "stat_selector_5": 37,
+        "stat_selector_6": 37,
+        "stat_selector_2": 15,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 3788,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "0b0000000b0000000000000000000000000000001450000201000000000000005f00000011001100250025000f000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.00220F14.CHAR",
+      "portrait_resource_id": "rom.resource.005847F0.CHAS",
+      "battle_resource_id": "rom.resource.00424BE8.CHAS"
+    },
+    {
+      "id": "initial.character.12",
+      "slot_id": 12,
+      "initialization_table_rom_offset": 2030312,
+      "initialization_table_raw_hex": "0c0407010403060503140a075800070014001f08",
+      "name_string_id": 4041,
+      "name_rom_offset": 8871154,
+      "name_token_units": [
+        321,
+        312
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-12-character.bin",
+          "size": 344,
+          "sha256": "09a7505e803aa6a7791a8d3840b58e30d96ab90b40f68e332a60c1b7234099aa"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-12-battle-record.bin",
+          "size": 72,
+          "sha256": "d5a8f1c39a2c6496e1b764fb34d52b3dc93169d9ce03bd1a697bde723a7cde71"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-12-presentation-record.bin",
+          "size": 72,
+          "sha256": "f0412a998ea543168bed45de03647c30809da5230302065fcb61970689ae27fe"
+        }
+      },
+      "record_fields": {
+        "interface_id": 12,
+        "graphic_id": 12,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33575276,
+        "item_value": 88,
+        "stat_selector_3": 10,
+        "stat_selector_4": 10,
+        "stat_selector_5": 8,
+        "stat_selector_6": 8,
+        "stat_selector_2": 1,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 4132,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "0c0000000c0000000000000000000000000000006c5100020100000000000000580000000a000a000800080001000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.0022524C.CHAR",
+      "portrait_resource_id": "rom.resource.00585068.CHAS",
+      "battle_resource_id": "rom.resource.00427598.CHAS"
+    },
+    {
+      "id": "initial.character.13",
+      "slot_id": 13,
+      "initialization_table_rom_offset": 2030332,
+      "initialization_table_raw_hex": "0d250a010a101205041e0f0f0000070030001f08",
+      "name_string_id": 4042,
+      "name_rom_offset": 8871160,
+      "name_token_units": [
+        284,
+        309,
+        290
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-13-character.bin",
+          "size": 344,
+          "sha256": "40fb09638cd28c20c4ec057a7d1bd4fa98d5d73b9f2f4814780eaa4f2130ea44"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-13-battle-record.bin",
+          "size": 72,
+          "sha256": "3d8f2212f9128662dcf6bf3cbc9f47806edbc65b244026266b46f48395465f65"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-13-presentation-record.bin",
+          "size": 72,
+          "sha256": "c717997a1bc9c5ea418c19845109fe3e628cf3de1958e8d0d0e60f817b14ec95"
+        }
+      },
+      "record_fields": {
+        "interface_id": 13,
+        "graphic_id": 13,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33575620,
+        "item_value": 0,
+        "stat_selector_3": 15,
+        "stat_selector_4": 15,
+        "stat_selector_5": 16,
+        "stat_selector_6": 16,
+        "stat_selector_2": 1,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 4476,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "0d0000000d000000000000000000000000000000c45200020100000000000000000000000f000f001000100001000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.00227F1C.CHAR",
+      "portrait_resource_id": "rom.resource.005859BC.CHAS",
+      "battle_resource_id": "rom.resource.00429FC8.CHAS"
+    },
+    {
+      "id": "initial.character.14",
+      "slot_id": 14,
+      "initialization_table_rom_offset": 2030352,
+      "initialization_table_raw_hex": "0e06010106040505030f0b0c580009004c001f08",
+      "name_string_id": 4043,
+      "name_rom_offset": 8871168,
+      "name_token_units": [
+        305,
+        324
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-14-character.bin",
+          "size": 344,
+          "sha256": "0841fdc65f8dc664bf2d571568dc12026fab71839fa05fe13dbdc0a18c331512"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-14-battle-record.bin",
+          "size": 72,
+          "sha256": "80ff391b23c0f2d0f6da0917bc6b0294b8d5127c78fd68261038ffbbda2a28f0"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-14-presentation-record.bin",
+          "size": 72,
+          "sha256": "5e16bbf8503a1c311d8f864dbf9ed2e4c9fe591f6e2235f77ad7b9afebec1380"
+        }
+      },
+      "record_fields": {
+        "interface_id": 14,
+        "graphic_id": 14,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33575964,
+        "item_value": 88,
+        "stat_selector_3": 12,
+        "stat_selector_4": 12,
+        "stat_selector_5": 13,
+        "stat_selector_6": 13,
+        "stat_selector_2": 1,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 4820,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "0e0000000e0000000000000000000000000000001c5400020100000000000000580000000c000c000d000d0001000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.00229584.CHAR",
+      "portrait_resource_id": "rom.resource.00586288.CHAS",
+      "battle_resource_id": "rom.resource.0042C1E8.CHAS"
+    },
+    {
+      "id": "initial.character.15",
+      "slot_id": 15,
+      "initialization_table_rom_offset": 2030372,
+      "initialization_table_raw_hex": "0f06010206050405030f0a075800080070001f08",
+      "name_string_id": 4044,
+      "name_rom_offset": 8871174,
+      "name_token_units": [
+        316,
+        315
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-15-character.bin",
+          "size": 344,
+          "sha256": "967f352eed3a6c839604a9df5fc17331d8352919c568de32701131002ecbf5e3"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-15-battle-record.bin",
+          "size": 72,
+          "sha256": "5f6101c8beb6d5fb476eeea936a6a3cc4bbfa278c5cfc8bd709948c430dc14de"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-15-presentation-record.bin",
+          "size": 72,
+          "sha256": "4f010b8ebb712fa910d211f734a7debb9a4990b6c335e6da2974e385fe24f0ed"
+        }
+      },
+      "record_fields": {
+        "interface_id": 15,
+        "graphic_id": 15,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33576308,
+        "item_value": 88,
+        "stat_selector_3": 10,
+        "stat_selector_4": 10,
+        "stat_selector_5": 10,
+        "stat_selector_6": 10,
+        "stat_selector_2": 2,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 5164,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "0f0000000f000000000000000000000000000000745500020100000000000000580000000a000a000a000a0002000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.0022D8D4.CHAR",
+      "portrait_resource_id": "rom.resource.00586AF8.CHAS",
+      "battle_resource_id": "rom.resource.0042DF94.CHAS"
+    },
+    {
+      "id": "initial.character.16",
+      "slot_id": 16,
+      "initialization_table_rom_offset": 2030392,
+      "initialization_table_raw_hex": "100601100605040503230a075900080090001f08",
+      "name_string_id": 4045,
+      "name_rom_offset": 8871180,
+      "name_token_units": [
+        323,
+        299,
+        320
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-16-character.bin",
+          "size": 344,
+          "sha256": "37ab18a8ef5f910485ea69fb2cb20cb0d0562ac1a85395d1a5ec45dc891937b1"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-16-battle-record.bin",
+          "size": 72,
+          "sha256": "41c44950129930ff6373af14d6453118a38927080483848e265d382b03cc9d5d"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-16-presentation-record.bin",
+          "size": 72,
+          "sha256": "aa9809479d80a2c4caf3b4b5e1f305627b99245f8564b82ffc9d03838cda18b2"
+        }
+      },
+      "record_fields": {
+        "interface_id": 16,
+        "graphic_id": 16,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33576652,
+        "item_value": 89,
+        "stat_selector_3": 23,
+        "stat_selector_4": 23,
+        "stat_selector_5": 29,
+        "stat_selector_6": 29,
+        "stat_selector_2": 16,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 5508,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "1000000010000000000000000000000000000000cc560002010000000000000059000000170017001d001d0010000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.002305A4.CHAR",
+      "portrait_resource_id": "rom.resource.00587358.CHAS",
+      "battle_resource_id": "rom.resource.00430988.CHAS"
+    },
+    {
+      "id": "initial.character.17",
+      "slot_id": 17,
+      "initialization_table_rom_offset": 2030412,
+      "initialization_table_raw_hex": "110509010b04060603050b0800000500b0001f08",
+      "name_string_id": 4046,
+      "name_rom_offset": 8871188,
+      "name_token_units": [
+        291
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-17-character.bin",
+          "size": 344,
+          "sha256": "862ff5a0d53e5f1a140a9dda936842fbef84763b1aa84a51d3336ea562c9aa99"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-17-battle-record.bin",
+          "size": 72,
+          "sha256": "7783eac9e9de1fb87255fef8adabd74e81d105778909977ad09f34bb353b5363"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-17-presentation-record.bin",
+          "size": 72,
+          "sha256": "d6b8cf1eace5b2e77c74b1af28b2d3fe4b70bbaa5af123efefa57a2873d42590"
+        }
+      },
+      "record_fields": {
+        "interface_id": 17,
+        "graphic_id": 17,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33576996,
+        "item_value": 0,
+        "stat_selector_3": 12,
+        "stat_selector_4": 12,
+        "stat_selector_5": 8,
+        "stat_selector_6": 8,
+        "stat_selector_2": 1,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 5852,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "1100000011000000000000000000000000000000245800020100000000000000000000000c000c000800080001000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.00233274.CHAR",
+      "portrait_resource_id": "rom.resource.00587C70.CHAS",
+      "battle_resource_id": "rom.resource.004327A0.CHAS"
+    },
+    {
+      "id": "initial.character.18",
+      "slot_id": 18,
+      "initialization_table_rom_offset": 2030432,
+      "initialization_table_raw_hex": "120707060604060503000a003d000000c4001f08",
+      "name_string_id": 4047,
+      "name_rom_offset": 8871192,
+      "name_token_units": [
+        282,
+        275,
+        310
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-18-character.bin",
+          "size": 344,
+          "sha256": "5da6018946187042d834cdb5fdd15e75f43882032ee1714daed6060403640448"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-18-battle-record.bin",
+          "size": 72,
+          "sha256": "ca0528e3a47a34200d7636908cb629c0d733cec66dada88d1e8956e70518c7bf"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-18-presentation-record.bin",
+          "size": 72,
+          "sha256": "ba9a04f8b7578c4a5b96a633189e4495ed0cf48cb7ce5a7a22dd055e8a012657"
+        }
+      },
+      "record_fields": {
+        "interface_id": 18,
+        "graphic_id": 18,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33577340,
+        "item_value": 61,
+        "stat_selector_3": 14,
+        "stat_selector_4": 14,
+        "stat_selector_5": 0,
+        "stat_selector_6": 0,
+        "stat_selector_2": 6,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 6196,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "12000000120000000000000000000000000000007c59000201000000000000003d0000000e000e000000000006000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.00235F44.CHAR",
+      "portrait_resource_id": "rom.resource.0058851C.CHAS",
+      "battle_resource_id": "rom.resource.00435630.CHAS"
+    },
+    {
+      "id": "initial.character.19",
+      "slot_id": 19,
+      "initialization_table_rom_offset": 2030452,
+      "initialization_table_raw_hex": "130707010603060503000c003c000000c4001f08",
+      "name_string_id": 4048,
+      "name_rom_offset": 8871200,
+      "name_token_units": [
+        293,
+        319
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-19-character.bin",
+          "size": 344,
+          "sha256": "863d1d62eacf194d6d3c3e8008f3f9dee0448c0f71f713cae7c03d61bff1d506"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-19-battle-record.bin",
+          "size": 72,
+          "sha256": "23c48b1c2eac3582fb5a34dcc0e073ebd923a5e519687f973ecc6cc9126b02ec"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-19-presentation-record.bin",
+          "size": 72,
+          "sha256": "f63fcc74e9ad4204ddbb4c10f3e92dc21175059e10c0747a213ce60c5876c0f4"
+        }
+      },
+      "record_fields": {
+        "interface_id": 19,
+        "graphic_id": 19,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33577684,
+        "item_value": 60,
+        "stat_selector_3": 13,
+        "stat_selector_4": 13,
+        "stat_selector_5": 0,
+        "stat_selector_6": 0,
+        "stat_selector_2": 1,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 6540,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "1300000013000000000000000000000000000000d45a000201000000000000003c0000000d000d000000000001000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.00238C14.CHAR",
+      "portrait_resource_id": "rom.resource.00588DBC.CHAS",
+      "battle_resource_id": "rom.resource.00437A34.CHAS"
+    },
+    {
+      "id": "initial.character.20",
+      "slot_id": 20,
+      "initialization_table_rom_offset": 2030472,
+      "initialization_table_raw_hex": "1408030808040505030009003e000000c4001f08",
+      "name_string_id": 4049,
+      "name_rom_offset": 8871206,
+      "name_token_units": [
+        300,
+        286
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-20-character.bin",
+          "size": 344,
+          "sha256": "3789648f73127d8fed158196ca398d1dd56917f89d0c09a69cb891c2c1fc67a9"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-20-battle-record.bin",
+          "size": 72,
+          "sha256": "2999f530b5fa69c62dfd514c0dd81ca42c77d50af02ee0282e8b2f2a9ba15cfd"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-20-presentation-record.bin",
+          "size": 72,
+          "sha256": "fc7e9136deaba33b68c3e685d87c5f9a3202c0081da9a728f351e5bf4b0f9d5b"
+        }
+      },
+      "record_fields": {
+        "interface_id": 20,
+        "graphic_id": 20,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33578028,
+        "item_value": 62,
+        "stat_selector_3": 15,
+        "stat_selector_4": 15,
+        "stat_selector_5": 0,
+        "stat_selector_6": 0,
+        "stat_selector_2": 8,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 6884,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "14000000140000000000000000000000000000002c5c000201000000000000003e0000000f000f000000000008000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.0023B8E4.CHAR",
+      "portrait_resource_id": "rom.resource.005895B0.CHAS",
+      "battle_resource_id": "rom.resource.00439ED4.CHAS"
+    },
+    {
+      "id": "initial.character.21",
+      "slot_id": 21,
+      "initialization_table_rom_offset": 2030492,
+      "initialization_table_raw_hex": "15090405050b070603000c0030000000c4001f08",
+      "name_string_id": 4050,
+      "name_rom_offset": 8871212,
+      "name_token_units": [
+        274,
+        308
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-21-character.bin",
+          "size": 344,
+          "sha256": "e6fe324462b90727529925729ca531bc997a71fa8d07f3092073870b19790d34"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-21-battle-record.bin",
+          "size": 72,
+          "sha256": "62c90cc152beae5b9b166858b7980b5ff6ab37dc88699f8b997b8a732150f425"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-21-presentation-record.bin",
+          "size": 72,
+          "sha256": "1dbefdfb222c801e8bba10ae152872d3b885edd67146c477371116f4ceaffcd5"
+        }
+      },
+      "record_fields": {
+        "interface_id": 21,
+        "graphic_id": 21,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33578372,
+        "item_value": 48,
+        "stat_selector_3": 16,
+        "stat_selector_4": 16,
+        "stat_selector_5": 0,
+        "stat_selector_6": 0,
+        "stat_selector_2": 5,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 7228,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "1500000015000000000000000000000000000000845d0002010000000000000030000000100010000000000005000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.0023E5B4.CHAR",
+      "portrait_resource_id": "rom.resource.00589DE0.CHAS",
+      "battle_resource_id": "rom.resource.0043BA18.CHAS"
+    },
+    {
+      "id": "initial.character.22",
+      "slot_id": 22,
+      "initialization_table_rom_offset": 2030512,
+      "initialization_table_raw_hex": "160904050607070603000a0030000000c4001f08",
+      "name_string_id": 4051,
+      "name_rom_offset": 8871218,
+      "name_token_units": [
+        276,
+        1614,
+        276,
+        305,
+        328
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-22-character.bin",
+          "size": 344,
+          "sha256": "f3c85160a2552014c641da4363ec1319c62601e61db2fb76b4e5be714209d14f"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-22-battle-record.bin",
+          "size": 72,
+          "sha256": "834fff38ac91f58ff118032e0613b05c612eac45a03c339af70ff1bc64c83927"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-22-presentation-record.bin",
+          "size": 72,
+          "sha256": "c89f2da08dc04ec224d6ced35d25aec0fb84fd8b01496a0b8c0530f613f1a6ae"
+        }
+      },
+      "record_fields": {
+        "interface_id": 22,
+        "graphic_id": 22,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33578716,
+        "item_value": 48,
+        "stat_selector_3": 21,
+        "stat_selector_4": 21,
+        "stat_selector_5": 0,
+        "stat_selector_6": 0,
+        "stat_selector_2": 5,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 7572,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "1600000016000000000000000000000000000000dc5e0002010000000000000030000000150015000000000005000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.00241284.CHAR",
+      "portrait_resource_id": "rom.resource.0058A6CC.CHAS",
+      "battle_resource_id": "rom.resource.0043EBE4.CHAS"
+    },
+    {
+      "id": "initial.character.23",
+      "slot_id": 23,
+      "initialization_table_rom_offset": 2030532,
+      "initialization_table_raw_hex": "170a00070604040603000a0044000000c4001f08",
+      "name_string_id": 4052,
+      "name_rom_offset": 8871230,
+      "name_token_units": [
+        297,
+        294,
+        280
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-23-character.bin",
+          "size": 344,
+          "sha256": "086257a71b5298fe4e2640bcc7140fd77c32df5c8dc2c6a9569e355233c115e4"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-23-battle-record.bin",
+          "size": 72,
+          "sha256": "646410ed1b07a66124e98a902bd6284c020ff162ef3005783035280c247e2424"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-23-presentation-record.bin",
+          "size": 72,
+          "sha256": "4969cc78a5613ec9896dc811fe2c42b1739acc19dc069164c30632aa7f1bd48d"
+        }
+      },
+      "record_fields": {
+        "interface_id": 23,
+        "graphic_id": 23,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33579060,
+        "item_value": 68,
+        "stat_selector_3": 16,
+        "stat_selector_4": 16,
+        "stat_selector_5": 0,
+        "stat_selector_6": 0,
+        "stat_selector_2": 7,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 7916,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "170000001700000000000000000000000000000034600002010000000000000044000000100010000000000007000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.00243F54.CHAR",
+      "portrait_resource_id": "rom.resource.0058AF8C.CHAS",
+      "battle_resource_id": "rom.resource.00441D00.CHAS"
+    },
+    {
+      "id": "initial.character.24",
+      "slot_id": 24,
+      "initialization_table_rom_offset": 2030552,
+      "initialization_table_raw_hex": "180b0b090a08040503000c0000000000c4001f08",
+      "name_string_id": 4053,
+      "name_rom_offset": 8871238,
+      "name_token_units": [
+        276,
+        1633
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-24-character.bin",
+          "size": 344,
+          "sha256": "18c13defb5d60d54d0823e0bcc8a3cf893d3affb4d24de9ca851efd5af5a58da"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-24-battle-record.bin",
+          "size": 72,
+          "sha256": "d0e9916c980dd1185226ed83f10891f3041537ac8858ea04cb0c85e487a5992b"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-24-presentation-record.bin",
+          "size": 72,
+          "sha256": "45585aaf14f9e1508e8ac51df4de825ffa6425dc54e7497eab1a90f4effba701"
+        }
+      },
+      "record_fields": {
+        "interface_id": 24,
+        "graphic_id": 24,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33579404,
+        "item_value": 0,
+        "stat_selector_3": 21,
+        "stat_selector_4": 21,
+        "stat_selector_5": 0,
+        "stat_selector_6": 0,
+        "stat_selector_2": 9,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 8260,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "18000000180000000000000000000000000000008c610002010000000000000000000000150015000000000009000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.00246C24.CHAR",
+      "portrait_resource_id": "rom.resource.0058B89C.CHAS",
+      "battle_resource_id": "rom.resource.00444030.CHAS"
+    },
+    {
+      "id": "initial.character.25",
+      "slot_id": 25,
+      "initialization_table_rom_offset": 2030572,
+      "initialization_table_raw_hex": "190c0a0a0a0e050403050f0000000000c4001f08",
+      "name_string_id": 4054,
+      "name_rom_offset": 8871244,
+      "name_token_units": [
+        326,
+        283
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-25-character.bin",
+          "size": 344,
+          "sha256": "e483462b83c24ae1245d88bb0f893644660619fec37e3a586ee8812a01123ebb"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-25-battle-record.bin",
+          "size": 72,
+          "sha256": "8ef80cc6468a173eb24e4d0323c2e9fed0a9a1f06fe80ac83f3450f44cd455b8"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-25-presentation-record.bin",
+          "size": 72,
+          "sha256": "d45598b1b6603b1ea521e649ff142741e18349250d79a67439ce1d3aee59a764"
+        }
+      },
+      "record_fields": {
+        "interface_id": 25,
+        "graphic_id": 25,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33579748,
+        "item_value": 0,
+        "stat_selector_3": 27,
+        "stat_selector_4": 27,
+        "stat_selector_5": 0,
+        "stat_selector_6": 0,
+        "stat_selector_2": 10,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 8604,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "1900000019000000000000000000000000000000e46200020100000000000000000000001b001b00000000000a000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.002498F4.CHAR",
+      "portrait_resource_id": "rom.resource.0058C104.CHAS",
+      "battle_resource_id": "rom.resource.004466AC.CHAS"
+    },
+    {
+      "id": "initial.character.26",
+      "slot_id": 26,
+      "initialization_table_rom_offset": 2030592,
+      "initialization_table_raw_hex": "1a0d01090e0707070300090000000000c4001f08",
+      "name_string_id": 4055,
+      "name_rom_offset": 8871250,
+      "name_token_units": [
+        1747,
+        313
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-26-character.bin",
+          "size": 344,
+          "sha256": "62f3f84f9d3148f9ea0cb3c7210aea1889db45383aa0c020fb3053fed0e50be1"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-26-battle-record.bin",
+          "size": 72,
+          "sha256": "70fdaaa07c8bcf7bb7568101a84cb3bf76cb8aa17c17d7d0ca06f46ac5bcfe2f"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-26-presentation-record.bin",
+          "size": 72,
+          "sha256": "f0c42057fd2eda47d544d01a5a60baa0738f9d9521389ed3a41ebfcdf3f79745"
+        }
+      },
+      "record_fields": {
+        "interface_id": 26,
+        "graphic_id": 26,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33580092,
+        "item_value": 0,
+        "stat_selector_3": 17,
+        "stat_selector_4": 17,
+        "stat_selector_5": 0,
+        "stat_selector_6": 0,
+        "stat_selector_2": 9,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 8948,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "1a0000001a0000000000000000000000000000003c640002010000000000000000000000110011000000000009000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.0024C5C4.CHAR",
+      "portrait_resource_id": "rom.resource.0058C9A4.CHAS",
+      "battle_resource_id": "rom.resource.00448B40.CHAS"
+    },
+    {
+      "id": "initial.character.27",
+      "slot_id": 27,
+      "initialization_table_rom_offset": 2030612,
+      "initialization_table_raw_hex": "1b0e00011211100507001c0035000000c4001f08",
+      "name_string_id": 4056,
+      "name_rom_offset": 8871256,
+      "name_token_units": [
+        325,
+        279
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-27-character.bin",
+          "size": 344,
+          "sha256": "0d5abf1698d7162386717054d5836a6a27194b7623defc884de0d2de2f946256"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-27-battle-record.bin",
+          "size": 72,
+          "sha256": "91c7bd4c6c474ae831eb2b0c2403adc50618047e11a830a505b39226770d8986"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-27-presentation-record.bin",
+          "size": 72,
+          "sha256": "53ceca44088b90c5147832c7ea7d3380fbcad4ba2909ce26d44d868c6a490cb9"
+        }
+      },
+      "record_fields": {
+        "interface_id": 27,
+        "graphic_id": 27,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33580436,
+        "item_value": 53,
+        "stat_selector_3": 28,
+        "stat_selector_4": 28,
+        "stat_selector_5": 0,
+        "stat_selector_6": 0,
+        "stat_selector_2": 1,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 9292,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "1b0000001b000000000000000000000000000000946500020100000000000000350000001c001c000000000001000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.0024F294.CHAR",
+      "portrait_resource_id": "rom.resource.0058D2C8.CHAS",
+      "battle_resource_id": "rom.resource.0044C730.CHAS"
+    },
+    {
+      "id": "initial.character.28",
+      "slot_id": 28,
+      "initialization_table_rom_offset": 2030632,
+      "initialization_table_raw_hex": "1c0f00010c0c13070500170a34000500c4001f08",
+      "name_string_id": 4057,
+      "name_rom_offset": 8871262,
+      "name_token_units": [
+        277,
+        279
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-28-character.bin",
+          "size": 344,
+          "sha256": "6a4854c8b8f258884db8eb9344eebda5a3d823d941a70e1b9d21302052bcc0fc"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-28-battle-record.bin",
+          "size": 72,
+          "sha256": "2c24a15291d41fd98a1faa6605e4ba9c92e34888b7795255ee9f2f891ae6a116"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-28-presentation-record.bin",
+          "size": 72,
+          "sha256": "91fe28df69cab76baa003ec9a451d058e514d94e359718b3e19781b3def0d4f5"
+        }
+      },
+      "record_fields": {
+        "interface_id": 28,
+        "graphic_id": 28,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33580780,
+        "item_value": 52,
+        "stat_selector_3": 26,
+        "stat_selector_4": 26,
+        "stat_selector_5": 10,
+        "stat_selector_6": 10,
+        "stat_selector_2": 1,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 9636,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "1c0000001c000000000000000000000000000000ec6600020100000000000000340000001a001a000a000a0001000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.00251F64.CHAR",
+      "portrait_resource_id": "rom.resource.0058DC78.CHAS",
+      "battle_resource_id": "rom.resource.0044E810.CHAS"
+    },
+    {
+      "id": "initial.character.29",
+      "slot_id": 29,
+      "initialization_table_rom_offset": 2030652,
+      "initialization_table_raw_hex": "1d240d01010101070101010000000000d8001f08",
+      "name_string_id": 4058,
+      "name_rom_offset": 8871268,
+      "name_token_units": [
+        327,
+        301,
+        284
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-29-character.bin",
+          "size": 344,
+          "sha256": "b028ecc3e8c027f706cfcb7bf764931476c7466165c99fd6bd3a61ec6c7e5c1c"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-29-battle-record.bin",
+          "size": 72,
+          "sha256": "6292c07800b90ac39950d3d1ec9bab0d96fd9cb6c8e23ba0b04844969c8520e1"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-29-presentation-record.bin",
+          "size": 72,
+          "sha256": "bf843011f619eb6034fc0241c35e3c6fcedf5c501ef946d59f8d4a7e96619ee0"
+        }
+      },
+      "record_fields": {
+        "interface_id": 29,
+        "graphic_id": 29,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33581124,
+        "item_value": 0,
+        "stat_selector_3": 1,
+        "stat_selector_4": 1,
+        "stat_selector_5": 0,
+        "stat_selector_6": 0,
+        "stat_selector_2": 1,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 9980,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "1d0000001d00000000000000000000000000000044680002010000000000000000000000010001000000000001000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.00254C34.CHAR",
+      "portrait_resource_id": "rom.resource.0058E564.CHAS",
+      "battle_resource_id": "rom.resource.004506AC.CHAS"
+    },
+    {
+      "id": "initial.character.30",
+      "slot_id": 30,
+      "initialization_table_rom_offset": 2030672,
+      "initialization_table_raw_hex": "1e10000106050406031e0a0f61000d00d8001f08",
+      "name_string_id": 4059,
+      "name_rom_offset": 8871276,
+      "name_token_units": [
+        310,
+        318
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-30-character.bin",
+          "size": 344,
+          "sha256": "76f14e6279ae5a327712b9a38792c68cfe3244b890d0cafa47e9c2e321b78c5b"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-30-battle-record.bin",
+          "size": 72,
+          "sha256": "689e263d92745951937d283b38a16cbec157ecbd8e507b6907cfacde8f137e14"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-30-presentation-record.bin",
+          "size": 72,
+          "sha256": "b2b46523578d6eb51c43a552453e67704c227f2a80b7803986fd8e6ec7bcffde"
+        }
+      },
+      "record_fields": {
+        "interface_id": 30,
+        "graphic_id": 30,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33581468,
+        "item_value": 97,
+        "stat_selector_3": 10,
+        "stat_selector_4": 10,
+        "stat_selector_5": 16,
+        "stat_selector_6": 16,
+        "stat_selector_2": 1,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 10324,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "1e0000001e0000000000000000000000000000009c6900020100000000000000610000000a000a001000100001000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.0025847C.CHAR",
+      "portrait_resource_id": "rom.resource.0058EC0C.CHAS",
+      "battle_resource_id": "rom.resource.004518A0.CHAS"
+    },
+    {
+      "id": "initial.character.31",
+      "slot_id": 31,
+      "initialization_table_rom_offset": 2030692,
+      "initialization_table_raw_hex": "1f1101061108060707000f00000000000c011f08",
+      "name_string_id": 4060,
+      "name_rom_offset": 8871282,
+      "name_token_units": [
+        320,
+        328,
+        295
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-31-character.bin",
+          "size": 344,
+          "sha256": "147646dfbdaf749a483e4208aaeb2cd3cc0ec33ceb44bfd9938d139221d5aa3c"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-31-battle-record.bin",
+          "size": 72,
+          "sha256": "15e01fc80eda4f7b99a5c1a0c18956366d99209be66cc14ea5e869d038477913"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-31-presentation-record.bin",
+          "size": 72,
+          "sha256": "11e586293eb9944c9571d7acdb119cd2354b03abdea06c78a96fd14b7151bf49"
+        }
+      },
+      "record_fields": {
+        "interface_id": 31,
+        "graphic_id": 31,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33581812,
+        "item_value": 0,
+        "stat_selector_3": 18,
+        "stat_selector_4": 18,
+        "stat_selector_5": 0,
+        "stat_selector_6": 0,
+        "stat_selector_2": 6,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 10668,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "1f0000001f000000000000000000000000000000f46a0002010000000000000000000000120012000000000006000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.0025B200.CHAR",
+      "portrait_resource_id": "rom.resource.0058F4B8.CHAS",
+      "battle_resource_id": "rom.resource.004554B4.CHAS"
+    },
+    {
+      "id": "initial.character.32",
+      "slot_id": 32,
+      "initialization_table_rom_offset": 2030712,
+      "initialization_table_raw_hex": "20260d080f08040503140f08000000000c011f08",
+      "name_string_id": 4061,
+      "name_rom_offset": 8871290,
+      "name_token_units": [
+        296,
+        329,
+        295,
+        59
+      ],
+      "unicode_name": null,
+      "name_encoding": "original_u16_glyph_tokens_not_unicode",
+      "snapshots": {
+        "character": {
+          "file": "initial-characters/slot-32-character.bin",
+          "size": 344,
+          "sha256": "5911f684bad17762d48a8926932be44b20ab94aad72028505f60350f9fb8ad3b"
+        },
+        "battle-record": {
+          "file": "initial-characters/slot-32-battle-record.bin",
+          "size": 72,
+          "sha256": "8111d6bdc984c524066f3ee00f58ffcbb388c70d1d6ff9b3b79f4b30a95465db"
+        },
+        "presentation-record": {
+          "file": "initial-characters/slot-32-presentation-record.bin",
+          "size": 72,
+          "sha256": "3da1813f5e4fdde6da0d9b9741a418ec2ef5da164c1a65a2da0d81461a46217d"
+        }
+      },
+      "record_fields": {
+        "interface_id": 32,
+        "graphic_id": 32,
+        "lookup_b": 0,
+        "lookup_a": 0,
+        "interface_value_24": 33582156,
+        "item_value": 0,
+        "stat_selector_3": 25,
+        "stat_selector_4": 25,
+        "stat_selector_5": 26,
+        "stat_selector_6": 26,
+        "stat_selector_2": 8,
+        "aux_sprite_selector": 0,
+        "variant_flag": 0,
+        "status_category_nonzero": 0,
+        "reset_field_38": 0,
+        "subtype_override": 0
+      },
+      "manager_slot_offset": 11012,
+      "native_fallback_executed": true,
+      "presentation_record_hex": "20000000200000000000000000000000000000004c6c0002010000000000000000000000190019001a001a0008000100000000010000000200000000000000000000000000000000",
+      "native_class_query": 1,
+      "native_variant_query": 0,
+      "native_battle_state": 1,
+      "map_resource_id": "rom.resource.0025DED0.CHAR",
+      "portrait_resource_id": "rom.resource.0058FDFC.CHAS",
+      "battle_resource_id": "rom.resource.0045867C.CHAS"
+    }
+  ]
+}

@@ -119625,6 +119625,7 @@
   "battle_records_sha256": "33b94024ff1ec73b0cc2e7684593482667fb3a2179256c4da79b94008589075e",
   "script_battles_sha256": "e6520caf409a33b6a0640921e9d04e350dfd80a793c4ffb858b0d971328358f3",
   "regular_record_writer_sha256": "b05cc6cbe036112152e0898cdd0390a48b991a0324b80ab9b6bb008297f0a7bc",
+  "initial_characters_sha256": "9ee81b5ea2997f316334086115203292dcb8a75ebd3668ac4887e2ef1d61dd0c",
   "standalone_backgrounds": [
     {
       "id": "rom.resource.00321DF4.CHAR",
