@@ -4,6 +4,7 @@
 
 ## 入口
 
+- [原事件脚本的战斗演出记录](SCRIPT-BATTLES.md) · [逐指令、图形与动作路由证据](script-battles.json)。16 组演出参数由原构造代码生成；与受控字段组合区分保存，完整剧情执行及常规战斗生成器仍待查。
 - [角色记录与动画组边界](BATTLE-RECORDS.md) · [受控记录关联](battle-records.json)。保留受控输入下的图形与动作表关系、无动画和越界情况；真实剧情配置与人物姓名仍待核对。
 - [第二战斗入口与动作请求](BATTLE-ACTIONS.md) · [加载用例与动作表证据](battle-actions.json)。两个已查入口覆盖当前分类的 133 组战斗图形；动作含义与角色配对仍未确认。
 - [战斗图形加载与编号 70 条件分支](BATTLE-GRAPHICS.md) · [逐用例原生选表证据](battle-graphics.json)。完整包中 `battle-graphics/index.html` 展示已验证的输入分支和原图；人物姓名、动作含义仍待核对。
@@ -88,6 +89,7 @@ python tools/catalog_people_ui.py --rom rom/sf_rotdd.gba --src out/rotdd-final
 python tools/trace_battle_graphics.py --rom rom/sf_rotdd.gba --src out/rotdd-final
 python tools/trace_battle_actions.py --rom rom/sf_rotdd.gba --src out/rotdd-final
 python tools/link_battle_records.py --rom rom/sf_rotdd.gba --src out/rotdd-final
+python tools/trace_script_battles.py --rom rom/sf_rotdd.gba --src out/rotdd-final
 # 整理全部已提取图形，保留原始文件并生成逐帧/动画查看包
 python tools/audit_original_library.py --src out/rotdd-final --out build/original-library-organized
 python tools/audit_original_library.py --check
@@ -98,6 +100,7 @@ python tools/catalog_people_ui.py --check
 python tools/trace_battle_graphics.py --check
 python tools/trace_battle_actions.py --check
 python tools/link_battle_records.py --check
+python tools/trace_script_battles.py --check
 ```
 
 本地完整原素材查看页：`out/rotdd-final/catalog.html`。索引内 `extraction_relative_*` 路径相对于该解包目录，并非仓库中已提交的图片链接。

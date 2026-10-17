@@ -119623,6 +119623,7 @@
   "battle_graphics_sha256": "f8424dc3a152c58a6bda5d0aa13bac92fa2bc8bd63af99861432da42576ab26d",
   "battle_actions_sha256": "7e4fb72c149a9af8a267f47b17f317780d0d05e0eaa7044d183860c259aec816",
   "battle_records_sha256": "33b94024ff1ec73b0cc2e7684593482667fb3a2179256c4da79b94008589075e",
+  "script_battles_sha256": "e6520caf409a33b6a0640921e9d04e350dfd80a793c4ffb858b0d971328358f3",
   "standalone_backgrounds": [
     {
       "id": "rom.resource.00321DF4.CHAR",
