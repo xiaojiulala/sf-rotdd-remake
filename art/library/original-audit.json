@@ -119629,6 +119629,7 @@
   "name_glyphs_sha256": "b32718dbc3e51b4958a5e8262e70d58616360c7fcc61fb0f9dc27029a77f01a7",
   "character_names_sha256": "bf4b2b7b2721f6fe2f432e4b877e1cec16d344408a24500a164d8a8b48898860",
   "text_pool_sha256": "c3a0611deeb7fa099cdbf854a6b296715cf09a4e702862f7b0810ceafd427b52",
+  "text_formatter_sha256": "6b24ec5e13a11ea0fee5b95d46c876f7de96e6742fcd9c2c1967ef80b71684a8",
   "standalone_backgrounds": [
     {
       "id": "rom.resource.00321DF4.CHAR",
