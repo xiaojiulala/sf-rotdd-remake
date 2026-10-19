@@ -79,5 +79,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
+          retention-days: 7
           name: sf_tactics_demo_windows
           path: build/windows

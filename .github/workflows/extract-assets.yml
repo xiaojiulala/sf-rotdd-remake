@@ -131,11 +131,13 @@ jobs:
       - name: Upload preview
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 7
           name: preview
           path: out/preview
       - name: Upload raw
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 7
           name: raw
           path: |
             out/raw
@@ -143,6 +145,7 @@ jobs:
       - name: Upload mGBA dumps
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 7
           name: mgba-dump
           path: |
             out/mgba_dump
@@ -151,17 +154,20 @@ jobs:
       - name: Upload nearest4x
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 7
           name: nearest4x
           path: out/nearest4x
           if-no-files-found: warn
       - name: Upload xbrz
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 7
           name: xbrz
           path: out/xbrz
       - name: Upload ai
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 7
           name: ai
           path: out/ai
           if-no-files-found: warn
