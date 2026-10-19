@@ -1,0 +1,4794 @@
+{
+  "schema_version": 1,
+  "rom_sha256": "16018e876c3f2fe6592473abae6800816ede878f86b1716beb611f16862718c4",
+  "audio_index_sha256": "cfe6bc4469315f5509c74b954e69e17ecc7898a78f45b3492dc8bbbdccf380c8",
+  "audio_sequences_sha256": "d34611a9f5df6fa25d28173610e05e4ca3b2c0f4d5b83ee0ea1d56eb18b79927",
+  "contract": {
+    "selected_headers": [
+      "audio.header.0015BF4C",
+      "audio.header.0016D0F0"
+    ],
+    "main_calls_per_header": 64,
+    "original_initialization_store": 134684876,
+    "initialized_descriptor_hex": "010000000000000000000000",
+    "regions": [
+      {
+        "address": 35651584,
+        "bytes": 64
+      },
+      {
+        "address": 35717120,
+        "bytes": 1280
+      },
+      {
+        "address": 35782656,
+        "bytes": 1024
+      }
+    ],
+    "old_channel_chains_zero": true,
+    "channel_allocation_bypassed": true,
+    "full_engine_initialization_verified": false,
+    "audio_rendered": false,
+    "default_voice_audibility_verified": false,
+    "full_midi_conversion_verified": false,
+    "demo_changed": false
+  },
+  "headers": [
+    {
+      "header_id": "audio.header.0015BF4C",
+      "steps": [
+        {
+          "call": 0,
+          "snapshot_offset": 0,
+          "before_sha256": "f02a2307ef0bca99b99a2b106bdbbca0d80b1ae4239b255ee1c605f65477f78b",
+          "after_sha256": "cf827a32aa59d4ee586a0c631e10f757b63f9058e85dac151df0cc94fac01e51",
+          "player_status": 511,
+          "native_step_counter": 1,
+          "track_cursors": [
+            135640661,
+            135640944,
+            135641149,
+            135641390,
+            135641649,
+            135641863,
+            135642073,
+            135642303,
+            135642531
+          ]
+        },
+        {
+          "call": 1,
+          "snapshot_offset": 4736,
+          "before_sha256": "cf827a32aa59d4ee586a0c631e10f757b63f9058e85dac151df0cc94fac01e51",
+          "after_sha256": "91d920a862ff879ae956260f245fe018692219d7e581f340a2a0f25244607d34",
+          "player_status": 511,
+          "native_step_counter": 2,
+          "track_cursors": [
+            135640662,
+            135640945,
+            135641150,
+            135641391,
+            135641650,
+            135641864,
+            135642074,
+            135642304,
+            135642532
+          ]
+        },
+        {
+          "call": 2,
+          "snapshot_offset": 9472,
+          "before_sha256": "91d920a862ff879ae956260f245fe018692219d7e581f340a2a0f25244607d34",
+          "after_sha256": "c77fb486fc39322ac958e9aca04c469d68b0584e030e63f471357234ecb595ca",
+          "player_status": 511,
+          "native_step_counter": 4,
+          "track_cursors": [
+            135640662,
+            135640945,
+            135641150,
+            135641391,
+            135641650,
+            135641864,
+            135642074,
+            135642304,
+            135642532
+          ]
+        },
+        {
+          "call": 3,
+          "snapshot_offset": 14208,
+          "before_sha256": "c77fb486fc39322ac958e9aca04c469d68b0584e030e63f471357234ecb595ca",
+          "after_sha256": "d5f429d72a4574eac7935991780854f5211860d085eed430c1fbe16d9a6a8fde",
+          "player_status": 511,
+          "native_step_counter": 5,
+          "track_cursors": [
+            135640662,
+            135640945,
+            135641150,
+            135641391,
+            135641650,
+            135641864,
+            135642074,
+            135642304,
+            135642532
+          ]
+        },
+        {
+          "call": 4,
+          "snapshot_offset": 18944,
+          "before_sha256": "d5f429d72a4574eac7935991780854f5211860d085eed430c1fbe16d9a6a8fde",
+          "after_sha256": "2c65da822bf06f501233539b60e23198a67ecb49f6757cff36c1f6791f7965ba",
+          "player_status": 511,
+          "native_step_counter": 7,
+          "track_cursors": [
+            135640665,
+            135640949,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642533
+          ]
+        },
+        {
+          "call": 5,
+          "snapshot_offset": 23680,
+          "before_sha256": "2c65da822bf06f501233539b60e23198a67ecb49f6757cff36c1f6791f7965ba",
+          "after_sha256": "1ce2ff42b5798d20ba18a8b558140db3aad324034f9bfedd226a2aae7d233369",
+          "player_status": 511,
+          "native_step_counter": 8,
+          "track_cursors": [
+            135640665,
+            135640949,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642533
+          ]
+        },
+        {
+          "call": 6,
+          "snapshot_offset": 28416,
+          "before_sha256": "1ce2ff42b5798d20ba18a8b558140db3aad324034f9bfedd226a2aae7d233369",
+          "after_sha256": "30c4fd8d709e20554bb210417ecae745598ca70b1dd66df982fddd4e163dfe05",
+          "player_status": 511,
+          "native_step_counter": 8,
+          "track_cursors": [
+            135640665,
+            135640949,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642533
+          ]
+        },
+        {
+          "call": 7,
+          "snapshot_offset": 33152,
+          "before_sha256": "30c4fd8d709e20554bb210417ecae745598ca70b1dd66df982fddd4e163dfe05",
+          "after_sha256": "62fd26a9c8c8da60b52acfec78b68cd435e8e2ba5c9f7f5c7f99eb3e63fa1084",
+          "player_status": 511,
+          "native_step_counter": 9,
+          "track_cursors": [
+            135640665,
+            135640949,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642533
+          ]
+        },
+        {
+          "call": 8,
+          "snapshot_offset": 37888,
+          "before_sha256": "62fd26a9c8c8da60b52acfec78b68cd435e8e2ba5c9f7f5c7f99eb3e63fa1084",
+          "after_sha256": "a48dae5208e2b4b3f84eaae589f811741d62249f3cfdade90f332e87a0634ea2",
+          "player_status": 511,
+          "native_step_counter": 9,
+          "track_cursors": [
+            135640665,
+            135640949,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642533
+          ]
+        },
+        {
+          "call": 9,
+          "snapshot_offset": 42624,
+          "before_sha256": "a48dae5208e2b4b3f84eaae589f811741d62249f3cfdade90f332e87a0634ea2",
+          "after_sha256": "4f47e008d7ad1e5ed7fc1132cc2af5b1b4d54a568d1a94bf5aa3527b7109fb18",
+          "player_status": 511,
+          "native_step_counter": 10,
+          "track_cursors": [
+            135640665,
+            135640949,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642533
+          ]
+        },
+        {
+          "call": 10,
+          "snapshot_offset": 47360,
+          "before_sha256": "4f47e008d7ad1e5ed7fc1132cc2af5b1b4d54a568d1a94bf5aa3527b7109fb18",
+          "after_sha256": "31831860d6ecbb9b6358ff536d5d9fd9974df2172cb9dc8e185c13be540fcda9",
+          "player_status": 511,
+          "native_step_counter": 11,
+          "track_cursors": [
+            135640665,
+            135640949,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642533
+          ]
+        },
+        {
+          "call": 11,
+          "snapshot_offset": 52096,
+          "before_sha256": "31831860d6ecbb9b6358ff536d5d9fd9974df2172cb9dc8e185c13be540fcda9",
+          "after_sha256": "6059c907ac08933338a204508179de5b1d4b6c050f5f1eea2bf9f92dcc858bc6",
+          "player_status": 511,
+          "native_step_counter": 11,
+          "track_cursors": [
+            135640665,
+            135640949,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642533
+          ]
+        },
+        {
+          "call": 12,
+          "snapshot_offset": 56832,
+          "before_sha256": "6059c907ac08933338a204508179de5b1d4b6c050f5f1eea2bf9f92dcc858bc6",
+          "after_sha256": "c8cf925054b95463f861216a66788da38a31849cc4641b72523d8a1a309029af",
+          "player_status": 511,
+          "native_step_counter": 12,
+          "track_cursors": [
+            135640665,
+            135640949,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642533
+          ]
+        },
+        {
+          "call": 13,
+          "snapshot_offset": 61568,
+          "before_sha256": "c8cf925054b95463f861216a66788da38a31849cc4641b72523d8a1a309029af",
+          "after_sha256": "72e8a08c196437c2b34a6b6f42be04d71132177d12b2c21c77b6726e926324da",
+          "player_status": 511,
+          "native_step_counter": 12,
+          "track_cursors": [
+            135640665,
+            135640949,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642533
+          ]
+        },
+        {
+          "call": 14,
+          "snapshot_offset": 66304,
+          "before_sha256": "72e8a08c196437c2b34a6b6f42be04d71132177d12b2c21c77b6726e926324da",
+          "after_sha256": "db5ae3d9b1817d07c54f1f47801bd45dede62c5338f17b0db938e313077c0b0d",
+          "player_status": 511,
+          "native_step_counter": 13,
+          "track_cursors": [
+            135640665,
+            135640949,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642533
+          ]
+        },
+        {
+          "call": 15,
+          "snapshot_offset": 71040,
+          "before_sha256": "db5ae3d9b1817d07c54f1f47801bd45dede62c5338f17b0db938e313077c0b0d",
+          "after_sha256": "2bc5e70dabbacca4c0a35b7bcb62189b2b11dff3866ee21b0e29c6583f73121a",
+          "player_status": 511,
+          "native_step_counter": 14,
+          "track_cursors": [
+            135640665,
+            135640949,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642533
+          ]
+        },
+        {
+          "call": 16,
+          "snapshot_offset": 75776,
+          "before_sha256": "2bc5e70dabbacca4c0a35b7bcb62189b2b11dff3866ee21b0e29c6583f73121a",
+          "after_sha256": "5526f19f1050a618afd82a0d31ee13f09f11700f4c5488ab751f0967a6cf84b2",
+          "player_status": 511,
+          "native_step_counter": 14,
+          "track_cursors": [
+            135640665,
+            135640949,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642533
+          ]
+        },
+        {
+          "call": 17,
+          "snapshot_offset": 80512,
+          "before_sha256": "5526f19f1050a618afd82a0d31ee13f09f11700f4c5488ab751f0967a6cf84b2",
+          "after_sha256": "d4724c9daa185657a57563f81d305e4f34c484d2a56afafbe4a08b747bed94fc",
+          "player_status": 511,
+          "native_step_counter": 15,
+          "track_cursors": [
+            135640665,
+            135640949,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642533
+          ]
+        },
+        {
+          "call": 18,
+          "snapshot_offset": 85248,
+          "before_sha256": "d4724c9daa185657a57563f81d305e4f34c484d2a56afafbe4a08b747bed94fc",
+          "after_sha256": "718ac41f09ec3860366d1a3517eb499d9bb1fcb1cf9ee1c6845a3f45b4a8c03a",
+          "player_status": 511,
+          "native_step_counter": 15,
+          "track_cursors": [
+            135640665,
+            135640949,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642533
+          ]
+        },
+        {
+          "call": 19,
+          "snapshot_offset": 89984,
+          "before_sha256": "718ac41f09ec3860366d1a3517eb499d9bb1fcb1cf9ee1c6845a3f45b4a8c03a",
+          "after_sha256": "34ce06aa1ac955627ca40ee61645cb956f8082ff5a285eab58fd035fe6dba0f9",
+          "player_status": 511,
+          "native_step_counter": 16,
+          "track_cursors": [
+            135640665,
+            135640949,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642537
+          ]
+        },
+        {
+          "call": 20,
+          "snapshot_offset": 94720,
+          "before_sha256": "34ce06aa1ac955627ca40ee61645cb956f8082ff5a285eab58fd035fe6dba0f9",
+          "after_sha256": "cff713ef06ecefcce19f5c146abef7db271564b24ef5d482af013a826397a1c8",
+          "player_status": 511,
+          "native_step_counter": 17,
+          "track_cursors": [
+            135640665,
+            135640949,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642537
+          ]
+        },
+        {
+          "call": 21,
+          "snapshot_offset": 99456,
+          "before_sha256": "cff713ef06ecefcce19f5c146abef7db271564b24ef5d482af013a826397a1c8",
+          "after_sha256": "2b5f6a550829dc9332ce29308bccb4c0721958503910e12eb2b9cd54b42b6e44",
+          "player_status": 511,
+          "native_step_counter": 17,
+          "track_cursors": [
+            135640665,
+            135640949,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642537
+          ]
+        },
+        {
+          "call": 22,
+          "snapshot_offset": 104192,
+          "before_sha256": "2b5f6a550829dc9332ce29308bccb4c0721958503910e12eb2b9cd54b42b6e44",
+          "after_sha256": "e585e686e7582f1caf6febb62fa6c3f0d254afadfc0cb56b66db325e2e601a0a",
+          "player_status": 511,
+          "native_step_counter": 18,
+          "track_cursors": [
+            135640665,
+            135640949,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642537
+          ]
+        },
+        {
+          "call": 23,
+          "snapshot_offset": 108928,
+          "before_sha256": "e585e686e7582f1caf6febb62fa6c3f0d254afadfc0cb56b66db325e2e601a0a",
+          "after_sha256": "f8e1653a72433c83ea795bbf47fad0b722249fba95c767affac332e3b6b01913",
+          "player_status": 511,
+          "native_step_counter": 18,
+          "track_cursors": [
+            135640665,
+            135640949,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642537
+          ]
+        },
+        {
+          "call": 24,
+          "snapshot_offset": 113664,
+          "before_sha256": "f8e1653a72433c83ea795bbf47fad0b722249fba95c767affac332e3b6b01913",
+          "after_sha256": "816167ca1389b13c869e3b670a0bf7b1b23edb83eea16b5d5658317a6567cf9f",
+          "player_status": 511,
+          "native_step_counter": 19,
+          "track_cursors": [
+            135640665,
+            135640951,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642537
+          ]
+        },
+        {
+          "call": 25,
+          "snapshot_offset": 118400,
+          "before_sha256": "816167ca1389b13c869e3b670a0bf7b1b23edb83eea16b5d5658317a6567cf9f",
+          "after_sha256": "ec8baa934644a0ad531fad1922875eacdd1f7bf6fb2c058208c849d6f233950d",
+          "player_status": 511,
+          "native_step_counter": 20,
+          "track_cursors": [
+            135640665,
+            135640951,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642537
+          ]
+        },
+        {
+          "call": 26,
+          "snapshot_offset": 123136,
+          "before_sha256": "ec8baa934644a0ad531fad1922875eacdd1f7bf6fb2c058208c849d6f233950d",
+          "after_sha256": "f2503544a90ed12168b8ed206ce372b2e16eb43b17a89db9ef17434645498ab7",
+          "player_status": 511,
+          "native_step_counter": 20,
+          "track_cursors": [
+            135640665,
+            135640951,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642537
+          ]
+        },
+        {
+          "call": 27,
+          "snapshot_offset": 127872,
+          "before_sha256": "f2503544a90ed12168b8ed206ce372b2e16eb43b17a89db9ef17434645498ab7",
+          "after_sha256": "918d95f3fbe2a954dcc4dbd45da5e63bbc776df450589f06f50e9a2e255c75f4",
+          "player_status": 511,
+          "native_step_counter": 21,
+          "track_cursors": [
+            135640665,
+            135640951,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642537
+          ]
+        },
+        {
+          "call": 28,
+          "snapshot_offset": 132608,
+          "before_sha256": "918d95f3fbe2a954dcc4dbd45da5e63bbc776df450589f06f50e9a2e255c75f4",
+          "after_sha256": "20b4a5ece6f03767afdd15e91bdacbf2209205d3f8e2782240d49eab70cec405",
+          "player_status": 511,
+          "native_step_counter": 21,
+          "track_cursors": [
+            135640665,
+            135640951,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642537
+          ]
+        },
+        {
+          "call": 29,
+          "snapshot_offset": 137344,
+          "before_sha256": "20b4a5ece6f03767afdd15e91bdacbf2209205d3f8e2782240d49eab70cec405",
+          "after_sha256": "fba6afcee1d937e1ac6e7fdd2094f7b10f7279bb2780fc42b92a752ab61561fe",
+          "player_status": 511,
+          "native_step_counter": 22,
+          "track_cursors": [
+            135640665,
+            135640951,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642537
+          ]
+        },
+        {
+          "call": 30,
+          "snapshot_offset": 142080,
+          "before_sha256": "fba6afcee1d937e1ac6e7fdd2094f7b10f7279bb2780fc42b92a752ab61561fe",
+          "after_sha256": "b4fb1af14ec3d7086682cf61343074c2f27d3aa3ced949b149a89bb89528e471",
+          "player_status": 511,
+          "native_step_counter": 23,
+          "track_cursors": [
+            135640665,
+            135640951,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642537
+          ]
+        },
+        {
+          "call": 31,
+          "snapshot_offset": 146816,
+          "before_sha256": "b4fb1af14ec3d7086682cf61343074c2f27d3aa3ced949b149a89bb89528e471",
+          "after_sha256": "8e45125ad0deb6d9f95ff2c4e9fc856ef2be8b7bbe0866a3f96b758ef3c363c5",
+          "player_status": 511,
+          "native_step_counter": 23,
+          "track_cursors": [
+            135640665,
+            135640951,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642537
+          ]
+        },
+        {
+          "call": 32,
+          "snapshot_offset": 151552,
+          "before_sha256": "8e45125ad0deb6d9f95ff2c4e9fc856ef2be8b7bbe0866a3f96b758ef3c363c5",
+          "after_sha256": "ac6512b0d021829fd4bedc3b51bbe8bc82cc47dc351bb654f9e1e362536062f8",
+          "player_status": 511,
+          "native_step_counter": 24,
+          "track_cursors": [
+            135640665,
+            135640951,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642540
+          ]
+        },
+        {
+          "call": 33,
+          "snapshot_offset": 156288,
+          "before_sha256": "ac6512b0d021829fd4bedc3b51bbe8bc82cc47dc351bb654f9e1e362536062f8",
+          "after_sha256": "f972b8c8fbdd0afd30e72dfe53dad7a2eca9047e0316ebef1aeba99d213ee6bc",
+          "player_status": 511,
+          "native_step_counter": 24,
+          "track_cursors": [
+            135640665,
+            135640951,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642540
+          ]
+        },
+        {
+          "call": 34,
+          "snapshot_offset": 161024,
+          "before_sha256": "f972b8c8fbdd0afd30e72dfe53dad7a2eca9047e0316ebef1aeba99d213ee6bc",
+          "after_sha256": "efa7545db8f5be6baa279f41006f614ae1313f02f46aa0d62d2e3b915b03e350",
+          "player_status": 511,
+          "native_step_counter": 25,
+          "track_cursors": [
+            135640665,
+            135640951,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642540
+          ]
+        },
+        {
+          "call": 35,
+          "snapshot_offset": 165760,
+          "before_sha256": "efa7545db8f5be6baa279f41006f614ae1313f02f46aa0d62d2e3b915b03e350",
+          "after_sha256": "e3d0e72e3c57afedf222354d856852c122a7a95af7e37a3f7af3cfa7f63d15e4",
+          "player_status": 511,
+          "native_step_counter": 26,
+          "track_cursors": [
+            135640665,
+            135640951,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642540
+          ]
+        },
+        {
+          "call": 36,
+          "snapshot_offset": 170496,
+          "before_sha256": "e3d0e72e3c57afedf222354d856852c122a7a95af7e37a3f7af3cfa7f63d15e4",
+          "after_sha256": "4e1388d6407b56c73f185e480c6cb346a5e78e310f3ea3b7c48cecccc555bc0b",
+          "player_status": 511,
+          "native_step_counter": 26,
+          "track_cursors": [
+            135640665,
+            135640951,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642540
+          ]
+        },
+        {
+          "call": 37,
+          "snapshot_offset": 175232,
+          "before_sha256": "4e1388d6407b56c73f185e480c6cb346a5e78e310f3ea3b7c48cecccc555bc0b",
+          "after_sha256": "566e07c3abe9dd60826e9894c50ada50ec1610cf5ab1cca75874f1db23bfc7cd",
+          "player_status": 511,
+          "native_step_counter": 27,
+          "track_cursors": [
+            135640665,
+            135640951,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642540
+          ]
+        },
+        {
+          "call": 38,
+          "snapshot_offset": 179968,
+          "before_sha256": "566e07c3abe9dd60826e9894c50ada50ec1610cf5ab1cca75874f1db23bfc7cd",
+          "after_sha256": "60704bc5453b3076583981e6f4784af2b5dc2de4a6ef8978c6e38915dbf6feec",
+          "player_status": 511,
+          "native_step_counter": 27,
+          "track_cursors": [
+            135640665,
+            135640951,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642540
+          ]
+        },
+        {
+          "call": 39,
+          "snapshot_offset": 184704,
+          "before_sha256": "60704bc5453b3076583981e6f4784af2b5dc2de4a6ef8978c6e38915dbf6feec",
+          "after_sha256": "d69a7ef80d3ce05900316b8b9b14154c9b1227e6a2258ec7b3215af18397d4ca",
+          "player_status": 511,
+          "native_step_counter": 28,
+          "track_cursors": [
+            135640665,
+            135640951,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642543
+          ]
+        },
+        {
+          "call": 40,
+          "snapshot_offset": 189440,
+          "before_sha256": "d69a7ef80d3ce05900316b8b9b14154c9b1227e6a2258ec7b3215af18397d4ca",
+          "after_sha256": "7e725a8a104597afb604483f2718ac0393ccb32a833241203e6f4b05d1899f35",
+          "player_status": 511,
+          "native_step_counter": 29,
+          "track_cursors": [
+            135640665,
+            135640951,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642543
+          ]
+        },
+        {
+          "call": 41,
+          "snapshot_offset": 194176,
+          "before_sha256": "7e725a8a104597afb604483f2718ac0393ccb32a833241203e6f4b05d1899f35",
+          "after_sha256": "6887030c546c0ced270905d867884f4ee9f7910d02e95062e8243e0da613288a",
+          "player_status": 511,
+          "native_step_counter": 29,
+          "track_cursors": [
+            135640665,
+            135640951,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642543
+          ]
+        },
+        {
+          "call": 42,
+          "snapshot_offset": 198912,
+          "before_sha256": "6887030c546c0ced270905d867884f4ee9f7910d02e95062e8243e0da613288a",
+          "after_sha256": "927d8d9780c42819b432d7c0ab11b46f9ad603a15ecfef0779d4c45c41995c16",
+          "player_status": 511,
+          "native_step_counter": 30,
+          "track_cursors": [
+            135640665,
+            135640951,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642543
+          ]
+        },
+        {
+          "call": 43,
+          "snapshot_offset": 203648,
+          "before_sha256": "927d8d9780c42819b432d7c0ab11b46f9ad603a15ecfef0779d4c45c41995c16",
+          "after_sha256": "03a959e3a5b975f83bc0228669e815fcb96dd68a3822e3a9293cd5c0de0f2a55",
+          "player_status": 511,
+          "native_step_counter": 30,
+          "track_cursors": [
+            135640665,
+            135640951,
+            135641151,
+            135641392,
+            135641651,
+            135641865,
+            135642075,
+            135642305,
+            135642543
+          ]
+        },
+        {
+          "call": 44,
+          "snapshot_offset": 208384,
+          "before_sha256": "03a959e3a5b975f83bc0228669e815fcb96dd68a3822e3a9293cd5c0de0f2a55",
+          "after_sha256": "22a2d786f10d13fc35fd2ee40b5e552888e1240a523e99cb921c39cf2b22a72c",
+          "player_status": 511,
+          "native_step_counter": 31,
+          "track_cursors": [
+            135640666,
+            135640955,
+            135641152,
+            135641393,
+            135641652,
+            135641866,
+            135642079,
+            135642309,
+            135642544
+          ]
+        },
+        {
+          "call": 45,
+          "snapshot_offset": 213120,
+          "before_sha256": "22a2d786f10d13fc35fd2ee40b5e552888e1240a523e99cb921c39cf2b22a72c",
+          "after_sha256": "db67f0b09ab7d7c4fe2018494e887c406453ecc4ba9e5862da69717cac00b80a",
+          "player_status": 511,
+          "native_step_counter": 32,
+          "track_cursors": [
+            135640666,
+            135640955,
+            135641152,
+            135641393,
+            135641652,
+            135641866,
+            135642079,
+            135642309,
+            135642544
+          ]
+        },
+        {
+          "call": 46,
+          "snapshot_offset": 217856,
+          "before_sha256": "db67f0b09ab7d7c4fe2018494e887c406453ecc4ba9e5862da69717cac00b80a",
+          "after_sha256": "c49736d5e782e9259fa4522e85d6237c212bcb4b23801862263fb94841905670",
+          "player_status": 511,
+          "native_step_counter": 32,
+          "track_cursors": [
+            135640666,
+            135640955,
+            135641152,
+            135641393,
+            135641652,
+            135641866,
+            135642079,
+            135642309,
+            135642544
+          ]
+        },
+        {
+          "call": 47,
+          "snapshot_offset": 222592,
+          "before_sha256": "c49736d5e782e9259fa4522e85d6237c212bcb4b23801862263fb94841905670",
+          "after_sha256": "af695f9a091ac5ed7210dfe1ed30a2e65c77995f43c32a5fed712cb28952b0b2",
+          "player_status": 511,
+          "native_step_counter": 33,
+          "track_cursors": [
+            135640666,
+            135640955,
+            135641152,
+            135641393,
+            135641652,
+            135641866,
+            135642079,
+            135642309,
+            135642544
+          ]
+        },
+        {
+          "call": 48,
+          "snapshot_offset": 227328,
+          "before_sha256": "af695f9a091ac5ed7210dfe1ed30a2e65c77995f43c32a5fed712cb28952b0b2",
+          "after_sha256": "8f3c5b0d5b366efaee828521002641df3d895f689bd964b3031c0e0b759e28b4",
+          "player_status": 511,
+          "native_step_counter": 33,
+          "track_cursors": [
+            135640666,
+            135640955,
+            135641152,
+            135641393,
+            135641652,
+            135641866,
+            135642079,
+            135642309,
+            135642544
+          ]
+        },
+        {
+          "call": 49,
+          "snapshot_offset": 232064,
+          "before_sha256": "8f3c5b0d5b366efaee828521002641df3d895f689bd964b3031c0e0b759e28b4",
+          "after_sha256": "91b437519c5ebb4b347a4217a08118952dcda909d23a929c94dae8aa72a63ca6",
+          "player_status": 511,
+          "native_step_counter": 34,
+          "track_cursors": [
+            135640666,
+            135640955,
+            135641152,
+            135641393,
+            135641652,
+            135641866,
+            135642079,
+            135642309,
+            135642544
+          ]
+        },
+        {
+          "call": 50,
+          "snapshot_offset": 236800,
+          "before_sha256": "91b437519c5ebb4b347a4217a08118952dcda909d23a929c94dae8aa72a63ca6",
+          "after_sha256": "9f173849071fd4f6acdec4e1a56606d87b4d66fddbd4f696b91c565514b85872",
+          "player_status": 511,
+          "native_step_counter": 35,
+          "track_cursors": [
+            135640666,
+            135640955,
+            135641152,
+            135641393,
+            135641652,
+            135641866,
+            135642079,
+            135642309,
+            135642544
+          ]
+        },
+        {
+          "call": 51,
+          "snapshot_offset": 241536,
+          "before_sha256": "9f173849071fd4f6acdec4e1a56606d87b4d66fddbd4f696b91c565514b85872",
+          "after_sha256": "cd78504ed04c0cf1f64d30edb478c03288f0c0664f6898ce532d2abd348c0662",
+          "player_status": 511,
+          "native_step_counter": 35,
+          "track_cursors": [
+            135640666,
+            135640955,
+            135641152,
+            135641393,
+            135641652,
+            135641866,
+            135642079,
+            135642309,
+            135642544
+          ]
+        },
+        {
+          "call": 52,
+          "snapshot_offset": 246272,
+          "before_sha256": "cd78504ed04c0cf1f64d30edb478c03288f0c0664f6898ce532d2abd348c0662",
+          "after_sha256": "9b72d7d65f0277dae18e9574508ea9748028a79cdc4bc10dd98401d08daa6f03",
+          "player_status": 511,
+          "native_step_counter": 36,
+          "track_cursors": [
+            135640666,
+            135640955,
+            135641152,
+            135641393,
+            135641652,
+            135641866,
+            135642079,
+            135642309,
+            135642544
+          ]
+        },
+        {
+          "call": 53,
+          "snapshot_offset": 251008,
+          "before_sha256": "9b72d7d65f0277dae18e9574508ea9748028a79cdc4bc10dd98401d08daa6f03",
+          "after_sha256": "1dc31377c5e7470ebd2be9b6150801866397473b2821db0ed044b6d1e96b1056",
+          "player_status": 511,
+          "native_step_counter": 36,
+          "track_cursors": [
+            135640666,
+            135640955,
+            135641152,
+            135641393,
+            135641652,
+            135641866,
+            135642079,
+            135642309,
+            135642544
+          ]
+        },
+        {
+          "call": 54,
+          "snapshot_offset": 255744,
+          "before_sha256": "1dc31377c5e7470ebd2be9b6150801866397473b2821db0ed044b6d1e96b1056",
+          "after_sha256": "06aa517b68bd861a4bdb07c4132f59a85923ddf67f3db3f4dd9631aa7758ce2a",
+          "player_status": 511,
+          "native_step_counter": 37,
+          "track_cursors": [
+            135640666,
+            135640955,
+            135641152,
+            135641393,
+            135641652,
+            135641866,
+            135642079,
+            135642309,
+            135642544
+          ]
+        },
+        {
+          "call": 55,
+          "snapshot_offset": 260480,
+          "before_sha256": "06aa517b68bd861a4bdb07c4132f59a85923ddf67f3db3f4dd9631aa7758ce2a",
+          "after_sha256": "046565e0a8022307bea71f74fb55d348d81974567678c7492a71f623dc1c094a",
+          "player_status": 511,
+          "native_step_counter": 38,
+          "track_cursors": [
+            135640666,
+            135640955,
+            135641152,
+            135641393,
+            135641652,
+            135641866,
+            135642079,
+            135642309,
+            135642544
+          ]
+        },
+        {
+          "call": 56,
+          "snapshot_offset": 265216,
+          "before_sha256": "046565e0a8022307bea71f74fb55d348d81974567678c7492a71f623dc1c094a",
+          "after_sha256": "fa6c0aaf7ed0849e378bb26a3054fcd138ed2e59a301a450ef10c92606486043",
+          "player_status": 511,
+          "native_step_counter": 38,
+          "track_cursors": [
+            135640666,
+            135640955,
+            135641152,
+            135641393,
+            135641652,
+            135641866,
+            135642079,
+            135642309,
+            135642544
+          ]
+        },
+        {
+          "call": 57,
+          "snapshot_offset": 269952,
+          "before_sha256": "fa6c0aaf7ed0849e378bb26a3054fcd138ed2e59a301a450ef10c92606486043",
+          "after_sha256": "8f87b4f9be159632f520e9ef1ab84cf3d47690d4fa50dba76052b61a50da5a84",
+          "player_status": 511,
+          "native_step_counter": 39,
+          "track_cursors": [
+            135640666,
+            135640955,
+            135641152,
+            135641393,
+            135641652,
+            135641866,
+            135642079,
+            135642309,
+            135642544
+          ]
+        },
+        {
+          "call": 58,
+          "snapshot_offset": 274688,
+          "before_sha256": "8f87b4f9be159632f520e9ef1ab84cf3d47690d4fa50dba76052b61a50da5a84",
+          "after_sha256": "521d96979973086b917c9b7a961615e47939d441d1aeefcb8f4ccc38023d2d6d",
+          "player_status": 511,
+          "native_step_counter": 39,
+          "track_cursors": [
+            135640666,
+            135640955,
+            135641152,
+            135641393,
+            135641652,
+            135641866,
+            135642079,
+            135642309,
+            135642544
+          ]
+        },
+        {
+          "call": 59,
+          "snapshot_offset": 279424,
+          "before_sha256": "521d96979973086b917c9b7a961615e47939d441d1aeefcb8f4ccc38023d2d6d",
+          "after_sha256": "18865d8528556c268d3660c84940607f0ecfc5b47dfee5b28d5c9b7e1d5bc2be",
+          "player_status": 511,
+          "native_step_counter": 40,
+          "track_cursors": [
+            135640666,
+            135640955,
+            135641152,
+            135641393,
+            135641652,
+            135641866,
+            135642079,
+            135642309,
+            135642548
+          ]
+        },
+        {
+          "call": 60,
+          "snapshot_offset": 284160,
+          "before_sha256": "18865d8528556c268d3660c84940607f0ecfc5b47dfee5b28d5c9b7e1d5bc2be",
+          "after_sha256": "66bde5c096cd2044fe296bd68f31a6bc79f0b657de4c6748d5de51bc062e0a8c",
+          "player_status": 511,
+          "native_step_counter": 41,
+          "track_cursors": [
+            135640666,
+            135640955,
+            135641152,
+            135641393,
+            135641652,
+            135641866,
+            135642079,
+            135642309,
+            135642548
+          ]
+        },
+        {
+          "call": 61,
+          "snapshot_offset": 288896,
+          "before_sha256": "66bde5c096cd2044fe296bd68f31a6bc79f0b657de4c6748d5de51bc062e0a8c",
+          "after_sha256": "f46b280d2db615480677fa8180436ef08c1bb41af48bb0c33fc39ab0bc9c3c42",
+          "player_status": 511,
+          "native_step_counter": 41,
+          "track_cursors": [
+            135640666,
+            135640955,
+            135641152,
+            135641393,
+            135641652,
+            135641866,
+            135642079,
+            135642309,
+            135642548
+          ]
+        },
+        {
+          "call": 62,
+          "snapshot_offset": 293632,
+          "before_sha256": "f46b280d2db615480677fa8180436ef08c1bb41af48bb0c33fc39ab0bc9c3c42",
+          "after_sha256": "e6be0336b16a4f284c0f99510099faa844d14da02340b3dc372bd923592730d5",
+          "player_status": 511,
+          "native_step_counter": 42,
+          "track_cursors": [
+            135640666,
+            135640955,
+            135641152,
+            135641393,
+            135641652,
+            135641866,
+            135642079,
+            135642309,
+            135642548
+          ]
+        },
+        {
+          "call": 63,
+          "snapshot_offset": 298368,
+          "before_sha256": "e6be0336b16a4f284c0f99510099faa844d14da02340b3dc372bd923592730d5",
+          "after_sha256": "da4f15350e6ca1a62de76c60ccc08247dfb0ff1de5f818e4d8da676d38cbef4f",
+          "player_status": 511,
+          "native_step_counter": 42,
+          "track_cursors": [
+            135640666,
+            135640955,
+            135641152,
+            135641393,
+            135641652,
+            135641866,
+            135642079,
+            135642309,
+            135642548
+          ]
+        }
+      ],
+      "commands": [
+        {
+          "main_call": 0,
+          "source_pointer": 135640648,
+          "raw_byte": 188,
+          "prior_running_status": 0,
+          "track": 0,
+          "effective_opcode": 188,
+          "cursor_at_dispatch": 135640649
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135640650,
+          "raw_byte": 187,
+          "prior_running_status": 0,
+          "track": 0,
+          "effective_opcode": 187,
+          "cursor_at_dispatch": 135640651
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135640652,
+          "raw_byte": 189,
+          "prior_running_status": 0,
+          "track": 0,
+          "effective_opcode": 189,
+          "cursor_at_dispatch": 135640653
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135640654,
+          "raw_byte": 190,
+          "prior_running_status": 189,
+          "track": 0,
+          "effective_opcode": 190,
+          "cursor_at_dispatch": 135640655
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135640656,
+          "raw_byte": 191,
+          "prior_running_status": 190,
+          "track": 0,
+          "effective_opcode": 191,
+          "cursor_at_dispatch": 135640657
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135640658,
+          "raw_byte": 192,
+          "prior_running_status": 191,
+          "track": 0,
+          "effective_opcode": 192,
+          "cursor_at_dispatch": 135640659
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135640660,
+          "raw_byte": 129,
+          "prior_running_status": 192,
+          "track": 0,
+          "effective_opcode": 129,
+          "cursor_at_dispatch": 135640661
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135640933,
+          "raw_byte": 188,
+          "prior_running_status": 0,
+          "track": 1,
+          "effective_opcode": 188,
+          "cursor_at_dispatch": 135640934
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135640935,
+          "raw_byte": 189,
+          "prior_running_status": 0,
+          "track": 1,
+          "effective_opcode": 189,
+          "cursor_at_dispatch": 135640936
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135640937,
+          "raw_byte": 190,
+          "prior_running_status": 189,
+          "track": 1,
+          "effective_opcode": 190,
+          "cursor_at_dispatch": 135640938
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135640939,
+          "raw_byte": 191,
+          "prior_running_status": 190,
+          "track": 1,
+          "effective_opcode": 191,
+          "cursor_at_dispatch": 135640940
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135640941,
+          "raw_byte": 192,
+          "prior_running_status": 191,
+          "track": 1,
+          "effective_opcode": 192,
+          "cursor_at_dispatch": 135640942
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135640943,
+          "raw_byte": 129,
+          "prior_running_status": 192,
+          "track": 1,
+          "effective_opcode": 129,
+          "cursor_at_dispatch": 135640944
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135641138,
+          "raw_byte": 188,
+          "prior_running_status": 0,
+          "track": 2,
+          "effective_opcode": 188,
+          "cursor_at_dispatch": 135641139
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135641140,
+          "raw_byte": 189,
+          "prior_running_status": 0,
+          "track": 2,
+          "effective_opcode": 189,
+          "cursor_at_dispatch": 135641141
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135641142,
+          "raw_byte": 190,
+          "prior_running_status": 189,
+          "track": 2,
+          "effective_opcode": 190,
+          "cursor_at_dispatch": 135641143
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135641144,
+          "raw_byte": 191,
+          "prior_running_status": 190,
+          "track": 2,
+          "effective_opcode": 191,
+          "cursor_at_dispatch": 135641145
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135641146,
+          "raw_byte": 192,
+          "prior_running_status": 191,
+          "track": 2,
+          "effective_opcode": 192,
+          "cursor_at_dispatch": 135641147
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135641148,
+          "raw_byte": 129,
+          "prior_running_status": 192,
+          "track": 2,
+          "effective_opcode": 129,
+          "cursor_at_dispatch": 135641149
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135641379,
+          "raw_byte": 188,
+          "prior_running_status": 0,
+          "track": 3,
+          "effective_opcode": 188,
+          "cursor_at_dispatch": 135641380
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135641381,
+          "raw_byte": 189,
+          "prior_running_status": 0,
+          "track": 3,
+          "effective_opcode": 189,
+          "cursor_at_dispatch": 135641382
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135641383,
+          "raw_byte": 190,
+          "prior_running_status": 189,
+          "track": 3,
+          "effective_opcode": 190,
+          "cursor_at_dispatch": 135641384
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135641385,
+          "raw_byte": 191,
+          "prior_running_status": 190,
+          "track": 3,
+          "effective_opcode": 191,
+          "cursor_at_dispatch": 135641386
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135641387,
+          "raw_byte": 192,
+          "prior_running_status": 191,
+          "track": 3,
+          "effective_opcode": 192,
+          "cursor_at_dispatch": 135641388
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135641389,
+          "raw_byte": 129,
+          "prior_running_status": 192,
+          "track": 3,
+          "effective_opcode": 129,
+          "cursor_at_dispatch": 135641390
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135641638,
+          "raw_byte": 188,
+          "prior_running_status": 0,
+          "track": 4,
+          "effective_opcode": 188,
+          "cursor_at_dispatch": 135641639
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135641640,
+          "raw_byte": 189,
+          "prior_running_status": 0,
+          "track": 4,
+          "effective_opcode": 189,
+          "cursor_at_dispatch": 135641641
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135641642,
+          "raw_byte": 190,
+          "prior_running_status": 189,
+          "track": 4,
+          "effective_opcode": 190,
+          "cursor_at_dispatch": 135641643
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135641644,
+          "raw_byte": 191,
+          "prior_running_status": 190,
+          "track": 4,
+          "effective_opcode": 191,
+          "cursor_at_dispatch": 135641645
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135641646,
+          "raw_byte": 192,
+          "prior_running_status": 191,
+          "track": 4,
+          "effective_opcode": 192,
+          "cursor_at_dispatch": 135641647
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135641648,
+          "raw_byte": 129,
+          "prior_running_status": 192,
+          "track": 4,
+          "effective_opcode": 129,
+          "cursor_at_dispatch": 135641649
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135641852,
+          "raw_byte": 188,
+          "prior_running_status": 0,
+          "track": 5,
+          "effective_opcode": 188,
+          "cursor_at_dispatch": 135641853
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135641854,
+          "raw_byte": 189,
+          "prior_running_status": 0,
+          "track": 5,
+          "effective_opcode": 189,
+          "cursor_at_dispatch": 135641855
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135641856,
+          "raw_byte": 190,
+          "prior_running_status": 189,
+          "track": 5,
+          "effective_opcode": 190,
+          "cursor_at_dispatch": 135641857
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135641858,
+          "raw_byte": 191,
+          "prior_running_status": 190,
+          "track": 5,
+          "effective_opcode": 191,
+          "cursor_at_dispatch": 135641859
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135641860,
+          "raw_byte": 192,
+          "prior_running_status": 191,
+          "track": 5,
+          "effective_opcode": 192,
+          "cursor_at_dispatch": 135641861
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135641862,
+          "raw_byte": 129,
+          "prior_running_status": 192,
+          "track": 5,
+          "effective_opcode": 129,
+          "cursor_at_dispatch": 135641863
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135642062,
+          "raw_byte": 188,
+          "prior_running_status": 0,
+          "track": 6,
+          "effective_opcode": 188,
+          "cursor_at_dispatch": 135642063
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135642064,
+          "raw_byte": 189,
+          "prior_running_status": 0,
+          "track": 6,
+          "effective_opcode": 189,
+          "cursor_at_dispatch": 135642065
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135642066,
+          "raw_byte": 190,
+          "prior_running_status": 189,
+          "track": 6,
+          "effective_opcode": 190,
+          "cursor_at_dispatch": 135642067
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135642068,
+          "raw_byte": 191,
+          "prior_running_status": 190,
+          "track": 6,
+          "effective_opcode": 191,
+          "cursor_at_dispatch": 135642069
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135642070,
+          "raw_byte": 192,
+          "prior_running_status": 191,
+          "track": 6,
+          "effective_opcode": 192,
+          "cursor_at_dispatch": 135642071
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135642072,
+          "raw_byte": 129,
+          "prior_running_status": 192,
+          "track": 6,
+          "effective_opcode": 129,
+          "cursor_at_dispatch": 135642073
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135642292,
+          "raw_byte": 188,
+          "prior_running_status": 0,
+          "track": 7,
+          "effective_opcode": 188,
+          "cursor_at_dispatch": 135642293
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135642294,
+          "raw_byte": 189,
+          "prior_running_status": 0,
+          "track": 7,
+          "effective_opcode": 189,
+          "cursor_at_dispatch": 135642295
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135642296,
+          "raw_byte": 190,
+          "prior_running_status": 189,
+          "track": 7,
+          "effective_opcode": 190,
+          "cursor_at_dispatch": 135642297
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135642298,
+          "raw_byte": 191,
+          "prior_running_status": 190,
+          "track": 7,
+          "effective_opcode": 191,
+          "cursor_at_dispatch": 135642299
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135642300,
+          "raw_byte": 192,
+          "prior_running_status": 191,
+          "track": 7,
+          "effective_opcode": 192,
+          "cursor_at_dispatch": 135642301
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135642302,
+          "raw_byte": 129,
+          "prior_running_status": 192,
+          "track": 7,
+          "effective_opcode": 129,
+          "cursor_at_dispatch": 135642303
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135642522,
+          "raw_byte": 188,
+          "prior_running_status": 0,
+          "track": 8,
+          "effective_opcode": 188,
+          "cursor_at_dispatch": 135642523
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135642524,
+          "raw_byte": 190,
+          "prior_running_status": 0,
+          "track": 8,
+          "effective_opcode": 190,
+          "cursor_at_dispatch": 135642525
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135642526,
+          "raw_byte": 191,
+          "prior_running_status": 190,
+          "track": 8,
+          "effective_opcode": 191,
+          "cursor_at_dispatch": 135642527
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135642528,
+          "raw_byte": 192,
+          "prior_running_status": 191,
+          "track": 8,
+          "effective_opcode": 192,
+          "cursor_at_dispatch": 135642529
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135642530,
+          "raw_byte": 129,
+          "prior_running_status": 192,
+          "track": 8,
+          "effective_opcode": 129,
+          "cursor_at_dispatch": 135642531
+        },
+        {
+          "main_call": 1,
+          "source_pointer": 135640661,
+          "raw_byte": 133,
+          "prior_running_status": 192,
+          "track": 0,
+          "effective_opcode": 133,
+          "cursor_at_dispatch": 135640662
+        },
+        {
+          "main_call": 1,
+          "source_pointer": 135640944,
+          "raw_byte": 133,
+          "prior_running_status": 192,
+          "track": 1,
+          "effective_opcode": 133,
+          "cursor_at_dispatch": 135640945
+        },
+        {
+          "main_call": 1,
+          "source_pointer": 135641149,
+          "raw_byte": 133,
+          "prior_running_status": 192,
+          "track": 2,
+          "effective_opcode": 133,
+          "cursor_at_dispatch": 135641150
+        },
+        {
+          "main_call": 1,
+          "source_pointer": 135641390,
+          "raw_byte": 133,
+          "prior_running_status": 192,
+          "track": 3,
+          "effective_opcode": 133,
+          "cursor_at_dispatch": 135641391
+        },
+        {
+          "main_call": 1,
+          "source_pointer": 135641649,
+          "raw_byte": 133,
+          "prior_running_status": 192,
+          "track": 4,
+          "effective_opcode": 133,
+          "cursor_at_dispatch": 135641650
+        },
+        {
+          "main_call": 1,
+          "source_pointer": 135641863,
+          "raw_byte": 133,
+          "prior_running_status": 192,
+          "track": 5,
+          "effective_opcode": 133,
+          "cursor_at_dispatch": 135641864
+        },
+        {
+          "main_call": 1,
+          "source_pointer": 135642073,
+          "raw_byte": 133,
+          "prior_running_status": 192,
+          "track": 6,
+          "effective_opcode": 133,
+          "cursor_at_dispatch": 135642074
+        },
+        {
+          "main_call": 1,
+          "source_pointer": 135642303,
+          "raw_byte": 133,
+          "prior_running_status": 192,
+          "track": 7,
+          "effective_opcode": 133,
+          "cursor_at_dispatch": 135642304
+        },
+        {
+          "main_call": 1,
+          "source_pointer": 135642531,
+          "raw_byte": 133,
+          "prior_running_status": 192,
+          "track": 8,
+          "effective_opcode": 133,
+          "cursor_at_dispatch": 135642532
+        },
+        {
+          "main_call": 4,
+          "source_pointer": 135640662,
+          "raw_byte": 187,
+          "prior_running_status": 192,
+          "track": 0,
+          "effective_opcode": 187,
+          "cursor_at_dispatch": 135640663
+        },
+        {
+          "main_call": 4,
+          "source_pointer": 135640664,
+          "raw_byte": 152,
+          "prior_running_status": 192,
+          "track": 0,
+          "effective_opcode": 152,
+          "cursor_at_dispatch": 135640665
+        },
+        {
+          "main_call": 4,
+          "source_pointer": 135640945,
+          "raw_byte": 218,
+          "prior_running_status": 192,
+          "track": 1,
+          "effective_opcode": 218,
+          "cursor_at_dispatch": 135640946
+        },
+        {
+          "main_call": 4,
+          "source_pointer": 135640948,
+          "raw_byte": 140,
+          "prior_running_status": 218,
+          "track": 1,
+          "effective_opcode": 140,
+          "cursor_at_dispatch": 135640949
+        },
+        {
+          "main_call": 4,
+          "source_pointer": 135641150,
+          "raw_byte": 152,
+          "prior_running_status": 192,
+          "track": 2,
+          "effective_opcode": 152,
+          "cursor_at_dispatch": 135641151
+        },
+        {
+          "main_call": 4,
+          "source_pointer": 135641391,
+          "raw_byte": 152,
+          "prior_running_status": 192,
+          "track": 3,
+          "effective_opcode": 152,
+          "cursor_at_dispatch": 135641392
+        },
+        {
+          "main_call": 4,
+          "source_pointer": 135641650,
+          "raw_byte": 152,
+          "prior_running_status": 192,
+          "track": 4,
+          "effective_opcode": 152,
+          "cursor_at_dispatch": 135641651
+        },
+        {
+          "main_call": 4,
+          "source_pointer": 135641864,
+          "raw_byte": 152,
+          "prior_running_status": 192,
+          "track": 5,
+          "effective_opcode": 152,
+          "cursor_at_dispatch": 135641865
+        },
+        {
+          "main_call": 4,
+          "source_pointer": 135642074,
+          "raw_byte": 152,
+          "prior_running_status": 192,
+          "track": 6,
+          "effective_opcode": 152,
+          "cursor_at_dispatch": 135642075
+        },
+        {
+          "main_call": 4,
+          "source_pointer": 135642304,
+          "raw_byte": 152,
+          "prior_running_status": 192,
+          "track": 7,
+          "effective_opcode": 152,
+          "cursor_at_dispatch": 135642305
+        },
+        {
+          "main_call": 4,
+          "source_pointer": 135642532,
+          "raw_byte": 137,
+          "prior_running_status": 192,
+          "track": 8,
+          "effective_opcode": 137,
+          "cursor_at_dispatch": 135642533
+        },
+        {
+          "main_call": 19,
+          "source_pointer": 135642533,
+          "raw_byte": 218,
+          "prior_running_status": 192,
+          "track": 8,
+          "effective_opcode": 218,
+          "cursor_at_dispatch": 135642534
+        },
+        {
+          "main_call": 19,
+          "source_pointer": 135642536,
+          "raw_byte": 136,
+          "prior_running_status": 218,
+          "track": 8,
+          "effective_opcode": 136,
+          "cursor_at_dispatch": 135642537
+        },
+        {
+          "main_call": 24,
+          "source_pointer": 135640949,
+          "raw_byte": 89,
+          "prior_running_status": 218,
+          "track": 1,
+          "effective_opcode": 218,
+          "cursor_at_dispatch": 135640949
+        },
+        {
+          "main_call": 24,
+          "source_pointer": 135640950,
+          "raw_byte": 140,
+          "prior_running_status": 218,
+          "track": 1,
+          "effective_opcode": 140,
+          "cursor_at_dispatch": 135640951
+        },
+        {
+          "main_call": 32,
+          "source_pointer": 135642537,
+          "raw_byte": 189,
+          "prior_running_status": 218,
+          "track": 8,
+          "effective_opcode": 189,
+          "cursor_at_dispatch": 135642538
+        },
+        {
+          "main_call": 32,
+          "source_pointer": 135642539,
+          "raw_byte": 132,
+          "prior_running_status": 189,
+          "track": 8,
+          "effective_opcode": 132,
+          "cursor_at_dispatch": 135642540
+        },
+        {
+          "main_call": 39,
+          "source_pointer": 135642540,
+          "raw_byte": 209,
+          "prior_running_status": 189,
+          "track": 8,
+          "effective_opcode": 209,
+          "cursor_at_dispatch": 135642541
+        },
+        {
+          "main_call": 39,
+          "source_pointer": 135642542,
+          "raw_byte": 131,
+          "prior_running_status": 209,
+          "track": 8,
+          "effective_opcode": 131,
+          "cursor_at_dispatch": 135642543
+        },
+        {
+          "main_call": 44,
+          "source_pointer": 135640665,
+          "raw_byte": 168,
+          "prior_running_status": 192,
+          "track": 0,
+          "effective_opcode": 168,
+          "cursor_at_dispatch": 135640666
+        },
+        {
+          "main_call": 44,
+          "source_pointer": 135640951,
+          "raw_byte": 218,
+          "prior_running_status": 218,
+          "track": 1,
+          "effective_opcode": 218,
+          "cursor_at_dispatch": 135640952
+        },
+        {
+          "main_call": 44,
+          "source_pointer": 135640954,
+          "raw_byte": 140,
+          "prior_running_status": 218,
+          "track": 1,
+          "effective_opcode": 140,
+          "cursor_at_dispatch": 135640955
+        },
+        {
+          "main_call": 44,
+          "source_pointer": 135641151,
+          "raw_byte": 168,
+          "prior_running_status": 192,
+          "track": 2,
+          "effective_opcode": 168,
+          "cursor_at_dispatch": 135641152
+        },
+        {
+          "main_call": 44,
+          "source_pointer": 135641392,
+          "raw_byte": 140,
+          "prior_running_status": 192,
+          "track": 3,
+          "effective_opcode": 140,
+          "cursor_at_dispatch": 135641393
+        },
+        {
+          "main_call": 44,
+          "source_pointer": 135641651,
+          "raw_byte": 152,
+          "prior_running_status": 192,
+          "track": 4,
+          "effective_opcode": 152,
+          "cursor_at_dispatch": 135641652
+        },
+        {
+          "main_call": 44,
+          "source_pointer": 135641865,
+          "raw_byte": 152,
+          "prior_running_status": 192,
+          "track": 5,
+          "effective_opcode": 152,
+          "cursor_at_dispatch": 135641866
+        },
+        {
+          "main_call": 44,
+          "source_pointer": 135642075,
+          "raw_byte": 238,
+          "prior_running_status": 192,
+          "track": 6,
+          "effective_opcode": 238,
+          "cursor_at_dispatch": 135642076
+        },
+        {
+          "main_call": 44,
+          "source_pointer": 135642078,
+          "raw_byte": 160,
+          "prior_running_status": 238,
+          "track": 6,
+          "effective_opcode": 160,
+          "cursor_at_dispatch": 135642079
+        },
+        {
+          "main_call": 44,
+          "source_pointer": 135642305,
+          "raw_byte": 238,
+          "prior_running_status": 192,
+          "track": 7,
+          "effective_opcode": 238,
+          "cursor_at_dispatch": 135642306
+        },
+        {
+          "main_call": 44,
+          "source_pointer": 135642308,
+          "raw_byte": 160,
+          "prior_running_status": 238,
+          "track": 7,
+          "effective_opcode": 160,
+          "cursor_at_dispatch": 135642309
+        },
+        {
+          "main_call": 44,
+          "source_pointer": 135642543,
+          "raw_byte": 137,
+          "prior_running_status": 209,
+          "track": 8,
+          "effective_opcode": 137,
+          "cursor_at_dispatch": 135642544
+        },
+        {
+          "main_call": 59,
+          "source_pointer": 135642544,
+          "raw_byte": 218,
+          "prior_running_status": 209,
+          "track": 8,
+          "effective_opcode": 218,
+          "cursor_at_dispatch": 135642545
+        },
+        {
+          "main_call": 59,
+          "source_pointer": 135642547,
+          "raw_byte": 140,
+          "prior_running_status": 218,
+          "track": 8,
+          "effective_opcode": 140,
+          "cursor_at_dispatch": 135642548
+        }
+      ],
+      "note_prefixes": [
+        {
+          "main_call": 4,
+          "dispatch_index": 65,
+          "length_index": 11,
+          "player": 35651584,
+          "track_pointer": 35717200,
+          "prefix_hex": "da577f",
+          "native_sequence_step": 6,
+          "key_shift": 0,
+          "track": 1,
+          "parsed_length": 11,
+          "pitch": 87,
+          "velocity": 127,
+          "cursor_after_prefix": 135640948,
+          "resolved_rom_source_pointer": 134723500,
+          "resolved_source_equals_rom": true,
+          "resolution_rejected": false,
+          "resolved_descriptor_pointer": 134723500,
+          "resolved_descriptor_hex": "003c0000bc0f0c08fff50059",
+          "resolved_pitch": 87,
+          "native_stack_adjustment": 0
+        },
+        {
+          "main_call": 19,
+          "dispatch_index": 74,
+          "length_index": 11,
+          "player": 35651584,
+          "track_pointer": 35717760,
+          "prefix_hex": "da573c",
+          "native_sequence_step": 15,
+          "key_shift": 0,
+          "track": 8,
+          "parsed_length": 11,
+          "pitch": 87,
+          "velocity": 60,
+          "cursor_after_prefix": 135642536,
+          "resolved_rom_source_pointer": null,
+          "resolved_source_equals_rom": null,
+          "resolution_rejected": false,
+          "resolved_descriptor_pointer": 35717796,
+          "resolved_descriptor_hex": "010000000000000000000000",
+          "resolved_pitch": 87,
+          "native_stack_adjustment": 0
+        },
+        {
+          "main_call": 24,
+          "dispatch_index": 76,
+          "length_index": 11,
+          "player": 35651584,
+          "track_pointer": 35717200,
+          "prefix_hex": "59",
+          "native_sequence_step": 18,
+          "key_shift": 0,
+          "track": 1,
+          "parsed_length": 11,
+          "pitch": 89,
+          "velocity": 127,
+          "cursor_after_prefix": 135640950,
+          "resolved_rom_source_pointer": 134723512,
+          "resolved_source_equals_rom": true,
+          "resolution_rejected": false,
+          "resolved_descriptor_pointer": 134723512,
+          "resolved_descriptor_hex": "003c00003c1b0c08fff50059",
+          "resolved_pitch": 89,
+          "native_stack_adjustment": 0
+        },
+        {
+          "main_call": 39,
+          "dispatch_index": 80,
+          "length_index": 2,
+          "player": 35651584,
+          "track_pointer": 35717760,
+          "prefix_hex": "d159",
+          "native_sequence_step": 27,
+          "key_shift": 0,
+          "track": 8,
+          "parsed_length": 2,
+          "pitch": 89,
+          "velocity": 60,
+          "cursor_after_prefix": 135642542,
+          "resolved_rom_source_pointer": 134723512,
+          "resolved_source_equals_rom": true,
+          "resolution_rejected": false,
+          "resolved_descriptor_pointer": 134723512,
+          "resolved_descriptor_hex": "003c00003c1b0c08fff50059",
+          "resolved_pitch": 89,
+          "native_stack_adjustment": 0
+        },
+        {
+          "main_call": 44,
+          "dispatch_index": 83,
+          "length_index": 11,
+          "player": 35651584,
+          "track_pointer": 35717200,
+          "prefix_hex": "da5b7f",
+          "native_sequence_step": 30,
+          "key_shift": 0,
+          "track": 1,
+          "parsed_length": 11,
+          "pitch": 91,
+          "velocity": 127,
+          "cursor_after_prefix": 135640954,
+          "resolved_rom_source_pointer": 134723512,
+          "resolved_source_equals_rom": true,
+          "resolution_rejected": false,
+          "resolved_descriptor_pointer": 134723512,
+          "resolved_descriptor_hex": "003c00003c1b0c08fff50059",
+          "resolved_pitch": 91,
+          "native_stack_adjustment": 0
+        },
+        {
+          "main_call": 44,
+          "dispatch_index": 89,
+          "length_index": 31,
+          "player": 35651584,
+          "track_pointer": 35717600,
+          "prefix_hex": "ee3378",
+          "native_sequence_step": 30,
+          "key_shift": 0,
+          "track": 6,
+          "parsed_length": 44,
+          "pitch": 51,
+          "velocity": 120,
+          "cursor_after_prefix": 135642078,
+          "resolved_rom_source_pointer": 134723728,
+          "resolved_source_equals_rom": true,
+          "resolution_rejected": false,
+          "resolved_descriptor_pointer": 35717636,
+          "resolved_descriptor_hex": "033c000028c4070800000d00",
+          "resolved_pitch": 51,
+          "native_stack_adjustment": 0
+        },
+        {
+          "main_call": 44,
+          "dispatch_index": 91,
+          "length_index": 31,
+          "player": 35651584,
+          "track_pointer": 35717680,
+          "prefix_hex": "ee2778",
+          "native_sequence_step": 30,
+          "key_shift": 0,
+          "track": 7,
+          "parsed_length": 44,
+          "pitch": 39,
+          "velocity": 120,
+          "cursor_after_prefix": 135642308,
+          "resolved_rom_source_pointer": 134722528,
+          "resolved_source_equals_rom": true,
+          "resolution_rejected": false,
+          "resolved_descriptor_pointer": 35717716,
+          "resolved_descriptor_hex": "003c000078190808ff00ff59",
+          "resolved_pitch": 39,
+          "native_stack_adjustment": 0
+        },
+        {
+          "main_call": 59,
+          "dispatch_index": 94,
+          "length_index": 11,
+          "player": 35651584,
+          "track_pointer": 35717760,
+          "prefix_hex": "da5b3c",
+          "native_sequence_step": 39,
+          "key_shift": 0,
+          "track": 8,
+          "parsed_length": 11,
+          "pitch": 91,
+          "velocity": 60,
+          "cursor_after_prefix": 135642547,
+          "resolved_rom_source_pointer": 134723512,
+          "resolved_source_equals_rom": true,
+          "resolution_rejected": false,
+          "resolved_descriptor_pointer": 134723512,
+          "resolved_descriptor_hex": "003c00003c1b0c08fff50059",
+          "resolved_pitch": 91,
+          "native_stack_adjustment": 0
+        }
+      ],
+      "instrument_descriptors": [
+        {
+          "main_call": 0,
+          "dispatch_index": 2,
+          "track_pointer": 35717120,
+          "track": 0,
+          "selector": 6,
+          "source_pointer": 134722504,
+          "raw_hex": "4000000080b3070804c30708"
+        },
+        {
+          "main_call": 0,
+          "dispatch_index": 8,
+          "track_pointer": 35717200,
+          "track": 1,
+          "selector": 4,
+          "source_pointer": 134722480,
+          "raw_hex": "4000000080b3070898c20708"
+        },
+        {
+          "main_call": 0,
+          "dispatch_index": 14,
+          "track_pointer": 35717280,
+          "track": 2,
+          "selector": 7,
+          "source_pointer": 134722516,
+          "raw_hex": "4000000080b307084cc30708"
+        },
+        {
+          "main_call": 0,
+          "dispatch_index": 20,
+          "track_pointer": 35717360,
+          "track": 3,
+          "selector": 3,
+          "source_pointer": 134722468,
+          "raw_hex": "003c000094c90708ff00ff59"
+        },
+        {
+          "main_call": 0,
+          "dispatch_index": 26,
+          "track_pointer": 35717440,
+          "track": 4,
+          "selector": 82,
+          "source_pointer": 134723416,
+          "raw_hex": "013c00000200000000000d00"
+        },
+        {
+          "main_call": 0,
+          "dispatch_index": 32,
+          "track_pointer": 35717520,
+          "track": 5,
+          "selector": 87,
+          "source_pointer": 134723476,
+          "raw_hex": "023c00000200000000000d00"
+        },
+        {
+          "main_call": 0,
+          "dispatch_index": 38,
+          "track_pointer": 35717600,
+          "track": 6,
+          "selector": 108,
+          "source_pointer": 134723728,
+          "raw_hex": "033c000028c4070800000d00"
+        },
+        {
+          "main_call": 0,
+          "dispatch_index": 44,
+          "track_pointer": 35717680,
+          "track": 7,
+          "selector": 8,
+          "source_pointer": 134722528,
+          "raw_hex": "003c000078190808ff00ff59"
+        },
+        {
+          "main_call": 32,
+          "dispatch_index": 78,
+          "track_pointer": 35717760,
+          "track": 8,
+          "selector": 4,
+          "source_pointer": 134722480,
+          "raw_hex": "4000000080b3070898c20708"
+        }
+      ],
+      "mmio_writes": []
+    },
+    {
+      "header_id": "audio.header.0016D0F0",
+      "steps": [
+        {
+          "call": 0,
+          "snapshot_offset": 303104,
+          "before_sha256": "351b08880dcb30086a28d8af9e815d30e1d1acb9f99fe6099e8e85ef1635253b",
+          "after_sha256": "b448ebb27176affbd5aeae896c8a5a6b7a8b748ac1c62c6642f61bc4a5e96842",
+          "player_status": 255,
+          "native_step_counter": 1,
+          "track_cursors": [
+            135711519,
+            135711711,
+            135711870,
+            135711974,
+            135712396,
+            135712527,
+            135712657,
+            135712709
+          ]
+        },
+        {
+          "call": 1,
+          "snapshot_offset": 307840,
+          "before_sha256": "b448ebb27176affbd5aeae896c8a5a6b7a8b748ac1c62c6642f61bc4a5e96842",
+          "after_sha256": "ee41e058959ce5869bdfb83a423386060261bd0114ee035825e56b89c3f15c40",
+          "player_status": 255,
+          "native_step_counter": 2,
+          "track_cursors": [
+            135711519,
+            135711711,
+            135711870,
+            135711974,
+            135712396,
+            135712527,
+            135712657,
+            135712709
+          ]
+        },
+        {
+          "call": 2,
+          "snapshot_offset": 312576,
+          "before_sha256": "ee41e058959ce5869bdfb83a423386060261bd0114ee035825e56b89c3f15c40",
+          "after_sha256": "232d652ea6a76920517bebfb3387ee5880f242511faf9c9fa95a41a702ae1f19",
+          "player_status": 255,
+          "native_step_counter": 4,
+          "track_cursors": [
+            135711522,
+            135711714,
+            135711873,
+            135711977,
+            135712399,
+            135712530,
+            135712660,
+            135712712
+          ]
+        },
+        {
+          "call": 3,
+          "snapshot_offset": 317312,
+          "before_sha256": "232d652ea6a76920517bebfb3387ee5880f242511faf9c9fa95a41a702ae1f19",
+          "after_sha256": "a144ccc9b85f6c683d71282305c444bf2e3078731afde7cb1dae9a34ee09ee51",
+          "player_status": 255,
+          "native_step_counter": 5,
+          "track_cursors": [
+            135711522,
+            135711714,
+            135711873,
+            135711977,
+            135712399,
+            135712530,
+            135712660,
+            135712712
+          ]
+        },
+        {
+          "call": 4,
+          "snapshot_offset": 322048,
+          "before_sha256": "a144ccc9b85f6c683d71282305c444bf2e3078731afde7cb1dae9a34ee09ee51",
+          "after_sha256": "fa7afd78e7b65f7b7d5eb4bb401942364913a28dc540448da074cb0464a7b0a9",
+          "player_status": 255,
+          "native_step_counter": 7,
+          "track_cursors": [
+            135711525,
+            135711718,
+            135711874,
+            135711978,
+            135712400,
+            135712531,
+            135712661,
+            135712713
+          ]
+        },
+        {
+          "call": 5,
+          "snapshot_offset": 326784,
+          "before_sha256": "fa7afd78e7b65f7b7d5eb4bb401942364913a28dc540448da074cb0464a7b0a9",
+          "after_sha256": "f7217e694b13b168a788d43f3370371f29335a7770b30347a32922ee6a9bb0e7",
+          "player_status": 255,
+          "native_step_counter": 7,
+          "track_cursors": [
+            135711525,
+            135711718,
+            135711874,
+            135711978,
+            135712400,
+            135712531,
+            135712661,
+            135712713
+          ]
+        },
+        {
+          "call": 6,
+          "snapshot_offset": 331520,
+          "before_sha256": "f7217e694b13b168a788d43f3370371f29335a7770b30347a32922ee6a9bb0e7",
+          "after_sha256": "4d5135a9e721613cb21488a8e0b7e3bf8b002efabe97ca8b5e9e8fdace46dbcf",
+          "player_status": 255,
+          "native_step_counter": 8,
+          "track_cursors": [
+            135711525,
+            135711718,
+            135711874,
+            135711978,
+            135712400,
+            135712531,
+            135712661,
+            135712713
+          ]
+        },
+        {
+          "call": 7,
+          "snapshot_offset": 336256,
+          "before_sha256": "4d5135a9e721613cb21488a8e0b7e3bf8b002efabe97ca8b5e9e8fdace46dbcf",
+          "after_sha256": "86661fce80dc7634edfd71b3ca393593a8875d0a48a2fe4e8c67de4c22061f64",
+          "player_status": 255,
+          "native_step_counter": 8,
+          "track_cursors": [
+            135711525,
+            135711718,
+            135711874,
+            135711978,
+            135712400,
+            135712531,
+            135712661,
+            135712713
+          ]
+        },
+        {
+          "call": 8,
+          "snapshot_offset": 340992,
+          "before_sha256": "86661fce80dc7634edfd71b3ca393593a8875d0a48a2fe4e8c67de4c22061f64",
+          "after_sha256": "57b222a39901574cebdc03118496ef45a3f84c039c6d9b60f7d993b23fce5822",
+          "player_status": 255,
+          "native_step_counter": 9,
+          "track_cursors": [
+            135711525,
+            135711718,
+            135711874,
+            135711978,
+            135712400,
+            135712531,
+            135712661,
+            135712713
+          ]
+        },
+        {
+          "call": 9,
+          "snapshot_offset": 345728,
+          "before_sha256": "57b222a39901574cebdc03118496ef45a3f84c039c6d9b60f7d993b23fce5822",
+          "after_sha256": "1c31ebd8b62a6640040cb8f4e9b55bb7f60d412a9c92ccd0a6e99f7ea427f85d",
+          "player_status": 255,
+          "native_step_counter": 9,
+          "track_cursors": [
+            135711525,
+            135711718,
+            135711874,
+            135711978,
+            135712400,
+            135712531,
+            135712661,
+            135712713
+          ]
+        },
+        {
+          "call": 10,
+          "snapshot_offset": 350464,
+          "before_sha256": "1c31ebd8b62a6640040cb8f4e9b55bb7f60d412a9c92ccd0a6e99f7ea427f85d",
+          "after_sha256": "2e7fbe8a2275944299af31b5ad3cb176a25b587a2c9478180830d6dea04dcfc9",
+          "player_status": 255,
+          "native_step_counter": 9,
+          "track_cursors": [
+            135711525,
+            135711718,
+            135711874,
+            135711978,
+            135712400,
+            135712531,
+            135712661,
+            135712713
+          ]
+        },
+        {
+          "call": 11,
+          "snapshot_offset": 355200,
+          "before_sha256": "2e7fbe8a2275944299af31b5ad3cb176a25b587a2c9478180830d6dea04dcfc9",
+          "after_sha256": "03366682f43c747777edeb3551112630ab494cd5e629ddeffc84dff91d8f12b3",
+          "player_status": 255,
+          "native_step_counter": 10,
+          "track_cursors": [
+            135711525,
+            135711718,
+            135711874,
+            135711978,
+            135712400,
+            135712531,
+            135712661,
+            135712713
+          ]
+        },
+        {
+          "call": 12,
+          "snapshot_offset": 359936,
+          "before_sha256": "03366682f43c747777edeb3551112630ab494cd5e629ddeffc84dff91d8f12b3",
+          "after_sha256": "617ea2f0abade080b9a2f885aeec3040feb16ba59d550af6271b56c3741e2c72",
+          "player_status": 255,
+          "native_step_counter": 10,
+          "track_cursors": [
+            135711525,
+            135711718,
+            135711874,
+            135711978,
+            135712400,
+            135712531,
+            135712661,
+            135712713
+          ]
+        },
+        {
+          "call": 13,
+          "snapshot_offset": 364672,
+          "before_sha256": "617ea2f0abade080b9a2f885aeec3040feb16ba59d550af6271b56c3741e2c72",
+          "after_sha256": "d2a0dd916dea31ff4773d2b2bf1369c30887a8c729102ba2cfe6621277bb9916",
+          "player_status": 255,
+          "native_step_counter": 11,
+          "track_cursors": [
+            135711525,
+            135711718,
+            135711874,
+            135711978,
+            135712400,
+            135712531,
+            135712661,
+            135712713
+          ]
+        },
+        {
+          "call": 14,
+          "snapshot_offset": 369408,
+          "before_sha256": "d2a0dd916dea31ff4773d2b2bf1369c30887a8c729102ba2cfe6621277bb9916",
+          "after_sha256": "8d3eaef5ec7a76f0e16cb18c71eccc7526c6a11250b0b4541b993aa7716d78d7",
+          "player_status": 255,
+          "native_step_counter": 11,
+          "track_cursors": [
+            135711525,
+            135711718,
+            135711874,
+            135711978,
+            135712400,
+            135712531,
+            135712661,
+            135712713
+          ]
+        },
+        {
+          "call": 15,
+          "snapshot_offset": 374144,
+          "before_sha256": "8d3eaef5ec7a76f0e16cb18c71eccc7526c6a11250b0b4541b993aa7716d78d7",
+          "after_sha256": "e82a4aecaf1b4562f06f54b2bb2e18efa39e64fa2cf3ee2abb431e1be144aee6",
+          "player_status": 255,
+          "native_step_counter": 12,
+          "track_cursors": [
+            135711525,
+            135711718,
+            135711874,
+            135711978,
+            135712400,
+            135712531,
+            135712661,
+            135712713
+          ]
+        },
+        {
+          "call": 16,
+          "snapshot_offset": 378880,
+          "before_sha256": "e82a4aecaf1b4562f06f54b2bb2e18efa39e64fa2cf3ee2abb431e1be144aee6",
+          "after_sha256": "f1895b3055d85cd254ea34a985341e8eafa809734e5b1083ea1abb310f8c6fa8",
+          "player_status": 255,
+          "native_step_counter": 12,
+          "track_cursors": [
+            135711525,
+            135711718,
+            135711874,
+            135711978,
+            135712400,
+            135712531,
+            135712661,
+            135712713
+          ]
+        },
+        {
+          "call": 17,
+          "snapshot_offset": 383616,
+          "before_sha256": "f1895b3055d85cd254ea34a985341e8eafa809734e5b1083ea1abb310f8c6fa8",
+          "after_sha256": "7ad64a3326c5357f624ad0cfcd42c36c174c2b9492fc85a7b103254ac4e38931",
+          "player_status": 255,
+          "native_step_counter": 12,
+          "track_cursors": [
+            135711525,
+            135711718,
+            135711874,
+            135711978,
+            135712400,
+            135712531,
+            135712661,
+            135712713
+          ]
+        },
+        {
+          "call": 18,
+          "snapshot_offset": 388352,
+          "before_sha256": "7ad64a3326c5357f624ad0cfcd42c36c174c2b9492fc85a7b103254ac4e38931",
+          "after_sha256": "be145feb39c6783795ea3c3de8a3e5acf111de1e1b0c1b4f28b3f4ab5902b7de",
+          "player_status": 255,
+          "native_step_counter": 13,
+          "track_cursors": [
+            135711525,
+            135711718,
+            135711874,
+            135711978,
+            135712400,
+            135712531,
+            135712661,
+            135712713
+          ]
+        },
+        {
+          "call": 19,
+          "snapshot_offset": 393088,
+          "before_sha256": "be145feb39c6783795ea3c3de8a3e5acf111de1e1b0c1b4f28b3f4ab5902b7de",
+          "after_sha256": "1f3f400ad7f06d7351edfcb4a8be0b668c5bed24cf2cf77d3f83d18046dbd162",
+          "player_status": 255,
+          "native_step_counter": 13,
+          "track_cursors": [
+            135711525,
+            135711718,
+            135711874,
+            135711978,
+            135712400,
+            135712531,
+            135712661,
+            135712713
+          ]
+        },
+        {
+          "call": 20,
+          "snapshot_offset": 397824,
+          "before_sha256": "1f3f400ad7f06d7351edfcb4a8be0b668c5bed24cf2cf77d3f83d18046dbd162",
+          "after_sha256": "a8e0a12385db4af3dda7124c7ada7bd2562db473c6db97faeff45c7cf596456a",
+          "player_status": 255,
+          "native_step_counter": 14,
+          "track_cursors": [
+            135711525,
+            135711718,
+            135711874,
+            135711978,
+            135712400,
+            135712531,
+            135712661,
+            135712713
+          ]
+        },
+        {
+          "call": 21,
+          "snapshot_offset": 402560,
+          "before_sha256": "a8e0a12385db4af3dda7124c7ada7bd2562db473c6db97faeff45c7cf596456a",
+          "after_sha256": "71755cc207dc01609660e51cc0603f919f08c60763fb32f05a3a95b3add4a095",
+          "player_status": 255,
+          "native_step_counter": 14,
+          "track_cursors": [
+            135711525,
+            135711718,
+            135711874,
+            135711978,
+            135712400,
+            135712531,
+            135712661,
+            135712713
+          ]
+        },
+        {
+          "call": 22,
+          "snapshot_offset": 407296,
+          "before_sha256": "71755cc207dc01609660e51cc0603f919f08c60763fb32f05a3a95b3add4a095",
+          "after_sha256": "5f9d339b94db9bf777cb6743d584f4453cb71b4eab9e80547fd6b6b5325ea99e",
+          "player_status": 255,
+          "native_step_counter": 15,
+          "track_cursors": [
+            135711525,
+            135711718,
+            135711874,
+            135711978,
+            135712400,
+            135712531,
+            135712661,
+            135712717
+          ]
+        },
+        {
+          "call": 23,
+          "snapshot_offset": 412032,
+          "before_sha256": "5f9d339b94db9bf777cb6743d584f4453cb71b4eab9e80547fd6b6b5325ea99e",
+          "after_sha256": "5e82849b5e22000ecf127f2ecdcf561dd8c8f2524514c9d17486b7156165c4c7",
+          "player_status": 255,
+          "native_step_counter": 15,
+          "track_cursors": [
+            135711525,
+            135711718,
+            135711874,
+            135711978,
+            135712400,
+            135712531,
+            135712661,
+            135712717
+          ]
+        },
+        {
+          "call": 24,
+          "snapshot_offset": 416768,
+          "before_sha256": "5e82849b5e22000ecf127f2ecdcf561dd8c8f2524514c9d17486b7156165c4c7",
+          "after_sha256": "c7222efab20c92adc766a8ef739afc596441cf4846c4ecc95ec811646dbffc76",
+          "player_status": 255,
+          "native_step_counter": 15,
+          "track_cursors": [
+            135711525,
+            135711718,
+            135711874,
+            135711978,
+            135712400,
+            135712531,
+            135712661,
+            135712717
+          ]
+        },
+        {
+          "call": 25,
+          "snapshot_offset": 421504,
+          "before_sha256": "c7222efab20c92adc766a8ef739afc596441cf4846c4ecc95ec811646dbffc76",
+          "after_sha256": "03339d325d4eaf7c2ab0e80a62e5068531401fa9018e429e396a1910a0a47bb5",
+          "player_status": 255,
+          "native_step_counter": 16,
+          "track_cursors": [
+            135711525,
+            135711718,
+            135711874,
+            135711978,
+            135712400,
+            135712531,
+            135712661,
+            135712717
+          ]
+        },
+        {
+          "call": 26,
+          "snapshot_offset": 426240,
+          "before_sha256": "03339d325d4eaf7c2ab0e80a62e5068531401fa9018e429e396a1910a0a47bb5",
+          "after_sha256": "1e2ce3fb59f17626ec758ff06a4bd2d0848a645384a0c5599762ea376e6aa311",
+          "player_status": 255,
+          "native_step_counter": 16,
+          "track_cursors": [
+            135711525,
+            135711718,
+            135711874,
+            135711978,
+            135712400,
+            135712531,
+            135712661,
+            135712717
+          ]
+        },
+        {
+          "call": 27,
+          "snapshot_offset": 430976,
+          "before_sha256": "1e2ce3fb59f17626ec758ff06a4bd2d0848a645384a0c5599762ea376e6aa311",
+          "after_sha256": "d357ec07d84d32e1a1a7e95c7d9c4715b9f12d245c4cc1fd736b97ffd5711402",
+          "player_status": 255,
+          "native_step_counter": 17,
+          "track_cursors": [
+            135711525,
+            135711718,
+            135711874,
+            135711978,
+            135712400,
+            135712531,
+            135712661,
+            135712717
+          ]
+        },
+        {
+          "call": 28,
+          "snapshot_offset": 435712,
+          "before_sha256": "d357ec07d84d32e1a1a7e95c7d9c4715b9f12d245c4cc1fd736b97ffd5711402",
+          "after_sha256": "d93ab8c7be5ba69b3556ea902648721b668ed83e148c6b081c52452462d72408",
+          "player_status": 255,
+          "native_step_counter": 17,
+          "track_cursors": [
+            135711525,
+            135711718,
+            135711874,
+            135711978,
+            135712400,
+            135712531,
+            135712661,
+            135712717
+          ]
+        },
+        {
+          "call": 29,
+          "snapshot_offset": 440448,
+          "before_sha256": "d93ab8c7be5ba69b3556ea902648721b668ed83e148c6b081c52452462d72408",
+          "after_sha256": "7e0962bdd2df4e4f6fa31782c9b1ebfedca4af6d216952155a9f618edeb9af7c",
+          "player_status": 255,
+          "native_step_counter": 18,
+          "track_cursors": [
+            135711525,
+            135711718,
+            135711874,
+            135711978,
+            135712400,
+            135712531,
+            135712661,
+            135712720
+          ]
+        },
+        {
+          "call": 30,
+          "snapshot_offset": 445184,
+          "before_sha256": "7e0962bdd2df4e4f6fa31782c9b1ebfedca4af6d216952155a9f618edeb9af7c",
+          "after_sha256": "73e5bd3cfabe68e89fadbafdf5697267e8f95c35979233e72a1dc82abf621263",
+          "player_status": 255,
+          "native_step_counter": 18,
+          "track_cursors": [
+            135711525,
+            135711718,
+            135711874,
+            135711978,
+            135712400,
+            135712531,
+            135712661,
+            135712720
+          ]
+        },
+        {
+          "call": 31,
+          "snapshot_offset": 449920,
+          "before_sha256": "73e5bd3cfabe68e89fadbafdf5697267e8f95c35979233e72a1dc82abf621263",
+          "after_sha256": "c50ae6ed1c427c2711df51756e974f306fe5922372f80df7306b84d573aac06d",
+          "player_status": 255,
+          "native_step_counter": 18,
+          "track_cursors": [
+            135711525,
+            135711718,
+            135711874,
+            135711978,
+            135712400,
+            135712531,
+            135712661,
+            135712720
+          ]
+        },
+        {
+          "call": 32,
+          "snapshot_offset": 454656,
+          "before_sha256": "c50ae6ed1c427c2711df51756e974f306fe5922372f80df7306b84d573aac06d",
+          "after_sha256": "9ba55e23aa50a9506a7f54f53bd36156588c2366134876a1a5761c1deee7a04c",
+          "player_status": 255,
+          "native_step_counter": 19,
+          "track_cursors": [
+            135711526,
+            135711722,
+            135711875,
+            135711979,
+            135712401,
+            135712532,
+            135712662,
+            135712721
+          ]
+        },
+        {
+          "call": 33,
+          "snapshot_offset": 459392,
+          "before_sha256": "9ba55e23aa50a9506a7f54f53bd36156588c2366134876a1a5761c1deee7a04c",
+          "after_sha256": "22ce8b0c1938858d8805cef8e1c27a58e838f4c938db54d1efb46cebc4e9fd9d",
+          "player_status": 255,
+          "native_step_counter": 19,
+          "track_cursors": [
+            135711526,
+            135711722,
+            135711875,
+            135711979,
+            135712401,
+            135712532,
+            135712662,
+            135712721
+          ]
+        },
+        {
+          "call": 34,
+          "snapshot_offset": 464128,
+          "before_sha256": "22ce8b0c1938858d8805cef8e1c27a58e838f4c938db54d1efb46cebc4e9fd9d",
+          "after_sha256": "14a819ca36b09d733e2d5086cccb1fec731fc23c8cb1ba6559cdbb33d8366713",
+          "player_status": 255,
+          "native_step_counter": 20,
+          "track_cursors": [
+            135711526,
+            135711722,
+            135711875,
+            135711979,
+            135712401,
+            135712532,
+            135712662,
+            135712721
+          ]
+        },
+        {
+          "call": 35,
+          "snapshot_offset": 468864,
+          "before_sha256": "14a819ca36b09d733e2d5086cccb1fec731fc23c8cb1ba6559cdbb33d8366713",
+          "after_sha256": "d3c4aa4bf69332faa52bd2380a679c6f836f491dee33506e8f7a8d222ff72f87",
+          "player_status": 255,
+          "native_step_counter": 20,
+          "track_cursors": [
+            135711526,
+            135711722,
+            135711875,
+            135711979,
+            135712401,
+            135712532,
+            135712662,
+            135712721
+          ]
+        },
+        {
+          "call": 36,
+          "snapshot_offset": 473600,
+          "before_sha256": "d3c4aa4bf69332faa52bd2380a679c6f836f491dee33506e8f7a8d222ff72f87",
+          "after_sha256": "55e62f3903371cb595ee0c8c5488797ca6b7661326ce12e1d108367df56bd681",
+          "player_status": 255,
+          "native_step_counter": 21,
+          "track_cursors": [
+            135711526,
+            135711722,
+            135711875,
+            135711979,
+            135712401,
+            135712532,
+            135712662,
+            135712721
+          ]
+        },
+        {
+          "call": 37,
+          "snapshot_offset": 478336,
+          "before_sha256": "55e62f3903371cb595ee0c8c5488797ca6b7661326ce12e1d108367df56bd681",
+          "after_sha256": "60d55edbf44906d8c78c8da0920e264cdcb77b845f8a966cc7f864770d4e130d",
+          "player_status": 255,
+          "native_step_counter": 21,
+          "track_cursors": [
+            135711526,
+            135711722,
+            135711875,
+            135711979,
+            135712401,
+            135712532,
+            135712662,
+            135712721
+          ]
+        },
+        {
+          "call": 38,
+          "snapshot_offset": 483072,
+          "before_sha256": "60d55edbf44906d8c78c8da0920e264cdcb77b845f8a966cc7f864770d4e130d",
+          "after_sha256": "20fa8b0172f3e3416d994ea43ad524d97dd0a0ba8aa9273db7345c211973b980",
+          "player_status": 255,
+          "native_step_counter": 21,
+          "track_cursors": [
+            135711526,
+            135711722,
+            135711875,
+            135711979,
+            135712401,
+            135712532,
+            135712662,
+            135712721
+          ]
+        },
+        {
+          "call": 39,
+          "snapshot_offset": 487808,
+          "before_sha256": "20fa8b0172f3e3416d994ea43ad524d97dd0a0ba8aa9273db7345c211973b980",
+          "after_sha256": "44d1fe2028b41449a1f87732c475e020673aea790c2d2a727aabf8f2031090b2",
+          "player_status": 255,
+          "native_step_counter": 22,
+          "track_cursors": [
+            135711526,
+            135711722,
+            135711875,
+            135711979,
+            135712401,
+            135712532,
+            135712662,
+            135712721
+          ]
+        },
+        {
+          "call": 40,
+          "snapshot_offset": 492544,
+          "before_sha256": "44d1fe2028b41449a1f87732c475e020673aea790c2d2a727aabf8f2031090b2",
+          "after_sha256": "74561a026038ecdb46d7a212d679622c594cd542ebd54fc68da1dd88cd4377a1",
+          "player_status": 255,
+          "native_step_counter": 22,
+          "track_cursors": [
+            135711526,
+            135711722,
+            135711875,
+            135711979,
+            135712401,
+            135712532,
+            135712662,
+            135712721
+          ]
+        },
+        {
+          "call": 41,
+          "snapshot_offset": 497280,
+          "before_sha256": "74561a026038ecdb46d7a212d679622c594cd542ebd54fc68da1dd88cd4377a1",
+          "after_sha256": "952e45f71fcffffe5138c7ad20f3a63eb47442d03c0d0f52d1761b07f8c8db32",
+          "player_status": 255,
+          "native_step_counter": 23,
+          "track_cursors": [
+            135711526,
+            135711726,
+            135711875,
+            135711979,
+            135712401,
+            135712532,
+            135712662,
+            135712721
+          ]
+        },
+        {
+          "call": 42,
+          "snapshot_offset": 502016,
+          "before_sha256": "952e45f71fcffffe5138c7ad20f3a63eb47442d03c0d0f52d1761b07f8c8db32",
+          "after_sha256": "3c6b975725cb939c817321e2925b5eb318f4a2c8b06d9118ada342b493ba33f4",
+          "player_status": 255,
+          "native_step_counter": 23,
+          "track_cursors": [
+            135711526,
+            135711726,
+            135711875,
+            135711979,
+            135712401,
+            135712532,
+            135712662,
+            135712721
+          ]
+        },
+        {
+          "call": 43,
+          "snapshot_offset": 506752,
+          "before_sha256": "3c6b975725cb939c817321e2925b5eb318f4a2c8b06d9118ada342b493ba33f4",
+          "after_sha256": "4563396f36ff8dcabd50be905da05a50f448d5466a2b2b40039a78da1b7d74bb",
+          "player_status": 255,
+          "native_step_counter": 24,
+          "track_cursors": [
+            135711526,
+            135711726,
+            135711875,
+            135711979,
+            135712401,
+            135712532,
+            135712662,
+            135712721
+          ]
+        },
+        {
+          "call": 44,
+          "snapshot_offset": 511488,
+          "before_sha256": "4563396f36ff8dcabd50be905da05a50f448d5466a2b2b40039a78da1b7d74bb",
+          "after_sha256": "49506d70b98a912715b0c848e3c45ac57d6b5908970b54f5c0abc13929b0c316",
+          "player_status": 255,
+          "native_step_counter": 24,
+          "track_cursors": [
+            135711526,
+            135711726,
+            135711875,
+            135711979,
+            135712401,
+            135712532,
+            135712662,
+            135712721
+          ]
+        },
+        {
+          "call": 45,
+          "snapshot_offset": 516224,
+          "before_sha256": "49506d70b98a912715b0c848e3c45ac57d6b5908970b54f5c0abc13929b0c316",
+          "after_sha256": "ac361a674b80ed35f9672d185a67bad7257993f30e4b3b3aa537ae04ef3fa90d",
+          "player_status": 255,
+          "native_step_counter": 24,
+          "track_cursors": [
+            135711526,
+            135711726,
+            135711875,
+            135711979,
+            135712401,
+            135712532,
+            135712662,
+            135712721
+          ]
+        },
+        {
+          "call": 46,
+          "snapshot_offset": 520960,
+          "before_sha256": "ac361a674b80ed35f9672d185a67bad7257993f30e4b3b3aa537ae04ef3fa90d",
+          "after_sha256": "0a013b77f5dec57ed7e93baea8be6fc046ca8040eb3af15ea0cb5270e7bc4836",
+          "player_status": 255,
+          "native_step_counter": 25,
+          "track_cursors": [
+            135711526,
+            135711726,
+            135711875,
+            135711979,
+            135712401,
+            135712532,
+            135712662,
+            135712721
+          ]
+        },
+        {
+          "call": 47,
+          "snapshot_offset": 525696,
+          "before_sha256": "0a013b77f5dec57ed7e93baea8be6fc046ca8040eb3af15ea0cb5270e7bc4836",
+          "after_sha256": "f903e8538ffaadc1667a2bd13760f040fa16915d5dae81e8a485cc7bf43f1c7e",
+          "player_status": 255,
+          "native_step_counter": 25,
+          "track_cursors": [
+            135711526,
+            135711726,
+            135711875,
+            135711979,
+            135712401,
+            135712532,
+            135712662,
+            135712721
+          ]
+        },
+        {
+          "call": 48,
+          "snapshot_offset": 530432,
+          "before_sha256": "f903e8538ffaadc1667a2bd13760f040fa16915d5dae81e8a485cc7bf43f1c7e",
+          "after_sha256": "5852735cf439ff5651a9a9a27dc1df98fa7045b9093ffb6991eb906cc3a94c69",
+          "player_status": 255,
+          "native_step_counter": 26,
+          "track_cursors": [
+            135711526,
+            135711726,
+            135711875,
+            135711979,
+            135712401,
+            135712532,
+            135712662,
+            135712721
+          ]
+        },
+        {
+          "call": 49,
+          "snapshot_offset": 535168,
+          "before_sha256": "5852735cf439ff5651a9a9a27dc1df98fa7045b9093ffb6991eb906cc3a94c69",
+          "after_sha256": "e59254b33f35eda90c0fbee9cb3351742f349a0f2bcd564f5c37b5f0ab1e341b",
+          "player_status": 255,
+          "native_step_counter": 26,
+          "track_cursors": [
+            135711526,
+            135711726,
+            135711875,
+            135711979,
+            135712401,
+            135712532,
+            135712662,
+            135712721
+          ]
+        },
+        {
+          "call": 50,
+          "snapshot_offset": 539904,
+          "before_sha256": "e59254b33f35eda90c0fbee9cb3351742f349a0f2bcd564f5c37b5f0ab1e341b",
+          "after_sha256": "403fc2afce01671e88d1ce199d6bd02852e5ccd682e81410e5e8477d8b31a7cc",
+          "player_status": 255,
+          "native_step_counter": 27,
+          "track_cursors": [
+            135711526,
+            135711726,
+            135711875,
+            135711979,
+            135712401,
+            135712532,
+            135712662,
+            135712725
+          ]
+        },
+        {
+          "call": 51,
+          "snapshot_offset": 544640,
+          "before_sha256": "403fc2afce01671e88d1ce199d6bd02852e5ccd682e81410e5e8477d8b31a7cc",
+          "after_sha256": "937bee468500e792556139a9ac8fd3b4b158a0cb488ac9f670e85a23e863ae6a",
+          "player_status": 255,
+          "native_step_counter": 27,
+          "track_cursors": [
+            135711526,
+            135711726,
+            135711875,
+            135711979,
+            135712401,
+            135712532,
+            135712662,
+            135712725
+          ]
+        },
+        {
+          "call": 52,
+          "snapshot_offset": 549376,
+          "before_sha256": "937bee468500e792556139a9ac8fd3b4b158a0cb488ac9f670e85a23e863ae6a",
+          "after_sha256": "652bef3158f6d2a8f4a97598c6ad5996829d820cc2d08a42af829fe5290d399d",
+          "player_status": 255,
+          "native_step_counter": 27,
+          "track_cursors": [
+            135711526,
+            135711726,
+            135711875,
+            135711979,
+            135712401,
+            135712532,
+            135712662,
+            135712725
+          ]
+        },
+        {
+          "call": 53,
+          "snapshot_offset": 554112,
+          "before_sha256": "652bef3158f6d2a8f4a97598c6ad5996829d820cc2d08a42af829fe5290d399d",
+          "after_sha256": "067cb5e8af5d34da859b3dde417dd056bb5fa8130609a945b0805f77b7dff6a4",
+          "player_status": 255,
+          "native_step_counter": 28,
+          "track_cursors": [
+            135711526,
+            135711726,
+            135711875,
+            135711979,
+            135712401,
+            135712532,
+            135712662,
+            135712725
+          ]
+        },
+        {
+          "call": 54,
+          "snapshot_offset": 558848,
+          "before_sha256": "067cb5e8af5d34da859b3dde417dd056bb5fa8130609a945b0805f77b7dff6a4",
+          "after_sha256": "2025ff64e0e2399e6e85eeaa4d181a2e3a2d885e50cdbcb7bb1f980966b36443",
+          "player_status": 255,
+          "native_step_counter": 28,
+          "track_cursors": [
+            135711526,
+            135711726,
+            135711875,
+            135711979,
+            135712401,
+            135712532,
+            135712662,
+            135712725
+          ]
+        },
+        {
+          "call": 55,
+          "snapshot_offset": 563584,
+          "before_sha256": "2025ff64e0e2399e6e85eeaa4d181a2e3a2d885e50cdbcb7bb1f980966b36443",
+          "after_sha256": "7fc36a01745c00ddc42c6f143502d3404e90f7f441bc71d14518abeb54ee8a36",
+          "player_status": 255,
+          "native_step_counter": 29,
+          "track_cursors": [
+            135711526,
+            135711726,
+            135711875,
+            135711979,
+            135712401,
+            135712532,
+            135712662,
+            135712725
+          ]
+        },
+        {
+          "call": 56,
+          "snapshot_offset": 568320,
+          "before_sha256": "7fc36a01745c00ddc42c6f143502d3404e90f7f441bc71d14518abeb54ee8a36",
+          "after_sha256": "6532dc74113482b962765841220f23649b133f2104830231926885592bd2a7d4",
+          "player_status": 255,
+          "native_step_counter": 29,
+          "track_cursors": [
+            135711526,
+            135711726,
+            135711875,
+            135711979,
+            135712401,
+            135712532,
+            135712662,
+            135712725
+          ]
+        },
+        {
+          "call": 57,
+          "snapshot_offset": 573056,
+          "before_sha256": "6532dc74113482b962765841220f23649b133f2104830231926885592bd2a7d4",
+          "after_sha256": "706bd117e65654c1a9bae14116de137520ed60d9a7907dcd9ec65d94e66a76cd",
+          "player_status": 255,
+          "native_step_counter": 30,
+          "track_cursors": [
+            135711526,
+            135711726,
+            135711875,
+            135711979,
+            135712401,
+            135712532,
+            135712662,
+            135712725
+          ]
+        },
+        {
+          "call": 58,
+          "snapshot_offset": 577792,
+          "before_sha256": "706bd117e65654c1a9bae14116de137520ed60d9a7907dcd9ec65d94e66a76cd",
+          "after_sha256": "1327284fca517e2cb985dab798c4c6bba79dfc404eb3d18a9862f8fa786b7ffe",
+          "player_status": 255,
+          "native_step_counter": 30,
+          "track_cursors": [
+            135711526,
+            135711726,
+            135711875,
+            135711979,
+            135712401,
+            135712532,
+            135712662,
+            135712725
+          ]
+        },
+        {
+          "call": 59,
+          "snapshot_offset": 582528,
+          "before_sha256": "1327284fca517e2cb985dab798c4c6bba79dfc404eb3d18a9862f8fa786b7ffe",
+          "after_sha256": "2e92d8272e93deba470e11d30b157e02a1fd31b731d7df6df8db0cb8b9d2913e",
+          "player_status": 255,
+          "native_step_counter": 30,
+          "track_cursors": [
+            135711526,
+            135711726,
+            135711875,
+            135711979,
+            135712401,
+            135712532,
+            135712662,
+            135712725
+          ]
+        },
+        {
+          "call": 60,
+          "snapshot_offset": 587264,
+          "before_sha256": "2e92d8272e93deba470e11d30b157e02a1fd31b731d7df6df8db0cb8b9d2913e",
+          "after_sha256": "9a45ec60703e4423413515c9c973995e3f5442a4337ea49cae4d877bd7efd6c3",
+          "player_status": 255,
+          "native_step_counter": 31,
+          "track_cursors": [
+            135711527,
+            135711730,
+            135711876,
+            135711985,
+            135712405,
+            135712536,
+            135712666,
+            135712729
+          ]
+        },
+        {
+          "call": 61,
+          "snapshot_offset": 592000,
+          "before_sha256": "9a45ec60703e4423413515c9c973995e3f5442a4337ea49cae4d877bd7efd6c3",
+          "after_sha256": "ea418550fcd15f9680f3c1118aa628c70a462ca5bd63941ff35cf72500b5d14d",
+          "player_status": 255,
+          "native_step_counter": 31,
+          "track_cursors": [
+            135711527,
+            135711730,
+            135711876,
+            135711985,
+            135712405,
+            135712536,
+            135712666,
+            135712729
+          ]
+        },
+        {
+          "call": 62,
+          "snapshot_offset": 596736,
+          "before_sha256": "ea418550fcd15f9680f3c1118aa628c70a462ca5bd63941ff35cf72500b5d14d",
+          "after_sha256": "7fa2e6ad3db30286e2e6c34ab3d009db492776cbb53fb060f04f1992d9b1e946",
+          "player_status": 255,
+          "native_step_counter": 32,
+          "track_cursors": [
+            135711527,
+            135711730,
+            135711876,
+            135711985,
+            135712405,
+            135712536,
+            135712666,
+            135712729
+          ]
+        },
+        {
+          "call": 63,
+          "snapshot_offset": 601472,
+          "before_sha256": "7fa2e6ad3db30286e2e6c34ab3d009db492776cbb53fb060f04f1992d9b1e946",
+          "after_sha256": "f101aabc29772a647270cc87665b84cb9098416c18df59b5f9e36c7d9e8c0360",
+          "player_status": 255,
+          "native_step_counter": 32,
+          "track_cursors": [
+            135711527,
+            135711730,
+            135711876,
+            135711985,
+            135712405,
+            135712536,
+            135712666,
+            135712729
+          ]
+        }
+      ],
+      "commands": [
+        {
+          "main_call": 0,
+          "source_pointer": 135711508,
+          "raw_byte": 188,
+          "prior_running_status": 0,
+          "track": 0,
+          "effective_opcode": 188,
+          "cursor_at_dispatch": 135711509
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135711510,
+          "raw_byte": 187,
+          "prior_running_status": 0,
+          "track": 0,
+          "effective_opcode": 187,
+          "cursor_at_dispatch": 135711511
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135711512,
+          "raw_byte": 189,
+          "prior_running_status": 0,
+          "track": 0,
+          "effective_opcode": 189,
+          "cursor_at_dispatch": 135711513
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135711514,
+          "raw_byte": 190,
+          "prior_running_status": 189,
+          "track": 0,
+          "effective_opcode": 190,
+          "cursor_at_dispatch": 135711515
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135711516,
+          "raw_byte": 191,
+          "prior_running_status": 190,
+          "track": 0,
+          "effective_opcode": 191,
+          "cursor_at_dispatch": 135711517
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135711518,
+          "raw_byte": 130,
+          "prior_running_status": 191,
+          "track": 0,
+          "effective_opcode": 130,
+          "cursor_at_dispatch": 135711519
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135711702,
+          "raw_byte": 188,
+          "prior_running_status": 0,
+          "track": 1,
+          "effective_opcode": 188,
+          "cursor_at_dispatch": 135711703
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135711704,
+          "raw_byte": 189,
+          "prior_running_status": 0,
+          "track": 1,
+          "effective_opcode": 189,
+          "cursor_at_dispatch": 135711705
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135711706,
+          "raw_byte": 190,
+          "prior_running_status": 189,
+          "track": 1,
+          "effective_opcode": 190,
+          "cursor_at_dispatch": 135711707
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135711708,
+          "raw_byte": 191,
+          "prior_running_status": 190,
+          "track": 1,
+          "effective_opcode": 191,
+          "cursor_at_dispatch": 135711709
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135711710,
+          "raw_byte": 130,
+          "prior_running_status": 191,
+          "track": 1,
+          "effective_opcode": 130,
+          "cursor_at_dispatch": 135711711
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135711861,
+          "raw_byte": 188,
+          "prior_running_status": 0,
+          "track": 2,
+          "effective_opcode": 188,
+          "cursor_at_dispatch": 135711862
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135711863,
+          "raw_byte": 189,
+          "prior_running_status": 0,
+          "track": 2,
+          "effective_opcode": 189,
+          "cursor_at_dispatch": 135711864
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135711865,
+          "raw_byte": 190,
+          "prior_running_status": 189,
+          "track": 2,
+          "effective_opcode": 190,
+          "cursor_at_dispatch": 135711866
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135711867,
+          "raw_byte": 191,
+          "prior_running_status": 190,
+          "track": 2,
+          "effective_opcode": 191,
+          "cursor_at_dispatch": 135711868
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135711869,
+          "raw_byte": 130,
+          "prior_running_status": 191,
+          "track": 2,
+          "effective_opcode": 130,
+          "cursor_at_dispatch": 135711870
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135711965,
+          "raw_byte": 188,
+          "prior_running_status": 0,
+          "track": 3,
+          "effective_opcode": 188,
+          "cursor_at_dispatch": 135711966
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135711967,
+          "raw_byte": 189,
+          "prior_running_status": 0,
+          "track": 3,
+          "effective_opcode": 189,
+          "cursor_at_dispatch": 135711968
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135711969,
+          "raw_byte": 190,
+          "prior_running_status": 189,
+          "track": 3,
+          "effective_opcode": 190,
+          "cursor_at_dispatch": 135711970
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135711971,
+          "raw_byte": 191,
+          "prior_running_status": 190,
+          "track": 3,
+          "effective_opcode": 191,
+          "cursor_at_dispatch": 135711972
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135711973,
+          "raw_byte": 130,
+          "prior_running_status": 191,
+          "track": 3,
+          "effective_opcode": 130,
+          "cursor_at_dispatch": 135711974
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135712387,
+          "raw_byte": 188,
+          "prior_running_status": 0,
+          "track": 4,
+          "effective_opcode": 188,
+          "cursor_at_dispatch": 135712388
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135712389,
+          "raw_byte": 189,
+          "prior_running_status": 0,
+          "track": 4,
+          "effective_opcode": 189,
+          "cursor_at_dispatch": 135712390
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135712391,
+          "raw_byte": 190,
+          "prior_running_status": 189,
+          "track": 4,
+          "effective_opcode": 190,
+          "cursor_at_dispatch": 135712392
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135712393,
+          "raw_byte": 191,
+          "prior_running_status": 190,
+          "track": 4,
+          "effective_opcode": 191,
+          "cursor_at_dispatch": 135712394
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135712395,
+          "raw_byte": 130,
+          "prior_running_status": 191,
+          "track": 4,
+          "effective_opcode": 130,
+          "cursor_at_dispatch": 135712396
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135712518,
+          "raw_byte": 188,
+          "prior_running_status": 0,
+          "track": 5,
+          "effective_opcode": 188,
+          "cursor_at_dispatch": 135712519
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135712520,
+          "raw_byte": 189,
+          "prior_running_status": 0,
+          "track": 5,
+          "effective_opcode": 189,
+          "cursor_at_dispatch": 135712521
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135712522,
+          "raw_byte": 190,
+          "prior_running_status": 189,
+          "track": 5,
+          "effective_opcode": 190,
+          "cursor_at_dispatch": 135712523
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135712524,
+          "raw_byte": 191,
+          "prior_running_status": 190,
+          "track": 5,
+          "effective_opcode": 191,
+          "cursor_at_dispatch": 135712525
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135712526,
+          "raw_byte": 130,
+          "prior_running_status": 191,
+          "track": 5,
+          "effective_opcode": 130,
+          "cursor_at_dispatch": 135712527
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135712648,
+          "raw_byte": 188,
+          "prior_running_status": 0,
+          "track": 6,
+          "effective_opcode": 188,
+          "cursor_at_dispatch": 135712649
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135712650,
+          "raw_byte": 189,
+          "prior_running_status": 0,
+          "track": 6,
+          "effective_opcode": 189,
+          "cursor_at_dispatch": 135712651
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135712652,
+          "raw_byte": 190,
+          "prior_running_status": 189,
+          "track": 6,
+          "effective_opcode": 190,
+          "cursor_at_dispatch": 135712653
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135712654,
+          "raw_byte": 191,
+          "prior_running_status": 190,
+          "track": 6,
+          "effective_opcode": 191,
+          "cursor_at_dispatch": 135712655
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135712656,
+          "raw_byte": 130,
+          "prior_running_status": 191,
+          "track": 6,
+          "effective_opcode": 130,
+          "cursor_at_dispatch": 135712657
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135712702,
+          "raw_byte": 188,
+          "prior_running_status": 0,
+          "track": 7,
+          "effective_opcode": 188,
+          "cursor_at_dispatch": 135712703
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135712704,
+          "raw_byte": 190,
+          "prior_running_status": 0,
+          "track": 7,
+          "effective_opcode": 190,
+          "cursor_at_dispatch": 135712705
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135712706,
+          "raw_byte": 191,
+          "prior_running_status": 190,
+          "track": 7,
+          "effective_opcode": 191,
+          "cursor_at_dispatch": 135712707
+        },
+        {
+          "main_call": 0,
+          "source_pointer": 135712708,
+          "raw_byte": 130,
+          "prior_running_status": 191,
+          "track": 7,
+          "effective_opcode": 130,
+          "cursor_at_dispatch": 135712709
+        },
+        {
+          "main_call": 2,
+          "source_pointer": 135711519,
+          "raw_byte": 192,
+          "prior_running_status": 191,
+          "track": 0,
+          "effective_opcode": 192,
+          "cursor_at_dispatch": 135711520
+        },
+        {
+          "main_call": 2,
+          "source_pointer": 135711521,
+          "raw_byte": 132,
+          "prior_running_status": 192,
+          "track": 0,
+          "effective_opcode": 132,
+          "cursor_at_dispatch": 135711522
+        },
+        {
+          "main_call": 2,
+          "source_pointer": 135711711,
+          "raw_byte": 192,
+          "prior_running_status": 191,
+          "track": 1,
+          "effective_opcode": 192,
+          "cursor_at_dispatch": 135711712
+        },
+        {
+          "main_call": 2,
+          "source_pointer": 135711713,
+          "raw_byte": 132,
+          "prior_running_status": 192,
+          "track": 1,
+          "effective_opcode": 132,
+          "cursor_at_dispatch": 135711714
+        },
+        {
+          "main_call": 2,
+          "source_pointer": 135711870,
+          "raw_byte": 192,
+          "prior_running_status": 191,
+          "track": 2,
+          "effective_opcode": 192,
+          "cursor_at_dispatch": 135711871
+        },
+        {
+          "main_call": 2,
+          "source_pointer": 135711872,
+          "raw_byte": 132,
+          "prior_running_status": 192,
+          "track": 2,
+          "effective_opcode": 132,
+          "cursor_at_dispatch": 135711873
+        },
+        {
+          "main_call": 2,
+          "source_pointer": 135711974,
+          "raw_byte": 192,
+          "prior_running_status": 191,
+          "track": 3,
+          "effective_opcode": 192,
+          "cursor_at_dispatch": 135711975
+        },
+        {
+          "main_call": 2,
+          "source_pointer": 135711976,
+          "raw_byte": 132,
+          "prior_running_status": 192,
+          "track": 3,
+          "effective_opcode": 132,
+          "cursor_at_dispatch": 135711977
+        },
+        {
+          "main_call": 2,
+          "source_pointer": 135712396,
+          "raw_byte": 192,
+          "prior_running_status": 191,
+          "track": 4,
+          "effective_opcode": 192,
+          "cursor_at_dispatch": 135712397
+        },
+        {
+          "main_call": 2,
+          "source_pointer": 135712398,
+          "raw_byte": 132,
+          "prior_running_status": 192,
+          "track": 4,
+          "effective_opcode": 132,
+          "cursor_at_dispatch": 135712399
+        },
+        {
+          "main_call": 2,
+          "source_pointer": 135712527,
+          "raw_byte": 192,
+          "prior_running_status": 191,
+          "track": 5,
+          "effective_opcode": 192,
+          "cursor_at_dispatch": 135712528
+        },
+        {
+          "main_call": 2,
+          "source_pointer": 135712529,
+          "raw_byte": 132,
+          "prior_running_status": 192,
+          "track": 5,
+          "effective_opcode": 132,
+          "cursor_at_dispatch": 135712530
+        },
+        {
+          "main_call": 2,
+          "source_pointer": 135712657,
+          "raw_byte": 192,
+          "prior_running_status": 191,
+          "track": 6,
+          "effective_opcode": 192,
+          "cursor_at_dispatch": 135712658
+        },
+        {
+          "main_call": 2,
+          "source_pointer": 135712659,
+          "raw_byte": 132,
+          "prior_running_status": 192,
+          "track": 6,
+          "effective_opcode": 132,
+          "cursor_at_dispatch": 135712660
+        },
+        {
+          "main_call": 2,
+          "source_pointer": 135712709,
+          "raw_byte": 192,
+          "prior_running_status": 191,
+          "track": 7,
+          "effective_opcode": 192,
+          "cursor_at_dispatch": 135712710
+        },
+        {
+          "main_call": 2,
+          "source_pointer": 135712711,
+          "raw_byte": 132,
+          "prior_running_status": 192,
+          "track": 7,
+          "effective_opcode": 132,
+          "cursor_at_dispatch": 135712712
+        },
+        {
+          "main_call": 4,
+          "source_pointer": 135711522,
+          "raw_byte": 187,
+          "prior_running_status": 192,
+          "track": 0,
+          "effective_opcode": 187,
+          "cursor_at_dispatch": 135711523
+        },
+        {
+          "main_call": 4,
+          "source_pointer": 135711524,
+          "raw_byte": 140,
+          "prior_running_status": 192,
+          "track": 0,
+          "effective_opcode": 140,
+          "cursor_at_dispatch": 135711525
+        },
+        {
+          "main_call": 4,
+          "source_pointer": 135711714,
+          "raw_byte": 218,
+          "prior_running_status": 192,
+          "track": 1,
+          "effective_opcode": 218,
+          "cursor_at_dispatch": 135711715
+        },
+        {
+          "main_call": 4,
+          "source_pointer": 135711717,
+          "raw_byte": 140,
+          "prior_running_status": 218,
+          "track": 1,
+          "effective_opcode": 140,
+          "cursor_at_dispatch": 135711718
+        },
+        {
+          "main_call": 4,
+          "source_pointer": 135711873,
+          "raw_byte": 140,
+          "prior_running_status": 192,
+          "track": 2,
+          "effective_opcode": 140,
+          "cursor_at_dispatch": 135711874
+        },
+        {
+          "main_call": 4,
+          "source_pointer": 135711977,
+          "raw_byte": 140,
+          "prior_running_status": 192,
+          "track": 3,
+          "effective_opcode": 140,
+          "cursor_at_dispatch": 135711978
+        },
+        {
+          "main_call": 4,
+          "source_pointer": 135712399,
+          "raw_byte": 140,
+          "prior_running_status": 192,
+          "track": 4,
+          "effective_opcode": 140,
+          "cursor_at_dispatch": 135712400
+        },
+        {
+          "main_call": 4,
+          "source_pointer": 135712530,
+          "raw_byte": 140,
+          "prior_running_status": 192,
+          "track": 5,
+          "effective_opcode": 140,
+          "cursor_at_dispatch": 135712531
+        },
+        {
+          "main_call": 4,
+          "source_pointer": 135712660,
+          "raw_byte": 140,
+          "prior_running_status": 192,
+          "track": 6,
+          "effective_opcode": 140,
+          "cursor_at_dispatch": 135712661
+        },
+        {
+          "main_call": 4,
+          "source_pointer": 135712712,
+          "raw_byte": 136,
+          "prior_running_status": 192,
+          "track": 7,
+          "effective_opcode": 136,
+          "cursor_at_dispatch": 135712713
+        },
+        {
+          "main_call": 22,
+          "source_pointer": 135712713,
+          "raw_byte": 218,
+          "prior_running_status": 192,
+          "track": 7,
+          "effective_opcode": 218,
+          "cursor_at_dispatch": 135712714
+        },
+        {
+          "main_call": 22,
+          "source_pointer": 135712716,
+          "raw_byte": 131,
+          "prior_running_status": 218,
+          "track": 7,
+          "effective_opcode": 131,
+          "cursor_at_dispatch": 135712717
+        },
+        {
+          "main_call": 29,
+          "source_pointer": 135712717,
+          "raw_byte": 189,
+          "prior_running_status": 218,
+          "track": 7,
+          "effective_opcode": 189,
+          "cursor_at_dispatch": 135712718
+        },
+        {
+          "main_call": 29,
+          "source_pointer": 135712719,
+          "raw_byte": 129,
+          "prior_running_status": 189,
+          "track": 7,
+          "effective_opcode": 129,
+          "cursor_at_dispatch": 135712720
+        },
+        {
+          "main_call": 32,
+          "source_pointer": 135711525,
+          "raw_byte": 140,
+          "prior_running_status": 192,
+          "track": 0,
+          "effective_opcode": 140,
+          "cursor_at_dispatch": 135711526
+        },
+        {
+          "main_call": 32,
+          "source_pointer": 135711718,
+          "raw_byte": 210,
+          "prior_running_status": 218,
+          "track": 1,
+          "effective_opcode": 210,
+          "cursor_at_dispatch": 135711719
+        },
+        {
+          "main_call": 32,
+          "source_pointer": 135711721,
+          "raw_byte": 132,
+          "prior_running_status": 210,
+          "track": 1,
+          "effective_opcode": 132,
+          "cursor_at_dispatch": 135711722
+        },
+        {
+          "main_call": 32,
+          "source_pointer": 135711874,
+          "raw_byte": 140,
+          "prior_running_status": 192,
+          "track": 2,
+          "effective_opcode": 140,
+          "cursor_at_dispatch": 135711875
+        },
+        {
+          "main_call": 32,
+          "source_pointer": 135711978,
+          "raw_byte": 140,
+          "prior_running_status": 192,
+          "track": 3,
+          "effective_opcode": 140,
+          "cursor_at_dispatch": 135711979
+        },
+        {
+          "main_call": 32,
+          "source_pointer": 135712400,
+          "raw_byte": 140,
+          "prior_running_status": 192,
+          "track": 4,
+          "effective_opcode": 140,
+          "cursor_at_dispatch": 135712401
+        },
+        {
+          "main_call": 32,
+          "source_pointer": 135712531,
+          "raw_byte": 140,
+          "prior_running_status": 192,
+          "track": 5,
+          "effective_opcode": 140,
+          "cursor_at_dispatch": 135712532
+        },
+        {
+          "main_call": 32,
+          "source_pointer": 135712661,
+          "raw_byte": 140,
+          "prior_running_status": 192,
+          "track": 6,
+          "effective_opcode": 140,
+          "cursor_at_dispatch": 135712662
+        },
+        {
+          "main_call": 32,
+          "source_pointer": 135712720,
+          "raw_byte": 136,
+          "prior_running_status": 189,
+          "track": 7,
+          "effective_opcode": 136,
+          "cursor_at_dispatch": 135712721
+        },
+        {
+          "main_call": 41,
+          "source_pointer": 135711722,
+          "raw_byte": 215,
+          "prior_running_status": 210,
+          "track": 1,
+          "effective_opcode": 215,
+          "cursor_at_dispatch": 135711723
+        },
+        {
+          "main_call": 41,
+          "source_pointer": 135711725,
+          "raw_byte": 136,
+          "prior_running_status": 215,
+          "track": 1,
+          "effective_opcode": 136,
+          "cursor_at_dispatch": 135711726
+        },
+        {
+          "main_call": 50,
+          "source_pointer": 135712721,
+          "raw_byte": 210,
+          "prior_running_status": 189,
+          "track": 7,
+          "effective_opcode": 210,
+          "cursor_at_dispatch": 135712722
+        },
+        {
+          "main_call": 50,
+          "source_pointer": 135712724,
+          "raw_byte": 132,
+          "prior_running_status": 210,
+          "track": 7,
+          "effective_opcode": 132,
+          "cursor_at_dispatch": 135712725
+        },
+        {
+          "main_call": 60,
+          "source_pointer": 135711526,
+          "raw_byte": 168,
+          "prior_running_status": 192,
+          "track": 0,
+          "effective_opcode": 168,
+          "cursor_at_dispatch": 135711527
+        },
+        {
+          "main_call": 60,
+          "source_pointer": 135711726,
+          "raw_byte": 238,
+          "prior_running_status": 215,
+          "track": 1,
+          "effective_opcode": 238,
+          "cursor_at_dispatch": 135711727
+        },
+        {
+          "main_call": 60,
+          "source_pointer": 135711729,
+          "raw_byte": 140,
+          "prior_running_status": 238,
+          "track": 1,
+          "effective_opcode": 140,
+          "cursor_at_dispatch": 135711730
+        },
+        {
+          "main_call": 60,
+          "source_pointer": 135711875,
+          "raw_byte": 168,
+          "prior_running_status": 192,
+          "track": 2,
+          "effective_opcode": 168,
+          "cursor_at_dispatch": 135711876
+        },
+        {
+          "main_call": 60,
+          "source_pointer": 135711979,
+          "raw_byte": 222,
+          "prior_running_status": 192,
+          "track": 3,
+          "effective_opcode": 222,
+          "cursor_at_dispatch": 135711980
+        },
+        {
+          "main_call": 60,
+          "source_pointer": 135711982,
+          "raw_byte": 222,
+          "prior_running_status": 222,
+          "track": 3,
+          "effective_opcode": 222,
+          "cursor_at_dispatch": 135711983
+        },
+        {
+          "main_call": 60,
+          "source_pointer": 135711984,
+          "raw_byte": 144,
+          "prior_running_status": 222,
+          "track": 3,
+          "effective_opcode": 144,
+          "cursor_at_dispatch": 135711985
+        },
+        {
+          "main_call": 60,
+          "source_pointer": 135712401,
+          "raw_byte": 230,
+          "prior_running_status": 192,
+          "track": 4,
+          "effective_opcode": 230,
+          "cursor_at_dispatch": 135712402
+        },
+        {
+          "main_call": 60,
+          "source_pointer": 135712404,
+          "raw_byte": 152,
+          "prior_running_status": 230,
+          "track": 4,
+          "effective_opcode": 152,
+          "cursor_at_dispatch": 135712405
+        },
+        {
+          "main_call": 60,
+          "source_pointer": 135712532,
+          "raw_byte": 230,
+          "prior_running_status": 192,
+          "track": 5,
+          "effective_opcode": 230,
+          "cursor_at_dispatch": 135712533
+        },
+        {
+          "main_call": 60,
+          "source_pointer": 135712535,
+          "raw_byte": 152,
+          "prior_running_status": 230,
+          "track": 5,
+          "effective_opcode": 152,
+          "cursor_at_dispatch": 135712536
+        },
+        {
+          "main_call": 60,
+          "source_pointer": 135712662,
+          "raw_byte": 246,
+          "prior_running_status": 192,
+          "track": 6,
+          "effective_opcode": 246,
+          "cursor_at_dispatch": 135712663
+        },
+        {
+          "main_call": 60,
+          "source_pointer": 135712665,
+          "raw_byte": 168,
+          "prior_running_status": 246,
+          "track": 6,
+          "effective_opcode": 168,
+          "cursor_at_dispatch": 135712666
+        },
+        {
+          "main_call": 60,
+          "source_pointer": 135712725,
+          "raw_byte": 215,
+          "prior_running_status": 210,
+          "track": 7,
+          "effective_opcode": 215,
+          "cursor_at_dispatch": 135712726
+        },
+        {
+          "main_call": 60,
+          "source_pointer": 135712728,
+          "raw_byte": 140,
+          "prior_running_status": 215,
+          "track": 7,
+          "effective_opcode": 140,
+          "cursor_at_dispatch": 135712729
+        }
+      ],
+      "note_prefixes": [
+        {
+          "main_call": 4,
+          "dispatch_index": 58,
+          "length_index": 11,
+          "player": 35651584,
+          "track_pointer": 35717200,
+          "prefix_hex": "da4774",
+          "native_sequence_step": 6,
+          "key_shift": 0,
+          "track": 1,
+          "parsed_length": 11,
+          "pitch": 71,
+          "velocity": 116,
+          "cursor_after_prefix": 135711717,
+          "resolved_rom_source_pointer": 134723380,
+          "resolved_source_equals_rom": true,
+          "resolution_rejected": false,
+          "resolved_descriptor_pointer": 134723380,
+          "resolved_descriptor_hex": "003c00005cf00b08ff00ff59",
+          "resolved_pitch": 71,
+          "native_stack_adjustment": 0
+        },
+        {
+          "main_call": 22,
+          "dispatch_index": 66,
+          "length_index": 11,
+          "player": 35651584,
+          "track_pointer": 35717680,
+          "prefix_hex": "da4764",
+          "native_sequence_step": 14,
+          "key_shift": 0,
+          "track": 7,
+          "parsed_length": 11,
+          "pitch": 71,
+          "velocity": 100,
+          "cursor_after_prefix": 135712716,
+          "resolved_rom_source_pointer": null,
+          "resolved_source_equals_rom": null,
+          "resolution_rejected": false,
+          "resolved_descriptor_pointer": 35717716,
+          "resolved_descriptor_hex": "010000000000000000000000",
+          "resolved_pitch": 71,
+          "native_stack_adjustment": 0
+        },
+        {
+          "main_call": 32,
+          "dispatch_index": 71,
+          "length_index": 3,
+          "player": 35651584,
+          "track_pointer": 35717200,
+          "prefix_hex": "d24730",
+          "native_sequence_step": 18,
+          "key_shift": 0,
+          "track": 1,
+          "parsed_length": 3,
+          "pitch": 71,
+          "velocity": 48,
+          "cursor_after_prefix": 135711721,
+          "resolved_rom_source_pointer": 134723380,
+          "resolved_source_equals_rom": true,
+          "resolution_rejected": false,
+          "resolved_descriptor_pointer": 134723380,
+          "resolved_descriptor_hex": "003c00005cf00b08ff00ff59",
+          "resolved_pitch": 71,
+          "native_stack_adjustment": 0
+        },
+        {
+          "main_call": 41,
+          "dispatch_index": 79,
+          "length_index": 8,
+          "player": 35651584,
+          "track_pointer": 35717200,
+          "prefix_hex": "d74774",
+          "native_sequence_step": 22,
+          "key_shift": 0,
+          "track": 1,
+          "parsed_length": 8,
+          "pitch": 71,
+          "velocity": 116,
+          "cursor_after_prefix": 135711725,
+          "resolved_rom_source_pointer": 134723380,
+          "resolved_source_equals_rom": true,
+          "resolution_rejected": false,
+          "resolved_descriptor_pointer": 134723380,
+          "resolved_descriptor_hex": "003c00005cf00b08ff00ff59",
+          "resolved_pitch": 71,
+          "native_stack_adjustment": 0
+        },
+        {
+          "main_call": 50,
+          "dispatch_index": 81,
+          "length_index": 3,
+          "player": 35651584,
+          "track_pointer": 35717680,
+          "prefix_hex": "d24720",
+          "native_sequence_step": 26,
+          "key_shift": 0,
+          "track": 7,
+          "parsed_length": 3,
+          "pitch": 71,
+          "velocity": 32,
+          "cursor_after_prefix": 135712724,
+          "resolved_rom_source_pointer": 134723380,
+          "resolved_source_equals_rom": true,
+          "resolution_rejected": false,
+          "resolved_descriptor_pointer": 134723380,
+          "resolved_descriptor_hex": "003c00005cf00b08ff00ff59",
+          "resolved_pitch": 71,
+          "native_stack_adjustment": 0
+        },
+        {
+          "main_call": 60,
+          "dispatch_index": 84,
+          "length_index": 31,
+          "player": 35651584,
+          "track_pointer": 35717200,
+          "prefix_hex": "ee537f",
+          "native_sequence_step": 30,
+          "key_shift": 0,
+          "track": 1,
+          "parsed_length": 44,
+          "pitch": 83,
+          "velocity": 127,
+          "cursor_after_prefix": 135711729,
+          "resolved_rom_source_pointer": 134723428,
+          "resolved_source_equals_rom": true,
+          "resolution_rejected": false,
+          "resolved_descriptor_pointer": 134723428,
+          "resolved_descriptor_hex": "003c0000b4f90b08ff00ff59",
+          "resolved_pitch": 83,
+          "native_stack_adjustment": 0
+        },
+        {
+          "main_call": 60,
+          "dispatch_index": 87,
+          "length_index": 15,
+          "player": 35651584,
+          "track_pointer": 35717360,
+          "prefix_hex": "de3c64",
+          "native_sequence_step": 30,
+          "key_shift": 0,
+          "track": 3,
+          "parsed_length": 15,
+          "pitch": 60,
+          "velocity": 100,
+          "cursor_after_prefix": 135711982,
+          "resolved_rom_source_pointer": 134723212,
+          "resolved_source_equals_rom": true,
+          "resolution_rejected": false,
+          "resolved_descriptor_pointer": 134723212,
+          "resolved_descriptor_hex": "003c0000b07e0a08ff00ff59",
+          "resolved_pitch": 60,
+          "native_stack_adjustment": 0
+        },
+        {
+          "main_call": 60,
+          "dispatch_index": 88,
+          "length_index": 15,
+          "player": 35651584,
+          "track_pointer": 35717360,
+          "prefix_hex": "de40",
+          "native_sequence_step": 30,
+          "key_shift": 0,
+          "track": 3,
+          "parsed_length": 15,
+          "pitch": 64,
+          "velocity": 100,
+          "cursor_after_prefix": 135711984,
+          "resolved_rom_source_pointer": 134723224,
+          "resolved_source_equals_rom": true,
+          "resolution_rejected": false,
+          "resolved_descriptor_pointer": 134723224,
+          "resolved_descriptor_hex": "003c00003cb10a08ff00ff59",
+          "resolved_pitch": 64,
+          "native_stack_adjustment": 0
+        },
+        {
+          "main_call": 60,
+          "dispatch_index": 90,
+          "length_index": 23,
+          "player": 35651584,
+          "track_pointer": 35717440,
+          "prefix_hex": "e64364",
+          "native_sequence_step": 30,
+          "key_shift": 0,
+          "track": 4,
+          "parsed_length": 23,
+          "pitch": 67,
+          "velocity": 100,
+          "cursor_after_prefix": 135712404,
+          "resolved_rom_source_pointer": 134723440,
+          "resolved_source_equals_rom": true,
+          "resolution_rejected": false,
+          "resolved_descriptor_pointer": 35717476,
+          "resolved_descriptor_hex": "013c00000200000003000d00",
+          "resolved_pitch": 67,
+          "native_stack_adjustment": 0
+        },
+        {
+          "main_call": 60,
+          "dispatch_index": 92,
+          "length_index": 23,
+          "player": 35651584,
+          "track_pointer": 35717520,
+          "prefix_hex": "e64064",
+          "native_sequence_step": 30,
+          "key_shift": 0,
+          "track": 5,
+          "parsed_length": 23,
+          "pitch": 64,
+          "velocity": 100,
+          "cursor_after_prefix": 135712535,
+          "resolved_rom_source_pointer": 134723536,
+          "resolved_source_equals_rom": true,
+          "resolution_rejected": false,
+          "resolved_descriptor_pointer": 35717556,
+          "resolved_descriptor_hex": "023c00000200000003000d00",
+          "resolved_pitch": 64,
+          "native_stack_adjustment": 0
+        },
+        {
+          "main_call": 60,
+          "dispatch_index": 94,
+          "length_index": 39,
+          "player": 35651584,
+          "track_pointer": 35717600,
+          "prefix_hex": "f63c70",
+          "native_sequence_step": 30,
+          "key_shift": 0,
+          "track": 6,
+          "parsed_length": 68,
+          "pitch": 60,
+          "velocity": 112,
+          "cursor_after_prefix": 135712665,
+          "resolved_rom_source_pointer": 134723716,
+          "resolved_source_equals_rom": true,
+          "resolution_rejected": false,
+          "resolved_descriptor_pointer": 35717636,
+          "resolved_descriptor_hex": "033c000018c4070800000d00",
+          "resolved_pitch": 60,
+          "native_stack_adjustment": 0
+        },
+        {
+          "main_call": 60,
+          "dispatch_index": 96,
+          "length_index": 8,
+          "player": 35651584,
+          "track_pointer": 35717680,
+          "prefix_hex": "d74764",
+          "native_sequence_step": 30,
+          "key_shift": 0,
+          "track": 7,
+          "parsed_length": 8,
+          "pitch": 71,
+          "velocity": 100,
+          "cursor_after_prefix": 135712728,
+          "resolved_rom_source_pointer": 134723380,
+          "resolved_source_equals_rom": true,
+          "resolution_rejected": false,
+          "resolved_descriptor_pointer": 134723380,
+          "resolved_descriptor_hex": "003c00005cf00b08ff00ff59",
+          "resolved_pitch": 71,
+          "native_stack_adjustment": 0
+        }
+      ],
+      "instrument_descriptors": [
+        {
+          "main_call": 0,
+          "dispatch_index": 2,
+          "track_pointer": 35717120,
+          "track": 0,
+          "selector": 1,
+          "source_pointer": 134722444,
+          "raw_hex": "4000000080b3070814c20708"
+        },
+        {
+          "main_call": 0,
+          "dispatch_index": 7,
+          "track_pointer": 35717200,
+          "track": 1,
+          "selector": 5,
+          "source_pointer": 134722492,
+          "raw_hex": "4000000080b30708d4c20708"
+        },
+        {
+          "main_call": 0,
+          "dispatch_index": 12,
+          "track_pointer": 35717280,
+          "track": 2,
+          "selector": 19,
+          "source_pointer": 134722660,
+          "raw_hex": "4000000080b3070874c20708"
+        },
+        {
+          "main_call": 0,
+          "dispatch_index": 17,
+          "track_pointer": 35717360,
+          "track": 3,
+          "selector": 7,
+          "source_pointer": 134722516,
+          "raw_hex": "4000000080b307084cc30708"
+        },
+        {
+          "main_call": 0,
+          "dispatch_index": 22,
+          "track_pointer": 35717440,
+          "track": 4,
+          "selector": 84,
+          "source_pointer": 134723440,
+          "raw_hex": "013c00000200000003000d00"
+        },
+        {
+          "main_call": 0,
+          "dispatch_index": 27,
+          "track_pointer": 35717520,
+          "track": 5,
+          "selector": 92,
+          "source_pointer": 134723536,
+          "raw_hex": "023c00000200000003000d00"
+        },
+        {
+          "main_call": 0,
+          "dispatch_index": 32,
+          "track_pointer": 35717600,
+          "track": 6,
+          "selector": 107,
+          "source_pointer": 134723716,
+          "raw_hex": "033c000018c4070800000d00"
+        },
+        {
+          "main_call": 29,
+          "dispatch_index": 68,
+          "track_pointer": 35717680,
+          "track": 7,
+          "selector": 5,
+          "source_pointer": 134722492,
+          "raw_hex": "4000000080b30708d4c20708"
+        }
+      ],
+      "mmio_writes": []
+    }
+  ],
+  "snapshots": {
+    "file": "audio-defaults/state-before-after.bin",
+    "bytes": 606208,
+    "record_stride": 4736,
+    "sha256": "36baf07b10313987222ab69cf3e92cdff94eef60ecb2bb631794987b031e5eb3"
+  },
+  "code_sha256": [
+    {
+      "start": 467114,
+      "end": 467152,
+      "sha256": "87acef4b3ad685c417030d295bc8de02d62493acd06f260634fcd2bb60989a38"
+    },
+    {
+      "start": 469536,
+      "end": 469556,
+      "sha256": "b8b6f1e2381f90749c008e064e48995cf87a260e1f2adfd3c4e06359c1b860c1"
+    }
+  ],
+  "summary": {
+    "headers": 2,
+    "main_calls": 128,
+    "command_dispatches": 194,
+    "note_prefixes": 20,
+    "initialized_ram_notes": 2
+  }
+}

@@ -16,7 +16,7 @@ except ImportError:
 REGIONS=((0x2200000,64),(0x2210000,1280),(0x2220000,1024))
 STATE_BYTES=sum(n for _,n in REGIONS)
 
-def trace_native(rom,audio):
+def trace_native(rom,audio,main_calls=8):
  p=LoaderProbe(rom);player=0x2200000;tracks=0x2210000;sound=0x2220000;commands=0x30017B0;magic=0x68736D53;events=[];notes=[];mmio=[];pending=[None];fetch=[None];voice_pending=[None];resolve_pending=[None];voice_sources=[{}];voices=[];results=[];tick=[0];states=bytearray()
  
  def capture():return b''.join(bytes(p.cpu.mem_read(a,n)) for a,n in REGIONS)
@@ -49,7 +49,7 @@ def trace_native(rom,audio):
  p.call(0x8071E50,[commands]);assert bytes(p.cpu.mem_read(commands,36*4))==rom[0x7B0A8:0x7B0A8+36*4]
  for h in audio['tables']['headers']:
   state=bytearray(64);state[8]=16;struct.pack_into('<I',state,0x2C,tracks);struct.pack_into('<I',state,0x34,magic);global_state=bytearray(0x400);struct.pack_into('<I',global_state,0,magic);struct.pack_into('<I',global_state,0x34,commands);struct.pack_into('<I',global_state,0x38,0x80722F1);p.cpu.mem_write(player,bytes(state));p.cpu.mem_write(tracks,bytes(16*80));p.cpu.mem_write(sound,bytes(global_state));p.cpu.mem_write(0x3007FF0,struct.pack('<I',sound));events.clear();notes.clear();voices.clear();voice_sources[0].clear();mmio.clear();p.call(0x8072E14,[player,0x8000000+h['rom_offset']]);steps=[]
-  for t in range(8):
+  for t in range(main_calls):
    tick[0]=t;before=capture();p.call(0x8072014,[player]);after=capture();state_offset=len(states);states.extend(before+after);steps.append(dict(call=t,snapshot_offset=state_offset,before_sha256=sha(before),after_sha256=sha(after),player_status=int.from_bytes(p.cpu.mem_read(player+4,4),'little'),native_step_counter=int.from_bytes(p.cpu.mem_read(player+0xC,4),'little'),track_cursors=[p.words(tracks+i*80+0x40,1)[0] for i in range(h['count_byte'])]))
   assert pending[0] is None and fetch[0] is None and voice_pending[0] is None and resolve_pending[0] is None
   results.append(dict(header_id=h['id'],steps=steps,commands=list(events),note_prefixes=list(notes),instrument_descriptors=list(voices),mmio_writes=list(mmio)))

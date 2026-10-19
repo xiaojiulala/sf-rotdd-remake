@@ -72,6 +72,7 @@ def library_readme(root, registry, index):
 
 ## 入口
 
+- [原初始化默认音色](AUDIO-DEFAULTS.md) · [两个默认描述用例](audio-defaults.json)。记录无 program 选择时的原 RAM 描述，保留转换差异；未渲染声音。
 - [原音色与样本字节](AUDIO-SAMPLES.md) · [候选、拒绝与原始来源](audio-samples.json)。1,152 个原重定向用例，102 个 ROM 样本源；保留未解释候选，未渲染声音。
 - [原序列前段与音色描述](AUDIO-SEQUENCES.md) · [逐次命令和来源](audio-sequences.json)。122 个头部的有界原程序前段、103 个 ROM 描述源；通道分配隔离，未渲染声音。
 - [原驱动读取音频头部](AUDIO-HEADERS.md) · [轨道容量、优先级与原写入](audio-headers.json)。976 个原生用例，三块完整状态与原辅助函数；未推进序列或渲染声音。
@@ -187,6 +188,7 @@ python tools/catalog_audio_index.py --rom rom/sf_rotdd.gba --src out/rotdd-final
 python tools/trace_audio_headers.py --rom rom/sf_rotdd.gba --src out/rotdd-final
 python tools/trace_audio_sequences.py --rom rom/sf_rotdd.gba --src out/rotdd-final
 python tools/catalog_audio_samples.py --rom rom/sf_rotdd.gba --src out/rotdd-final
+python tools/trace_audio_defaults.py --rom rom/sf_rotdd.gba --src out/rotdd-final
 # 整理全部已提取图形，保留原始文件并生成逐帧/动画查看包
 python tools/audit_original_library.py --src out/rotdd-final --out build/original-library-organized
 python tools/audit_original_library.py --check
@@ -215,6 +217,7 @@ python tools/catalog_audio_index.py --check
 python tools/trace_audio_headers.py --check
 python tools/trace_audio_sequences.py --check
 python tools/catalog_audio_samples.py --check
+python tools/trace_audio_defaults.py --check
 ```
 
 本地完整原素材查看页：`out/rotdd-final/catalog.html`。索引内 `extraction_relative_*` 路径相对于该解包目录，并非仓库中已提交的图片链接。
