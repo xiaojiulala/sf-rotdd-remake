@@ -156,6 +156,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 7
           name: windows-build-logs
           path: |
             import.log
@@ -181,11 +182,13 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
+          retention-days: 7
           name: sf_rotdd_hd_demo_windows
           path: build/windows
 
       - uses: actions/upload-artifact@v4
         with:
+          retention-days: 7
           name: art-handoff-demo-v1
           path: build/art-handoff.zip
 
@@ -246,11 +249,13 @@ jobs:
           git diff --exit-code -- art/library/original-classification.json art/library/CLASSIFICATION.md art/library/original-audit.json art/library/AUDIT.md art/library/original-investigation.json art/library/INVESTIGATION.md art/library/scene-events.json art/library/SCENE-EVENTS.md art/library/scene-states.json art/library/SCENE-STATES.md art/library/people-ui.json art/library/PEOPLE-UI.md art/library/battle-graphics.json art/library/BATTLE-GRAPHICS.md art/library/battle-actions.json art/library/BATTLE-ACTIONS.md art/library/battle-records.json art/library/BATTLE-RECORDS.md art/library/script-battles.json art/library/SCRIPT-BATTLES.md art/library/regular-record-writer.json art/library/REGULAR-RECORD-WRITER.md art/library/initial-characters.json art/library/INITIAL-CHARACTERS.md art/library/name-glyphs.json art/library/NAME-GLYPHS.md
       - uses: actions/upload-artifact@v4
         with:
+          retention-days: 7
           name: original-assets-classified
           path: build/original-library.zip
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
+          retention-days: 7
           name: original-assets-organized
           path: build/original-library-organized.zip
           if-no-files-found: error
