@@ -119631,6 +119631,7 @@
   "text_pool_sha256": "c3a0611deeb7fa099cdbf854a6b296715cf09a4e702862f7b0810ceafd427b52",
   "text_formatter_sha256": "6b24ec5e13a11ea0fee5b95d46c876f7de96e6742fcd9c2c1967ef80b71684a8",
   "text_display_sha256": "65bc30b67363c6cc8e031f721961a891891f987e8f4d914450925391cb1c3a57",
+  "character_classes_sha256": "de7b0dcfd453fed66eceaa23d481d53754f6a216f2460611213b93b8a79abc6f",
   "standalone_backgrounds": [
     {
       "id": "rom.resource.00321DF4.CHAR",

@@ -216,6 +216,7 @@ def build(root, src):
         "text_pool_sha256":digest(root/"art/library/text-pool.json"),
         "text_formatter_sha256":digest(root/"art/library/text-formatter.json"),
         "text_display_sha256":digest(root/"art/library/text-display.json"),
+        "character_classes_sha256":digest(root/"art/library/character-classes.json"),
         "standalone_backgrounds":investigation["backgrounds"],"base_variant_warnings":investigation["base_variant_warnings"],
         "resource_scene_references":[{"id":key,"scene_selector_ids":sorted(value)} for key,value in sorted(reverse.items())],
         "duplicates":duplicates,"timing":{"unit":"raw_update_counter","seconds_verified":False,"preview_loop_is_original_behavior":False},
@@ -259,6 +260,8 @@ def validate(root,data):
         raise ValueError('stale text formatter reference')
     if data['text_display_sha256'] != digest(root/'art/library/text-display.json'):
         raise ValueError('stale text display reference')
+    if data['character_classes_sha256'] != digest(root/'art/library/character-classes.json'):
+        raise ValueError('stale character classes reference')
     expected = {e["id"] for e in classified["entries"] if e["kind"]=="sprite"}
     if len(groups) != len(expected) or {g["id"] for g in groups} != expected:
         raise ValueError("audit sprite coverage mismatch")
@@ -350,7 +353,9 @@ def package(root,src,target,data):
         raise ValueError('text formatter files differ from registered data')
     if digest(src/'text-display/manifest.json') != digest(root/'art/library/text-display.json'):
         raise ValueError('text display files differ from registered data')
-    for folder in ("resources","scenes","investigation","scene-states","people-ui","battle-graphics","battle-actions","battle-records","script-battles","regular-record-writer","initial-characters","name-glyphs","character-names","text-pool","text-formatter","text-display"):
+    if digest(src/'character-classes/manifest.json') != digest(root/'art/library/character-classes.json'):
+        raise ValueError('class/promotion files differ from registered data')
+    for folder in ("resources","scenes","investigation","scene-states","people-ui","battle-graphics","battle-actions","battle-records","script-battles","regular-record-writer","initial-characters","name-glyphs","character-names","text-pool","text-formatter","text-display","character-classes"):
         for path in sorted((src/folder).rglob("*")):
             if path.is_file():
                 relative = path.relative_to(src)
@@ -410,6 +415,25 @@ def package(root,src,target,data):
             entry['initial_character_name_refs']=initial_name_refs[entry['id']]
             entry['label']+=' / 初始化槽视觉转录：'+'、'.join(f"{n['slot_id']}·{n['display_transcription']}" for n in initial_name_refs[entry['id']])
     classified['character_name_summary']=name_data['summary']
+    class_data=read(root/'art/library/character-classes.json')
+    promotion_refs=defaultdict(list)
+    name_by_slot={n['slot_id']:n for n in name_data['entries']}
+    for case in class_data['promotion_cases']:
+        if case['mode']!='initial_level':continue
+        for phase,class_key in [('before','class_before'),('after','class_after')]:
+            graph=case['graphics_'+phase]
+            for key in ('map_resource_id','portrait_resource_id','battle_resource_id'):
+                promotion_refs[graph[key]].append(dict(slot_id=case['slot_id'],phase=phase,class_id=case[class_key],
+                    display_transcription=name_by_slot[case['slot_id']]['display_transcription'],level_predicate=case['predicates_before']['level'],
+                    case_id=case['id'],scope='controlled original conversion; full UI eligibility unverified'))
+    for entry in classified['entries']:
+        refs=promotion_refs.get(entry['id'])
+        if refs:
+            entry['controlled_promotion_refs']=refs
+            if 'initial_character_name_refs' not in entry:
+                after=[r for r in refs if r['phase']=='after']
+                if after:entry['label']+=' / 受控转换：'+'、'.join(f"{r['slot_id']}·{r['display_transcription']}" for r in after)
+    classified['controlled_class_summary']=class_data['summary']
     classified["organized"] = True
     state_data=read(root/"art/library/scene-states.json")
     classified["categories"].append({"id":"script_map_state","name":"脚本地图状态预览（触发条件未验证）"})
@@ -428,14 +452,14 @@ def package(root,src,target,data):
     classified["summary"]=summarize(classified["entries"])
     classified["audit_summary"] = data["summary"]
     text = (root/"tools/templates/original-classification.html").read_text(encoding="utf-8")
-    text=text.replace('<div id="summary"', '<p><a href="people-ui/index.html">人物加载编号与界面全形态核对</a> · <a href="battle-graphics/index.html">战斗图形与条件分支核对</a> · <a href="battle-actions/index.html">第二战斗入口与动作请求</a> · <a href="battle-records/index.html">记录与动画边界检查</a> · <a href="script-battles/index.html">原脚本演出记录</a> · <a href="text-display/index.html">显示分发与行限</a> · <a href="text-formatter/index.html">文本格式化占位符</a> · <a href="text-pool/index.html">汉化文本与字形候选</a> · <a href="character-names/index.html">姓名与人物素材检索</a> · <a href="name-glyphs/index.html">姓名原字形</a> · <a href="initial-characters/index.html">ROM 初始化角色与名称编码</a> · <a href="regular-record-writer/index.html">常规记录字段结构</a> · <a href="PEOPLE-UI.md">素材覆盖台账</a></p><div id="summary"')
+    text=text.replace('<div id="summary"', '<p><a href="people-ui/index.html">人物加载编号与界面全形态核对</a> · <a href="battle-graphics/index.html">战斗图形与条件分支核对</a> · <a href="battle-actions/index.html">第二战斗入口与动作请求</a> · <a href="battle-records/index.html">记录与动画边界检查</a> · <a href="script-battles/index.html">原脚本演出记录</a> · <a href="character-classes/index.html">职业与转职素材</a> · <a href="text-display/index.html">显示分发与行限</a> · <a href="text-formatter/index.html">文本格式化占位符</a> · <a href="text-pool/index.html">汉化文本与字形候选</a> · <a href="character-names/index.html">姓名与人物素材检索</a> · <a href="name-glyphs/index.html">姓名原字形</a> · <a href="initial-characters/index.html">ROM 初始化角色与名称编码</a> · <a href="regular-record-writer/index.html">常规记录字段结构</a> · <a href="PEOPLE-UI.md">素材覆盖台账</a></p><div id="summary"')
     (target/"index.html").write_text(text.replace("__CLASSIFICATION_DATA__",json.dumps(classified,ensure_ascii=False).replace("<","\\u003c")),encoding="utf-8")
     (target/"audit.json").write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     (target/"AUDIT.md").write_text(report(data),encoding="utf-8")
     (target/"README.txt").write_text("这是已提取图形资源整理包，不等于全游戏素材齐全。\n打开 index.html 浏览分类、全部形态与原始动画帧序。\n原 35 个无 FORM 图形块已确认为背景，图片保存在 investigation/backgrounds。25 个增量入口已有脚本主图、槽号与坐标关联，47 个单补丁状态提供前后和位置框对比；条件与累计事件顺序未验证。\n场景 001 的三组同槽配对图仅供预览，不代表已确认默认状态。动画秒数尚待确认。\n音乐、音效与完整事件语义尚未清点；汉化文本池及字形候选已建档，控制码和完整文本覆盖待核对。\n",encoding="utf-8")
     for source,name in [(root/"art/library/INVESTIGATION.md","INVESTIGATION.md"),(root/"art/library/semantic-reviews.json","semantic-reviews.json"),(root/"art/library/SEMANTIC-REVIEW.md","SEMANTIC-REVIEW.md")]:
         shutil.copyfile(source,target/name);files.append(target/name)
-    for name in ("scene-events.json","SCENE-EVENTS.md","scene-states.json","SCENE-STATES.md","people-ui.json","PEOPLE-UI.md","battle-graphics.json","BATTLE-GRAPHICS.md","battle-actions.json","BATTLE-ACTIONS.md","battle-records.json","BATTLE-RECORDS.md","script-battles.json","SCRIPT-BATTLES.md","regular-record-writer.json","REGULAR-RECORD-WRITER.md","initial-characters.json","INITIAL-CHARACTERS.md","name-glyphs.json","NAME-GLYPHS.md","name-transcriptions.json","character-names.json","CHARACTER-NAMES.md","text-pool.json","TEXT-POOL.md","text-formatter.json","TEXT-FORMATTER.md","text-display.json","TEXT-DISPLAY.md"):
+    for name in ("scene-events.json","SCENE-EVENTS.md","scene-states.json","SCENE-STATES.md","people-ui.json","PEOPLE-UI.md","battle-graphics.json","BATTLE-GRAPHICS.md","battle-actions.json","BATTLE-ACTIONS.md","battle-records.json","BATTLE-RECORDS.md","script-battles.json","SCRIPT-BATTLES.md","regular-record-writer.json","REGULAR-RECORD-WRITER.md","initial-characters.json","INITIAL-CHARACTERS.md","name-glyphs.json","NAME-GLYPHS.md","name-transcriptions.json","character-names.json","CHARACTER-NAMES.md","text-pool.json","TEXT-POOL.md","text-formatter.json","TEXT-FORMATTER.md","text-display.json","TEXT-DISPLAY.md","character-classes.json","CHARACTER-CLASSES.md"):
         shutil.copyfile(root/"art/library"/name,target/name);files.append(target/name)
     files += [target/name for name in ("index.html","audit.json","AUDIT.md","README.txt")]
     checksums = [hashlib.sha256(p.read_bytes()).hexdigest()+"  "+p.relative_to(target).as_posix() for p in files]
