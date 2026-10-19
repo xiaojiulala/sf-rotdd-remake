@@ -119633,6 +119633,7 @@
   "text_display_sha256": "65bc30b67363c6cc8e031f721961a891891f987e8f4d914450925391cb1c3a57",
   "character_classes_sha256": "de7b0dcfd453fed66eceaa23d481d53754f6a216f2460611213b93b8a79abc6f",
   "map_attributes_sha256": "243e69fabc1c314b69a05446e3e7f4966a6c9ef445723d519fd0359bde4ddf60",
+  "incremental_attributes_sha256": "444b861bb79ad79d2d2f3bc1b41243dcf1ab03b7bb623824527da380e3d0d7fc",
   "standalone_backgrounds": [
     {
       "id": "rom.resource.00321DF4.CHAR",
@@ -125706,7 +125707,8 @@
       "text_display_dispatch",
       "initialized_character_classes",
       "controlled_promotion_graphics",
-      "base_map_attribute_readers"
+      "base_map_attribute_readers",
+      "incremental_attribute_sources_and_single_patch_readers"
     ],
     "not_audited": [
       "music",
