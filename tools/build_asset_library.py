@@ -72,6 +72,7 @@ def library_readme(root, registry, index):
 
 ## 入口
 
+- [原驱动读取音频头部](AUDIO-HEADERS.md) · [轨道容量、优先级与原写入](audio-headers.json)。976 个原生用例，三块完整状态与原辅助函数；未推进序列或渲染声音。
 - [原音频索引与选择路由](AUDIO-INDEX.md) · [原表、头部候选与原生调用记录](audio-index.json)。163 个 driver 候选项、122 个不同头部；未解码序列、音色、样本或实际播放。
 - [原地图查询路线与动作写入](MAP-QUERY-ROUTES.md) · [六点、相邻、真实串联与动作字段](map-query-routes.json)。1,454 个原生用例；保留服务隔离和最终提交边界，不作完整移动规则。
 - [原对象检索与地图素材关联](OBJECT-QUERIES.md) · [完整对象快照、查询与原写入](object-queries.json)。1,248 个用例，六个地图标识；正式名称及完整移动仍待查。
@@ -181,6 +182,7 @@ python tools/catalog_layer_exchange.py --rom rom/sf_rotdd.gba --src out/rotdd-fi
 python tools/catalog_object_queries.py --rom rom/sf_rotdd.gba --src out/rotdd-final
 python tools/trace_map_query_routes.py --rom rom/sf_rotdd.gba --src out/rotdd-final
 python tools/catalog_audio_index.py --rom rom/sf_rotdd.gba --src out/rotdd-final
+python tools/trace_audio_headers.py --rom rom/sf_rotdd.gba --src out/rotdd-final
 # 整理全部已提取图形，保留原始文件并生成逐帧/动画查看包
 python tools/audit_original_library.py --src out/rotdd-final --out build/original-library-organized
 python tools/audit_original_library.py --check
@@ -206,6 +208,7 @@ python tools/catalog_layer_exchange.py --check
 python tools/catalog_object_queries.py --check
 python tools/trace_map_query_routes.py --check
 python tools/catalog_audio_index.py --check
+python tools/trace_audio_headers.py --check
 ```
 
 本地完整原素材查看页：`out/rotdd-final/catalog.html`。索引内 `extraction_relative_*` 路径相对于该解包目录，并非仓库中已提交的图片链接。
