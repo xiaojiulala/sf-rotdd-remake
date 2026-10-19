@@ -119640,6 +119640,7 @@
   "audio_index_sha256": "cfe6bc4469315f5509c74b954e69e17ecc7898a78f45b3492dc8bbbdccf380c8",
   "audio_headers_sha256": "a3e7c67263374dcd48cf322e2a02d28f4cc4290525fa5aaad14df5aa8e0f8ae6",
   "audio_sequences_sha256": "d34611a9f5df6fa25d28173610e05e4ca3b2c0f4d5b83ee0ea1d56eb18b79927",
+  "audio_samples_sha256": "ba6b5a399e6480f84212df64a30a3f1034f8f27b5dc0edd2971e26bcec0c6a4d",
   "standalone_backgrounds": [
     {
       "id": "rom.resource.00321DF4.CHAR",
@@ -125720,7 +125721,8 @@
       "controlled_six_point_neighbor_connected_and_action_queries",
       "audio_pointer_index_and_selector_routes",
       "audio_driver_header_reads_and_controlled_track_setup",
-      "bounded_audio_sequence_prefix_and_rom_descriptor_resolution"
+      "bounded_audio_sequence_prefix_and_rom_descriptor_resolution",
+      "bounded_audio_bank_candidates_and_original_sample_sources"
     ],
     "not_audited": [
       "complete_audio_sequence_instrument_sample_coverage",
