@@ -119636,6 +119636,7 @@
   "incremental_attributes_sha256": "444b861bb79ad79d2d2f3bc1b41243dcf1ab03b7bb623824527da380e3d0d7fc",
   "layer_exchange_sha256": "ef4e5d4418e31d6cc15c38e001faad14d3281d1039ffb939fc08020173235921",
   "object_queries_sha256": "f0e5398a12b7a04f0b90cea05b27357165343d22638a3b63db7e3700caaa7346",
+  "map_query_routes_sha256": "bdc2a2f75996cb5c08842f62dd9e6a2a99c69379d4fb95606de4ee6aa8bea9e0",
   "standalone_backgrounds": [
     {
       "id": "rom.resource.00321DF4.CHAR",
@@ -125712,7 +125713,8 @@
       "base_map_attribute_readers",
       "incremental_attribute_sources_and_single_patch_readers",
       "bg1_bg10_map_word_exchanges",
-      "controlled_object_bounds_search_and_graphic_selector_bridge"
+      "controlled_object_bounds_search_and_graphic_selector_bridge",
+      "controlled_six_point_neighbor_connected_and_action_queries"
     ],
     "not_audited": [
       "music",
