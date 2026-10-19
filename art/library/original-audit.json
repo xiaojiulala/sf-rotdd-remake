@@ -119627,6 +119627,7 @@
   "regular_record_writer_sha256": "b05cc6cbe036112152e0898cdd0390a48b991a0324b80ab9b6bb008297f0a7bc",
   "initial_characters_sha256": "9ee81b5ea2997f316334086115203292dcb8a75ebd3668ac4887e2ef1d61dd0c",
   "name_glyphs_sha256": "b32718dbc3e51b4958a5e8262e70d58616360c7fcc61fb0f9dc27029a77f01a7",
+  "character_names_sha256": "bf4b2b7b2721f6fe2f432e4b877e1cec16d344408a24500a164d8a8b48898860",
   "standalone_backgrounds": [
     {
       "id": "rom.resource.00321DF4.CHAR",

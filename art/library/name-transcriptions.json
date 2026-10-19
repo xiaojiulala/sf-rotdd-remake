@@ -1,0 +1,491 @@
+{
+  "schema_version": 1,
+  "source_sha256": "b32718dbc3e51b4958a5e8262e70d58616360c7fcc61fb0f9dc27029a77f01a7",
+  "review_date": "2026-10-19",
+  "reviewer": "Codex visual inspection",
+  "contract": {
+    "method": "direct_visual_review_of_extracted_glyph_pixels",
+    "original_unicode_table_recovered": false,
+    "independent_human_review_completed": false
+  },
+  "glyph_reviews": [
+    {
+      "token": 59,
+      "raw_sha256": "d7f8971598a92819be251e531beaec510b67569a7612b80050fd235e169d4f40",
+      "status": "visual_transcription",
+      "unicode": "Q",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 274,
+      "raw_sha256": "3ea3b0908cbe7ef3816c3cd4a10d0cd09924e42953b912858dc98ad6724b678e",
+      "status": "visual_transcription",
+      "unicode": "阿",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 275,
+      "raw_sha256": "8f2f01ff32650f49a6165821b3bf664591692a347409f3f56f34b1268605b52f",
+      "status": "visual_transcription",
+      "unicode": "安",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 276,
+      "raw_sha256": "f98cbccbfa27bc35b286118b87d40e33aed97aa1fec026ebc384134375604279",
+      "status": "visual_transcription",
+      "unicode": "巴",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 277,
+      "raw_sha256": "2537041e293e4b5630897f50e03b91944716c5bfabcf1bdab1a4e51a9ab93a4c",
+      "status": "visual_transcription",
+      "unicode": "半",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 279,
+      "raw_sha256": "9c0e2f092e277268fc32c91b339c1de4e428cebcc19feaeffd5e3573bb6d2cb1",
+      "status": "visual_transcription",
+      "unicode": "藏",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 280,
+      "raw_sha256": "542fc7ec3781a9e64f5144f8267bce010fc69eab7d10a6e7b37359007254ec67",
+      "status": "visual_transcription",
+      "unicode": "赤",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 281,
+      "raw_sha256": "2c024520d130437a9f7ad234f2c2a4f67c33e39077b0102dbea89d4d00f19075",
+      "status": "needs_review",
+      "unicode": null,
+      "candidates": [
+        "茂"
+      ],
+      "note": "12×12 字形的部件容易混淆，保留候选，待结合更多原文或人工复核。"
+    },
+    {
+      "token": 282,
+      "raw_sha256": "8e426e0477a84a57c226803e1c6a8faecd10eec92c4ae522e9d97b081a99d9d8",
+      "status": "visual_transcription",
+      "unicode": "黛",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 283,
+      "raw_sha256": "7509af303c12660bd7ca9b10e01f30215b0258a5c1cedb7700be01cf8b654f9a",
+      "status": "visual_transcription",
+      "unicode": "当",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 284,
+      "raw_sha256": "c8e53f1214432a15022282877d22f51c5864e84fe623c942c75fc836aa5edc89",
+      "status": "visual_transcription",
+      "unicode": "多",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 285,
+      "raw_sha256": "ad241cb60329ae93880cc6bb6367c51de540aead760a9eceec718123cc081c90",
+      "status": "visual_transcription",
+      "unicode": "恩",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 286,
+      "raw_sha256": "8f985a2763a7805623c105ff05b9ce7efb567d0dda56d01c92cfafc73bdde20d",
+      "status": "visual_transcription",
+      "unicode": "尔",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 287,
+      "raw_sha256": "7f48806d8b158f56d3db617897e484209f725b2e2074733f9d0c34e25c422c39",
+      "status": "visual_transcription",
+      "unicode": "凡",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 288,
+      "raw_sha256": "ae340c79d4724092f652f5cdc1745d18bed7370ad96df6a94689c8e9ccbe5e14",
+      "status": "visual_transcription",
+      "unicode": "夫",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 289,
+      "raw_sha256": "55b777d8e92d5feab6d5e33bc2f831ef825e7d7a11bb79ec148d26c691b3a52d",
+      "status": "visual_transcription",
+      "unicode": "冈",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 290,
+      "raw_sha256": "cfc8b45f40067ca174bd89524744f5343b52ae90bd7dbe64b57915708bf50042",
+      "status": "visual_transcription",
+      "unicode": "戈",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 291,
+      "raw_sha256": "fdea19724135fe1c11f345553ffd12a82601626a15c536dad5e18dad2db3163c",
+      "status": "visual_transcription",
+      "unicode": "贡",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 292,
+      "raw_sha256": "a3e57886ae7dc873d28ecb1e29cc608e0484fcd391f0e6d196c95dd6b47baffb",
+      "status": "visual_transcription",
+      "unicode": "古",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 293,
+      "raw_sha256": "c3953b461e644f3ae1eb2b200eb8ffc3904c89b8d9d4e0707fd45bf7504af36d",
+      "status": "visual_transcription",
+      "unicode": "汉",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 294,
+      "raw_sha256": "37a3e3b210992d781f985cf27bb1aefa03a8ab4de56a93fdbfc776851f59f614",
+      "status": "visual_transcription",
+      "unicode": "基",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 295,
+      "raw_sha256": "dc40ae653feda7e4578fc5d602e32f87aed05b21f93d63a3fc7d3f5fe18e040c",
+      "status": "visual_transcription",
+      "unicode": "卡",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 296,
+      "raw_sha256": "846aa875068bc35cc4873ccf4e87405f6bc0d512ac68be2c82f2a4476a8727f0",
+      "status": "visual_transcription",
+      "unicode": "柯",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 297,
+      "raw_sha256": "e81c8a5483a1f6e6df851236fb05d29ae4366c33a73039c02b0ba8f491dd3eb2",
+      "status": "visual_transcription",
+      "unicode": "科",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 298,
+      "raw_sha256": "ec69628eba6e5419afbd63438ff998b531d867ab76da42e29b6e5a869eeef488",
+      "status": "visual_transcription",
+      "unicode": "克",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 299,
+      "raw_sha256": "fb0d6c20579516ad954fac0370a09eac5413d7af016e8ff6e5a331398bb5e2f8",
+      "status": "visual_transcription",
+      "unicode": "拉",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 300,
+      "raw_sha256": "6b0b111159a0e7ccf0d447e779e8ada5cf890012213416c763a92b9c182c24e8",
+      "status": "visual_transcription",
+      "unicode": "莱",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 301,
+      "raw_sha256": "b113b36e7f784eb5f082d68fe444deec685c99b3a65794a0b443ee6a2b68a517",
+      "status": "visual_transcription",
+      "unicode": "乐",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 303,
+      "raw_sha256": "70c90760e0aad4b338e0850a33ea1b94f193ae163665b7992f767f483ecba1dd",
+      "status": "visual_transcription",
+      "unicode": "莉",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 304,
+      "raw_sha256": "d575a99264fcd47c50552cd8cb896f6c2752a0d56e97306f6100800002d0da52",
+      "status": "needs_review",
+      "unicode": null,
+      "candidates": [
+        "列",
+        "刃"
+      ],
+      "note": "12×12 字形的部件容易混淆，保留候选，待结合更多原文或人工复核。"
+    },
+    {
+      "token": 305,
+      "raw_sha256": "42513f5a679bb560eef60fce6917302c081cbe355a8445eef3e8dc7ba5bb3212",
+      "status": "visual_transcription",
+      "unicode": "洛",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 306,
+      "raw_sha256": "a372e42b9e5fd2728b4bc93976fcaff69b8f6685231ab5ce2a60306cdd014832",
+      "status": "visual_transcription",
+      "unicode": "马",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 307,
+      "raw_sha256": "56f0e07a3a8b318a86d5ca9f2565c666a13c9bbb4a4dff90160eb2e04a59bc7e",
+      "status": "visual_transcription",
+      "unicode": "梅",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 308,
+      "raw_sha256": "3a6ec4602718c7fad0a71e2495ce6f72622e90699a7b2d6ffc457bf98b31c2ae",
+      "status": "visual_transcription",
+      "unicode": "蒙",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 309,
+      "raw_sha256": "a92d7abf7c2d0118e5e684a15a3d9fc10df9ebb724858d90972c797ddc17f16b",
+      "status": "visual_transcription",
+      "unicode": "明",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 310,
+      "raw_sha256": "c28f6945d082d485328e49ee5bd7a66cdcf19a0698a338c7104e5c21b51e3f7a",
+      "status": "visual_transcription",
+      "unicode": "娜",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 311,
+      "raw_sha256": "404fa6ae932f858bdb0d52969371a19bf820da03b4cd1059af79f5f771b4806c",
+      "status": "visual_transcription",
+      "unicode": "内",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 312,
+      "raw_sha256": "4d6f73d2b36553bd10637db7828e8beaf912e289b3624b6863d9068c9e0ffd75",
+      "status": "visual_transcription",
+      "unicode": "欧",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 313,
+      "raw_sha256": "4252e582cb18220e7b5f00892229761d1ef26bed70472fc054f60c809a20a613",
+      "status": "visual_transcription",
+      "unicode": "帕",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 314,
+      "raw_sha256": "cee3b70ec6fa6e2ad221ee207abf9e6060c9a2cbb6cb1fc2913050e363fa07d0",
+      "status": "visual_transcription",
+      "unicode": "佩",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 315,
+      "raw_sha256": "d443175bca62d887c86e38065d9714f1095e9e7097dcfa91b7ab1f74f1bddfed",
+      "status": "needs_review",
+      "unicode": null,
+      "candidates": [
+        "薄",
+        "博"
+      ],
+      "note": "12×12 字形的部件容易混淆，保留候选，待结合更多原文或人工复核。"
+    },
+    {
+      "token": 316,
+      "raw_sha256": "1cb22426e21acbfa8e9d810041118e4890872d86c64da53d1c183242e3e710cd",
+      "status": "needs_review",
+      "unicode": null,
+      "candidates": [
+        "基",
+        "其"
+      ],
+      "note": "12×12 字形的部件容易混淆，保留候选，待结合更多原文或人工复核。"
+    },
+    {
+      "token": 317,
+      "raw_sha256": "87c2abde17e6697b28b3ad0e09bb6d2a135863462378b3627eba87d00d0939ac",
+      "status": "visual_transcription",
+      "unicode": "瑟",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 318,
+      "raw_sha256": "00b71442ff57e11ea2abc877260fc2aa53fd34b04fb4e9a23a63952d288241f2",
+      "status": "visual_transcription",
+      "unicode": "莎",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 319,
+      "raw_sha256": "fea6e869cdda233ba2eb3ee7bcbfe86b8233d39f699d7e541a0b83460f21ca33",
+      "status": "visual_transcription",
+      "unicode": "斯",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 320,
+      "raw_sha256": "dc458666615f2db4a25d4dec65bce9fe1418eca5ebddd971a403b59c08323a27",
+      "status": "visual_transcription",
+      "unicode": "苏",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 321,
+      "raw_sha256": "34ac5c6b8f402019bfcde53d8b1f98a46c81deb4848a9b64af0351101ad097cf",
+      "status": "visual_transcription",
+      "unicode": "塔",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 322,
+      "raw_sha256": "72607f9ded818af6ff78e0e27d4faff38cef013888e50fbd736590d43658a5c6",
+      "status": "visual_transcription",
+      "unicode": "特",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 323,
+      "raw_sha256": "0106914c2bf373a67678fab7168da1eb37b71a9a17d2c25a6c725ae3cd72a714",
+      "status": "visual_transcription",
+      "unicode": "托",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 324,
+      "raw_sha256": "1b5e40ce67715112c38c630f8cec1086dc4425b94a7716c59440367a6fbb321b",
+      "status": "visual_transcription",
+      "unicode": "乌",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 325,
+      "raw_sha256": "84498cf2e8229898b1eae04bad98215bef515ea5244a2496378e800c7cf3dae4",
+      "status": "visual_transcription",
+      "unicode": "武",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 326,
+      "raw_sha256": "98b3e51a77e9fd87e21c16fa7c4ebdfb025bdc9e32ef6768a2d08edec284729e",
+      "status": "visual_transcription",
+      "unicode": "亚",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 327,
+      "raw_sha256": "f6b78a29a5d123aa90a2c08fca44bd3f9f0cd0f948ddb5a8fff5225c6b9f3c1c",
+      "status": "visual_transcription",
+      "unicode": "蒂",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 328,
+      "raw_sha256": "225dc1c00cb2192211c136a004d4f2c7bd35a6ccf9159530fcee99cdbc4f00e9",
+      "status": "needs_review",
+      "unicode": null,
+      "candidates": [
+        "成",
+        "依"
+      ],
+      "note": "12×12 字形的部件容易混淆，保留候选，待结合更多原文或人工复核。"
+    },
+    {
+      "token": 329,
+      "raw_sha256": "0ab00d50a6fc56213e9264a3990cf32f46a8024e62992fb19cabc6c901f54398",
+      "status": "visual_transcription",
+      "unicode": "约",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 1614,
+      "raw_sha256": "cfcf93061044b91866721ba9d1c31b6909e4d8f8f3990b7e1bf0d17debe795c8",
+      "status": "visual_transcription",
+      "unicode": "鲁",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 1633,
+      "raw_sha256": "6c24ee313b39c2554b715d61268b2add627b555ae1c4719f3e2b7121f0fa39b2",
+      "status": "visual_transcription",
+      "unicode": "龙",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    },
+    {
+      "token": 1747,
+      "raw_sha256": "22cbaa4dc2c26e25b9bda91bba56d111cd64169fabfa1a2775dc65c9f5d16bf0",
+      "status": "visual_transcription",
+      "unicode": "扎",
+      "candidates": [],
+      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    }
+  ]
+}

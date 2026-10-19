@@ -1,0 +1,578 @@
+{
+  "schema_version": 1,
+  "rom_sha256": "16018e876c3f2fe6592473abae6800816ede878f86b1716beb611f16862718c4",
+  "initial_characters_sha256": "9ee81b5ea2997f316334086115203292dcb8a75ebd3668ac4887e2ef1d61dd0c",
+  "name_glyphs_sha256": "b32718dbc3e51b4958a5e8262e70d58616360c7fcc61fb0f9dc27029a77f01a7",
+  "transcription_reviews_sha256": "58eac8adf105a41bfc06173a1f3f9a2838ad9e3a89dace8f127a140c3ad260f5",
+  "contract": {
+    "association": "original initialized manager and native selectors; initial slots only",
+    "transcription_method": "visual review of original 12x12 glyphs; not recovered Unicode encoding",
+    "unresolved_display_placeholder": "□",
+    "party_membership_verified": false,
+    "all_runtime_variants_verified": false,
+    "official_name_standardization_verified": false,
+    "demo_actor_assignments_changed": false
+  },
+  "summary": {
+    "initial_slots": 33,
+    "complete_visual_transcriptions": 28,
+    "partial_transcriptions": 5,
+    "transcribed_glyphs": 53,
+    "pending_glyphs": 5,
+    "resource_associations": 99
+  },
+  "entries": [
+    {
+      "slot_id": 0,
+      "name_string_id": 4029,
+      "name_token_units": [
+        306,
+        298,
+        319
+      ],
+      "display_transcription": "马克斯",
+      "unicode_transcription": "马克斯",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
+      "name_image": "name-glyphs/slot-00-name.png",
+      "map_resource_id": "rom.resource.001FEAC4.CHAR",
+      "portrait_resource_id": "rom.resource.0057DBF8.CHAS",
+      "battle_resource_id": "rom.resource.00406EA4.CHAS"
+    },
+    {
+      "slot_id": 1,
+      "name_string_id": 4030,
+      "name_token_units": [
+        307
+      ],
+      "display_transcription": "梅",
+      "unicode_transcription": "梅",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
+      "name_image": "name-glyphs/slot-01-name.png",
+      "map_resource_id": "rom.resource.00203B38.CHAR",
+      "portrait_resource_id": "rom.resource.0057ECAC.CHAS",
+      "battle_resource_id": "rom.resource.004095F0.CHAS"
+    },
+    {
+      "slot_id": 2,
+      "name_string_id": 4031,
+      "name_token_units": [
+        314,
+        286
+      ],
+      "display_transcription": "佩尔",
+      "unicode_transcription": "佩尔",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
+      "name_image": "name-glyphs/slot-02-name.png",
+      "map_resource_id": "rom.resource.0020655C.CHAR",
+      "portrait_resource_id": "rom.resource.0057F5DC.CHAS",
+      "battle_resource_id": "rom.resource.0040C8C8.CHAS"
+    },
+    {
+      "slot_id": 3,
+      "name_string_id": 4032,
+      "name_token_units": [
+        297,
+        285
+      ],
+      "display_transcription": "科恩",
+      "unicode_transcription": "科恩",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
+      "name_image": "name-glyphs/slot-03-name.png",
+      "map_resource_id": "rom.resource.0020922C.CHAR",
+      "portrait_resource_id": "rom.resource.0057FEB4.CHAS",
+      "battle_resource_id": "rom.resource.0040F8F8.CHAS"
+    },
+    {
+      "slot_id": 4,
+      "name_string_id": 4033,
+      "name_token_units": [
+        287,
+        295
+      ],
+      "display_transcription": "凡卡",
+      "unicode_transcription": "凡卡",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
+      "name_image": "name-glyphs/slot-04-name.png",
+      "map_resource_id": "rom.resource.0020BEFC.CHAR",
+      "portrait_resource_id": "rom.resource.00580770.CHAS",
+      "battle_resource_id": "rom.resource.00412B14.CHAS"
+    },
+    {
+      "slot_id": 5,
+      "name_string_id": 4034,
+      "name_token_units": [
+        274,
+        311,
+        319,
+        322
+      ],
+      "display_transcription": "阿内斯特",
+      "unicode_transcription": "阿内斯特",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
+      "name_image": "name-glyphs/slot-05-name.png",
+      "map_resource_id": "rom.resource.0020EBCC.CHAR",
+      "portrait_resource_id": "rom.resource.00581084.CHAS",
+      "battle_resource_id": "rom.resource.00415C90.CHAS"
+    },
+    {
+      "slot_id": 6,
+      "name_string_id": 4035,
+      "name_token_units": [
+        326,
+        317
+      ],
+      "display_transcription": "亚瑟",
+      "unicode_transcription": "亚瑟",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
+      "name_image": "name-glyphs/slot-06-name.png",
+      "map_resource_id": "rom.resource.0021189C.CHAR",
+      "portrait_resource_id": "rom.resource.005819A0.CHAS",
+      "battle_resource_id": "rom.resource.00418EA8.CHAS"
+    },
+    {
+      "slot_id": 7,
+      "name_string_id": 4036,
+      "name_token_units": [
+        290,
+        322
+      ],
+      "display_transcription": "戈特",
+      "unicode_transcription": "戈特",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
+      "name_image": "name-glyphs/slot-07-name.png",
+      "map_resource_id": "rom.resource.0021456C.CHAR",
+      "portrait_resource_id": "rom.resource.005822AC.CHAS",
+      "battle_resource_id": "rom.resource.0041C000.CHAS"
+    },
+    {
+      "slot_id": 8,
+      "name_string_id": 4037,
+      "name_token_units": [
+        299,
+        292
+      ],
+      "display_transcription": "拉古",
+      "unicode_transcription": "拉古",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
+      "name_image": "name-glyphs/slot-08-name.png",
+      "map_resource_id": "rom.resource.0021723C.CHAR",
+      "portrait_resource_id": "rom.resource.00582CAC.CHAS",
+      "battle_resource_id": "rom.resource.0041DE9C.CHAS"
+    },
+    {
+      "slot_id": 9,
+      "name_string_id": 4038,
+      "name_token_units": [
+        289,
+        281
+      ],
+      "display_transcription": "冈□",
+      "unicode_transcription": null,
+      "transcription_status": "partial",
+      "unresolved_tokens": [
+        281
+      ],
+      "name_image": "name-glyphs/slot-09-name.png",
+      "map_resource_id": "rom.resource.00219F0C.CHAR",
+      "portrait_resource_id": "rom.resource.00583590.CHAS",
+      "battle_resource_id": "rom.resource.0041FA90.CHAS"
+    },
+    {
+      "slot_id": 10,
+      "name_string_id": 4039,
+      "name_token_units": [
+        275,
+        303
+      ],
+      "display_transcription": "安莉",
+      "unicode_transcription": "安莉",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
+      "name_image": "name-glyphs/slot-10-name.png",
+      "map_resource_id": "rom.resource.0021E244.CHAR",
+      "portrait_resource_id": "rom.resource.00583F1C.CHAS",
+      "battle_resource_id": "rom.resource.00421BC4.CHAS"
+    },
+    {
+      "slot_id": 11,
+      "name_string_id": 4040,
+      "name_token_units": [
+        274,
+        304,
+        288
+      ],
+      "display_transcription": "阿□夫",
+      "unicode_transcription": null,
+      "transcription_status": "partial",
+      "unresolved_tokens": [
+        304
+      ],
+      "name_image": "name-glyphs/slot-11-name.png",
+      "map_resource_id": "rom.resource.00220F14.CHAR",
+      "portrait_resource_id": "rom.resource.005847F0.CHAS",
+      "battle_resource_id": "rom.resource.00424BE8.CHAS"
+    },
+    {
+      "slot_id": 12,
+      "name_string_id": 4041,
+      "name_token_units": [
+        321,
+        312
+      ],
+      "display_transcription": "塔欧",
+      "unicode_transcription": "塔欧",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
+      "name_image": "name-glyphs/slot-12-name.png",
+      "map_resource_id": "rom.resource.0022524C.CHAR",
+      "portrait_resource_id": "rom.resource.00585068.CHAS",
+      "battle_resource_id": "rom.resource.00427598.CHAS"
+    },
+    {
+      "slot_id": 13,
+      "name_string_id": 4042,
+      "name_token_units": [
+        284,
+        309,
+        290
+      ],
+      "display_transcription": "多明戈",
+      "unicode_transcription": "多明戈",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
+      "name_image": "name-glyphs/slot-13-name.png",
+      "map_resource_id": "rom.resource.00227F1C.CHAR",
+      "portrait_resource_id": "rom.resource.005859BC.CHAS",
+      "battle_resource_id": "rom.resource.00429FC8.CHAS"
+    },
+    {
+      "slot_id": 14,
+      "name_string_id": 4043,
+      "name_token_units": [
+        305,
+        324
+      ],
+      "display_transcription": "洛乌",
+      "unicode_transcription": "洛乌",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
+      "name_image": "name-glyphs/slot-14-name.png",
+      "map_resource_id": "rom.resource.00229584.CHAR",
+      "portrait_resource_id": "rom.resource.00586288.CHAS",
+      "battle_resource_id": "rom.resource.0042C1E8.CHAS"
+    },
+    {
+      "slot_id": 15,
+      "name_string_id": 4044,
+      "name_token_units": [
+        316,
+        315
+      ],
+      "display_transcription": "□□",
+      "unicode_transcription": null,
+      "transcription_status": "partial",
+      "unresolved_tokens": [
+        316,
+        315
+      ],
+      "name_image": "name-glyphs/slot-15-name.png",
+      "map_resource_id": "rom.resource.0022D8D4.CHAR",
+      "portrait_resource_id": "rom.resource.00586AF8.CHAS",
+      "battle_resource_id": "rom.resource.0042DF94.CHAS"
+    },
+    {
+      "slot_id": 16,
+      "name_string_id": 4045,
+      "name_token_units": [
+        323,
+        299,
+        320
+      ],
+      "display_transcription": "托拉苏",
+      "unicode_transcription": "托拉苏",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
+      "name_image": "name-glyphs/slot-16-name.png",
+      "map_resource_id": "rom.resource.002305A4.CHAR",
+      "portrait_resource_id": "rom.resource.00587358.CHAS",
+      "battle_resource_id": "rom.resource.00430988.CHAS"
+    },
+    {
+      "slot_id": 17,
+      "name_string_id": 4046,
+      "name_token_units": [
+        291
+      ],
+      "display_transcription": "贡",
+      "unicode_transcription": "贡",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
+      "name_image": "name-glyphs/slot-17-name.png",
+      "map_resource_id": "rom.resource.00233274.CHAR",
+      "portrait_resource_id": "rom.resource.00587C70.CHAS",
+      "battle_resource_id": "rom.resource.004327A0.CHAS"
+    },
+    {
+      "slot_id": 18,
+      "name_string_id": 4047,
+      "name_token_units": [
+        282,
+        275,
+        310
+      ],
+      "display_transcription": "黛安娜",
+      "unicode_transcription": "黛安娜",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
+      "name_image": "name-glyphs/slot-18-name.png",
+      "map_resource_id": "rom.resource.00235F44.CHAR",
+      "portrait_resource_id": "rom.resource.0058851C.CHAS",
+      "battle_resource_id": "rom.resource.00435630.CHAS"
+    },
+    {
+      "slot_id": 19,
+      "name_string_id": 4048,
+      "name_token_units": [
+        293,
+        319
+      ],
+      "display_transcription": "汉斯",
+      "unicode_transcription": "汉斯",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
+      "name_image": "name-glyphs/slot-19-name.png",
+      "map_resource_id": "rom.resource.00238C14.CHAR",
+      "portrait_resource_id": "rom.resource.00588DBC.CHAS",
+      "battle_resource_id": "rom.resource.00437A34.CHAS"
+    },
+    {
+      "slot_id": 20,
+      "name_string_id": 4049,
+      "name_token_units": [
+        300,
+        286
+      ],
+      "display_transcription": "莱尔",
+      "unicode_transcription": "莱尔",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
+      "name_image": "name-glyphs/slot-20-name.png",
+      "map_resource_id": "rom.resource.0023B8E4.CHAR",
+      "portrait_resource_id": "rom.resource.005895B0.CHAS",
+      "battle_resource_id": "rom.resource.00439ED4.CHAS"
+    },
+    {
+      "slot_id": 21,
+      "name_string_id": 4050,
+      "name_token_units": [
+        274,
+        308
+      ],
+      "display_transcription": "阿蒙",
+      "unicode_transcription": "阿蒙",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
+      "name_image": "name-glyphs/slot-21-name.png",
+      "map_resource_id": "rom.resource.0023E5B4.CHAR",
+      "portrait_resource_id": "rom.resource.00589DE0.CHAS",
+      "battle_resource_id": "rom.resource.0043BA18.CHAS"
+    },
+    {
+      "slot_id": 22,
+      "name_string_id": 4051,
+      "name_token_units": [
+        276,
+        1614,
+        276,
+        305,
+        328
+      ],
+      "display_transcription": "巴鲁巴洛□",
+      "unicode_transcription": null,
+      "transcription_status": "partial",
+      "unresolved_tokens": [
+        328
+      ],
+      "name_image": "name-glyphs/slot-22-name.png",
+      "map_resource_id": "rom.resource.00241284.CHAR",
+      "portrait_resource_id": "rom.resource.0058A6CC.CHAS",
+      "battle_resource_id": "rom.resource.0043EBE4.CHAS"
+    },
+    {
+      "slot_id": 23,
+      "name_string_id": 4052,
+      "name_token_units": [
+        297,
+        294,
+        280
+      ],
+      "display_transcription": "科基赤",
+      "unicode_transcription": "科基赤",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
+      "name_image": "name-glyphs/slot-23-name.png",
+      "map_resource_id": "rom.resource.00243F54.CHAR",
+      "portrait_resource_id": "rom.resource.0058AF8C.CHAS",
+      "battle_resource_id": "rom.resource.00441D00.CHAS"
+    },
+    {
+      "slot_id": 24,
+      "name_string_id": 4053,
+      "name_token_units": [
+        276,
+        1633
+      ],
+      "display_transcription": "巴龙",
+      "unicode_transcription": "巴龙",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
+      "name_image": "name-glyphs/slot-24-name.png",
+      "map_resource_id": "rom.resource.00246C24.CHAR",
+      "portrait_resource_id": "rom.resource.0058B89C.CHAS",
+      "battle_resource_id": "rom.resource.00444030.CHAS"
+    },
+    {
+      "slot_id": 25,
+      "name_string_id": 4054,
+      "name_token_units": [
+        326,
+        283
+      ],
+      "display_transcription": "亚当",
+      "unicode_transcription": "亚当",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
+      "name_image": "name-glyphs/slot-25-name.png",
+      "map_resource_id": "rom.resource.002498F4.CHAR",
+      "portrait_resource_id": "rom.resource.0058C104.CHAS",
+      "battle_resource_id": "rom.resource.004466AC.CHAS"
+    },
+    {
+      "slot_id": 26,
+      "name_string_id": 4055,
+      "name_token_units": [
+        1747,
+        313
+      ],
+      "display_transcription": "扎帕",
+      "unicode_transcription": "扎帕",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
+      "name_image": "name-glyphs/slot-26-name.png",
+      "map_resource_id": "rom.resource.0024C5C4.CHAR",
+      "portrait_resource_id": "rom.resource.0058C9A4.CHAS",
+      "battle_resource_id": "rom.resource.00448B40.CHAS"
+    },
+    {
+      "slot_id": 27,
+      "name_string_id": 4056,
+      "name_token_units": [
+        325,
+        279
+      ],
+      "display_transcription": "武藏",
+      "unicode_transcription": "武藏",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
+      "name_image": "name-glyphs/slot-27-name.png",
+      "map_resource_id": "rom.resource.0024F294.CHAR",
+      "portrait_resource_id": "rom.resource.0058D2C8.CHAS",
+      "battle_resource_id": "rom.resource.0044C730.CHAS"
+    },
+    {
+      "slot_id": 28,
+      "name_string_id": 4057,
+      "name_token_units": [
+        277,
+        279
+      ],
+      "display_transcription": "半藏",
+      "unicode_transcription": "半藏",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
+      "name_image": "name-glyphs/slot-28-name.png",
+      "map_resource_id": "rom.resource.00251F64.CHAR",
+      "portrait_resource_id": "rom.resource.0058DC78.CHAS",
+      "battle_resource_id": "rom.resource.0044E810.CHAS"
+    },
+    {
+      "slot_id": 29,
+      "name_string_id": 4058,
+      "name_token_units": [
+        327,
+        301,
+        284
+      ],
+      "display_transcription": "蒂乐多",
+      "unicode_transcription": "蒂乐多",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
+      "name_image": "name-glyphs/slot-29-name.png",
+      "map_resource_id": "rom.resource.00254C34.CHAR",
+      "portrait_resource_id": "rom.resource.0058E564.CHAS",
+      "battle_resource_id": "rom.resource.004506AC.CHAS"
+    },
+    {
+      "slot_id": 30,
+      "name_string_id": 4059,
+      "name_token_units": [
+        310,
+        318
+      ],
+      "display_transcription": "娜莎",
+      "unicode_transcription": "娜莎",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
+      "name_image": "name-glyphs/slot-30-name.png",
+      "map_resource_id": "rom.resource.0025847C.CHAR",
+      "portrait_resource_id": "rom.resource.0058EC0C.CHAS",
+      "battle_resource_id": "rom.resource.004518A0.CHAS"
+    },
+    {
+      "slot_id": 31,
+      "name_string_id": 4060,
+      "name_token_units": [
+        320,
+        328,
+        295
+      ],
+      "display_transcription": "苏□卡",
+      "unicode_transcription": null,
+      "transcription_status": "partial",
+      "unresolved_tokens": [
+        328
+      ],
+      "name_image": "name-glyphs/slot-31-name.png",
+      "map_resource_id": "rom.resource.0025B200.CHAR",
+      "portrait_resource_id": "rom.resource.0058F4B8.CHAS",
+      "battle_resource_id": "rom.resource.004554B4.CHAS"
+    },
+    {
+      "slot_id": 32,
+      "name_string_id": 4061,
+      "name_token_units": [
+        296,
+        329,
+        295,
+        59
+      ],
+      "display_transcription": "柯约卡Q",
+      "unicode_transcription": "柯约卡Q",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
+      "name_image": "name-glyphs/slot-32-name.png",
+      "map_resource_id": "rom.resource.0025DED0.CHAR",
+      "portrait_resource_id": "rom.resource.0058FDFC.CHAS",
+      "battle_resource_id": "rom.resource.0045867C.CHAS"
+    }
+  ]
+}
