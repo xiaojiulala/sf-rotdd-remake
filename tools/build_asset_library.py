@@ -72,6 +72,7 @@ def library_readme(root, registry, index):
 
 ## 入口
 
+- [原八方向与边角目标准备](EIGHT-DIRECTION-MOVEMENT.md) · [原分数、目标调用与状态](eight-direction-movement.json)。6,400 个原入口用例，原分数、边角调整与目标辅助；原返回值不等于移动成功。
 - [原普通移动准备与十点边界](NORMAL-MOVEMENT.md) · [原属性与对象检索、目标状态](normal-movement.json)。3,396 个原准备用例，十点属性与原对象检索连接执行；未推进连续位置插值。
 - [原剧情音乐与音效](AUDIO-EVENTS.md) · [剧情参数、条件与地图候选](audio-events.json)。784 条原脚本指令，75 组原 VM 转发，保留静态地图候选；未渲染声音。
 - [原初始化默认音色](AUDIO-DEFAULTS.md) · [两个默认描述用例](audio-defaults.json)。记录无 program 选择时的原 RAM 描述，保留转换差异；未渲染声音。
@@ -193,6 +194,7 @@ python tools/catalog_audio_samples.py --rom rom/sf_rotdd.gba --src out/rotdd-fin
 python tools/trace_audio_defaults.py --rom rom/sf_rotdd.gba --src out/rotdd-final
 python tools/catalog_audio_events.py --rom rom/sf_rotdd.gba --src out/rotdd-final
 python tools/trace_normal_movement.py --rom rom/sf_rotdd.gba --src out/rotdd-final
+python tools/trace_eight_direction_movement.py --rom rom/sf_rotdd.gba --src out/rotdd-final
 # 整理全部已提取图形，保留原始文件并生成逐帧/动画查看包
 python tools/audit_original_library.py --src out/rotdd-final --out build/original-library-organized
 python tools/audit_original_library.py --check
@@ -224,6 +226,7 @@ python tools/catalog_audio_samples.py --check
 python tools/trace_audio_defaults.py --check
 python tools/catalog_audio_events.py --check
 python tools/trace_normal_movement.py --check
+python tools/trace_eight_direction_movement.py --check
 ```
 
 本地完整原素材查看页：`out/rotdd-final/catalog.html`。索引内 `extraction_relative_*` 路径相对于该解包目录，并非仓库中已提交的图片链接。
