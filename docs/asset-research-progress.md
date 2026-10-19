@@ -28,7 +28,8 @@
 - 地图查询路线批次云端重建通过：`https://github.com/xiaojiulala/sf-rotdd-remake/actions/runs/39262845809`。
 - 服务名称更正批次云端重建已成功通过：`https://github.com/xiaojiulala/sf-rotdd-remake/actions/runs/39264303693`。
 - 音频索引批次云端重建已成功通过：`https://github.com/xiaojiulala/sf-rotdd-remake/actions/runs/39265866111`。
-- 最新已发布代码分支：`codex/audio-index-20261019`，提交 `c92ced8e3b8dfed945b7ce58be16b88241f12c6f`。后续发布从此提交衍生，不回退到旧分支，不合并 main。
+- 原驱动读头批次云端重建已成功通过：`https://github.com/xiaojiulala/sf-rotdd-remake/actions/runs/39268315898`。
+- 最新已发布代码分支：`codex/audio-headers-20261019`，提交 `cd48995d89b47faac1dbe7a890e634af8a7c4ffa`。后续发布从此提交衍生，不回退到旧分支，不合并 main。
 
 ## 本地入口
 
@@ -205,6 +206,18 @@
 - 主入口通过全局声音状态 +34 命令表、+38 音符入口执行指令；音符处理 722F0 在 72336 前读取部分操作数，之后涉及音色和混音分配。可先明确隔离后半段并记录原操作数，避免把未发声的轨迹当成完整音频。
 - 音色/样本范围、实际渲染、原声比对与完整音频覆盖仍待做；普通人物移动、累计事件、姓名五个部分转录和文本区外指针等待办保持不变。
 
+## 新补充研究：序列前段与音色描述（尚未正式入库）
+
+- `out/probe_audio_sequence_prefix.py` / `out/audio-sequence-prefix-probe.json`：对 122 个头部分别从零 player/track/global 夹具执行原头部准备，再各调用原 72014 主入口八次。总计 976 次主入口调用，不能换算成八帧或歌曲时长；原内部步数另记。
+- 原 71E50 将 ROM 7B0A8 的 36 个函数指针复制到 RAM 030017B0，逐字节与 ROM 比较一致。全局 +34/+38 提供命令表和原音符入口；player+38/+3C 为零，旧混音通道链为零。不是完整原驱动初始化。
+- 原命令 fetch/dispatch 720D0/720E6 共 4,234 次。记录 source_pointer/raw_byte/prior_running_status/effective_opcode/cursor_at_dispatch，逐项验证 raw>=80 消耗一个字节，否则使用已有 running status、该处不推进指针。观察到 182 次 running-status 分发。
+- 416 个音符前缀实际执行原 722F0 到 72336，保存长度索引、原读取后字段、游标与对应命令序号；在该边界跳到原 epilogue，后续音色/混音分配隔离，没有真实声音。
+- 原 71F44 到 71F70 执行 436 次选择与复制，按 bank 指针+索引×12 将 12 字节原描述放到轨道 +24，和 ROM 源逐字节一致，涉及 84 个不同源描述。
+- `out/probe_audio_sequence_descriptors.py` / `out/audio-sequence-descriptor-probe.json` 将隔离边界后移到 7238C：原音色重定向/键映射及变换继续执行，真正通道分配仍跳过。命令数、音符数保持一致，全部 MMIO 写入为零。
+- 416 次解析后的描述都能关联原 ROM 源并逐字节匹配，未观察到运行期变体或缺失来源；其中 19 个不同 ROM 子描述直接由原重定向选中。合并原复制和重定向共 103 个不同描述源。不能把这段前缀观察当作完整音色库。
+- 统一 dispatch_index 关联 VOICE/音符与原分发顺序，保留主入口调用号、原选择索引、父/子描述地址、解析后键值和原栈调整量；不先赋听觉单位或正式乐器名。
+- 下一批需正式保存命令表、原读取范围、完整前后状态和已观察的描述字节；音色、样本及完整序列继续查。也可核对现有开放工具的格式支持，用独立结果验证并加快后续素材提取。
+
 ## 后续待办
 
 1. 增量属性与原 BG1/BG10 图块交换已完成；继续查 0x9A 六点分支、普通角色移动、动态占用、遮挡和累计状态。
@@ -220,3 +233,11 @@
 GitHub 报错明确提示删除后的存储额度每 6–12 小时重新计算。为避免阻塞整理，`build-game.yml` 新增 `upload_originals` 输入，默认 false。素材整理验证使用 `classify_originals=true, upload_originals=false`；仅在额度恢复后按阶段选择上传完整包。Windows 导出上传保持原流程。
 
 不得为了“验证成功”重复上传每个批次的完整包；本地完整包始终保留，GitHub 保存脚本、索引、报告与可复现的验证流程。
+
+## ?????????????
+
+- ?? tools/trace_audio_sequences.py?audio-sequences.json/AUDIO-SEQUENCES.md ?????? 122 ??????????????? 976 ????????4,622,336 ????
+- 4,234 ???????182 ? running status?416 ??????436 ???????? 103 ?? ROM ??????????????????????????
+- 245 ?????????? SHA?????????????ROM ????? SHA/ZIP CRC ? 5,903 ??????????? DOM ?????????? 18,547 ???
+- ???????? 121 ? MIDI ??? bank ?? SF2??????? 416 ????????????? 94 ? PCM ???? 119 ???????? audio-conversion-research.md????????????????
+- ?????????????????? 7 ??????
