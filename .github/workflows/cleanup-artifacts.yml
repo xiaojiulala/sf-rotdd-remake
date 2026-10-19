@@ -1,0 +1,49 @@
+name: cleanup-artifacts
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [build-game, extract-assets, extract-rotdd, rom-inventory]
+    types: [completed]
+
+permissions:
+  actions: write
+
+concurrency:
+  group: cleanup-artifacts
+  cancel-in-progress: false
+
+jobs:
+  keep-latest:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Retain the latest artifact for each name
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const artifacts = await github.paginate(
+              github.rest.actions.listArtifactsForRepo,
+              { ...context.repo, per_page: 100 }
+            );
+            const latest = new Map();
+            const obsolete = [];
+            for (const artifact of artifacts.filter(a => !a.expired).sort(
+              (a, b) => b.created_at.localeCompare(a.created_at) || b.id - a.id
+            )) {
+              if (latest.has(artifact.name)) obsolete.push(artifact);
+              else latest.set(artifact.name, artifact);
+            }
+            let deletedBytes = 0;
+            for (const artifact of obsolete) {
+              await github.rest.actions.deleteArtifact({
+                ...context.repo, artifact_id: artifact.id
+              });
+              deletedBytes += artifact.size_in_bytes;
+              core.info(`Deleted older ${artifact.name}: ${artifact.id}`);
+            }
+            await core.summary
+              .addHeading('Artifact storage cleanup')
+              .addRaw(`Kept ${latest.size} latest artifacts; deleted ${obsolete.length} older copies (${(deletedBytes / 1048576).toFixed(1)} MiB).`)
+              .write();
