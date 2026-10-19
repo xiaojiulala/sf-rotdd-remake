@@ -72,6 +72,8 @@ def library_readme(root, registry, index):
 
 ## 入口
 
+- [文本显示分发与行限](TEXT-DISPLAY.md) · [原对象写入和 UI 请求](text-display.json)。760 个原生用例；仅验证一次分发，后续状态与按钮行为待查。
+
 - [文本格式化占位符](TEXT-FORMATTER.md) · [原输入、参数消费与输出](text-formatter.json)。129 个原生用例，含当前姓名读取、整数填充和名称查询；显示控制状态待查。
 
 - [汉化文本池与字形候选](TEXT-POOL.md) · [原令牌、指针与展开证据](text-pool.json)。4,425 个池内字符串和 2,337 个字形候选；区外指针、控制语义及完整字库边界待查。
@@ -162,6 +164,7 @@ python tools/catalog_name_glyphs.py --rom rom/sf_rotdd.gba --src out/rotdd-final
 python tools/review_character_names.py --src out/rotdd-final
 python tools/catalog_text_pool.py --rom rom/sf_rotdd.gba --src out/rotdd-final
 python tools/trace_text_formatter.py --rom rom/sf_rotdd.gba --src out/rotdd-final
+python tools/trace_text_display.py --rom rom/sf_rotdd.gba --src out/rotdd-final
 # 整理全部已提取图形，保留原始文件并生成逐帧/动画查看包
 python tools/audit_original_library.py --src out/rotdd-final --out build/original-library-organized
 python tools/audit_original_library.py --check
@@ -179,6 +182,7 @@ python tools/catalog_name_glyphs.py --check
 python tools/review_character_names.py --check
 python tools/catalog_text_pool.py --check
 python tools/trace_text_formatter.py --check
+python tools/trace_text_display.py --check
 ```
 
 本地完整原素材查看页：`out/rotdd-final/catalog.html`。索引内 `extraction_relative_*` 路径相对于该解包目录，并非仓库中已提交的图片链接。
