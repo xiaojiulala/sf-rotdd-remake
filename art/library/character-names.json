@@ -3,7 +3,7 @@
   "rom_sha256": "16018e876c3f2fe6592473abae6800816ede878f86b1716beb611f16862718c4",
   "initial_characters_sha256": "9ee81b5ea2997f316334086115203292dcb8a75ebd3668ac4887e2ef1d61dd0c",
   "name_glyphs_sha256": "b32718dbc3e51b4958a5e8262e70d58616360c7fcc61fb0f9dc27029a77f01a7",
-  "transcription_reviews_sha256": "58eac8adf105a41bfc06173a1f3f9a2838ad9e3a89dace8f127a140c3ad260f5",
+  "transcription_reviews_sha256": "dcd77d4063b8b2cae1854e38c2b8ddcc4fcf00aee0bd1d63d2be91ec2a83f4d8",
   "contract": {
     "association": "original initialized manager and native selectors; initial slots only",
     "transcription_method": "visual review of original 12x12 glyphs; not recovered Unicode encoding",
@@ -15,10 +15,10 @@
   },
   "summary": {
     "initial_slots": 33,
-    "complete_visual_transcriptions": 28,
-    "partial_transcriptions": 5,
-    "transcribed_glyphs": 53,
-    "pending_glyphs": 5,
+    "complete_visual_transcriptions": 33,
+    "partial_transcriptions": 0,
+    "transcribed_glyphs": 58,
+    "pending_glyphs": 0,
     "resource_associations": 99
   },
   "entries": [
@@ -175,12 +175,10 @@
         289,
         281
       ],
-      "display_transcription": "冈□",
-      "unicode_transcription": null,
-      "transcription_status": "partial",
-      "unresolved_tokens": [
-        281
-      ],
+      "display_transcription": "冈茨",
+      "unicode_transcription": "冈茨",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
       "name_image": "name-glyphs/slot-09-name.png",
       "map_resource_id": "rom.resource.00219F0C.CHAR",
       "portrait_resource_id": "rom.resource.00583590.CHAS",
@@ -210,12 +208,10 @@
         304,
         288
       ],
-      "display_transcription": "阿□夫",
-      "unicode_transcription": null,
-      "transcription_status": "partial",
-      "unresolved_tokens": [
-        304
-      ],
+      "display_transcription": "阿列夫",
+      "unicode_transcription": "阿列夫",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
       "name_image": "name-glyphs/slot-11-name.png",
       "map_resource_id": "rom.resource.00220F14.CHAR",
       "portrait_resource_id": "rom.resource.005847F0.CHAS",
@@ -277,13 +273,10 @@
         316,
         315
       ],
-      "display_transcription": "□□",
-      "unicode_transcription": null,
-      "transcription_status": "partial",
-      "unresolved_tokens": [
-        316,
-        315
-      ],
+      "display_transcription": "琪溥",
+      "unicode_transcription": "琪溥",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
       "name_image": "name-glyphs/slot-15-name.png",
       "map_resource_id": "rom.resource.0022D8D4.CHAR",
       "portrait_resource_id": "rom.resource.00586AF8.CHAS",
@@ -396,12 +389,10 @@
         305,
         328
       ],
-      "display_transcription": "巴鲁巴洛□",
-      "unicode_transcription": null,
-      "transcription_status": "partial",
-      "unresolved_tokens": [
-        328
-      ],
+      "display_transcription": "巴鲁巴洛依",
+      "unicode_transcription": "巴鲁巴洛依",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
       "name_image": "name-glyphs/slot-22-name.png",
       "map_resource_id": "rom.resource.00241284.CHAR",
       "portrait_resource_id": "rom.resource.0058A6CC.CHAS",
@@ -512,8 +503,8 @@
         301,
         284
       ],
-      "display_transcription": "蒂乐多",
-      "unicode_transcription": "蒂乐多",
+      "display_transcription": "养乐多",
+      "unicode_transcription": "养乐多",
       "transcription_status": "complete_visual_transcription",
       "unresolved_tokens": [],
       "name_image": "name-glyphs/slot-29-name.png",
@@ -545,12 +536,10 @@
         328,
         295
       ],
-      "display_transcription": "苏□卡",
-      "unicode_transcription": null,
-      "transcription_status": "partial",
-      "unresolved_tokens": [
-        328
-      ],
+      "display_transcription": "苏依卡",
+      "unicode_transcription": "苏依卡",
+      "transcription_status": "complete_visual_transcription",
+      "unresolved_tokens": [],
       "name_image": "name-glyphs/slot-31-name.png",
       "map_resource_id": "rom.resource.0025B200.CHAR",
       "portrait_resource_id": "rom.resource.0058F4B8.CHAS",

@@ -2,7 +2,8 @@
 import copy
 from pathlib import Path
 import unittest
-from tools.review_character_names import read,validate,validate_reviews
+from unittest.mock import patch
+from tools.review_character_names import read,validate,validate_reviews,build
 ROOT=Path(__file__).resolve().parents[1]
 
 class CharacterNameTests(unittest.TestCase):
@@ -23,7 +24,10 @@ class CharacterNameTests(unittest.TestCase):
         self.assertEqual(e['portrait_resource_id'],'rom.resource.0057DBF8.CHAS')
 
     def test_pending_characters_never_become_accepted_names(self):
-        e=self.data['entries'][11]
+        reviews=copy.deepcopy(self.reviews);r=next(r for r in reviews['glyph_reviews'] if r['token']==0x130)
+        r.update(status='needs_review',unicode=None,candidates=['列'])
+        with patch('tools.review_character_names.read',side_effect=lambda path: reviews if path.name=='name-transcriptions.json' else read(path)):
+            e=build(ROOT)['entries'][11]
         self.assertEqual(e['display_transcription'],'阿□夫')
         self.assertIsNone(e['unicode_transcription'])
         self.assertEqual(e['unresolved_tokens'],[0x130])
@@ -34,8 +38,14 @@ class CharacterNameTests(unittest.TestCase):
         self.assertEqual(e['name_token_units'][-1],0x3B)
 
     def test_pending_review_cannot_accept_a_candidate(self):
-        reviews=copy.deepcopy(self.reviews);r=next(r for r in reviews['glyph_reviews'] if r['status']=='needs_review');r['unicode']=r['candidates'][0]
+        reviews=copy.deepcopy(self.reviews);r=next(r for r in reviews['glyph_reviews'] if r['token']==0x130);r.update(status='needs_review',unicode='列',candidates=['列'])
         with self.assertRaisesRegex(ValueError,'pending glyph'):validate_reviews(ROOT,reviews)
+
+    def test_second_pixel_review_completes_initial_names_and_corrects_yang(self):
+        self.assertEqual(self.data['summary']['complete_visual_transcriptions'],33)
+        self.assertEqual(self.data['summary']['transcribed_glyphs'],58)
+        self.assertEqual(self.data['entries'][29]['unicode_transcription'],'养乐多')
+        self.assertFalse(self.reviews['contract']['independent_human_review_completed'])
 
     def test_changed_pixel_evidence_rejected(self):
         reviews=copy.deepcopy(self.reviews);reviews['glyph_reviews'][0]['raw_sha256']='0'*64

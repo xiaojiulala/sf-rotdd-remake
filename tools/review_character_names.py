@@ -70,7 +70,7 @@ def report(data):
     lines += ['', '## 使用范围', '',
         '关联只覆盖 ROM 初始化状态。相同资源可能在运行时被复用；不据此推定全部成长、转职、敌人或特殊角色。素材库中的 Demo 外观标签保留原用途记录，不自动改成这些姓名，也不修改游戏中的角色分配。', '',
         '完整整理包 character-names/index.html 支持按已转录文字、槽号、令牌、资源编号和状态筛选，并排显示姓名原图与三类人物原图。主素材查看页也可搜索转录文字。', '',
-        '审核输入见 [name-transcriptions.json](name-transcriptions.json)，生成关联见 [character-names.json](character-names.json)。修订单字转录后重新生成即可同步全部引用该字形的姓名。','']
+        '审核输入见 [name-transcriptions.json](name-transcriptions.json)，生成关联见 [character-names.json](character-names.json)。修订单字转录后重新生成即可同步全部引用该字形的姓名。逐字复核页保留全部原像素和注释；复核修订记录在审核输入的 review_history 中，包含旧状态、旧读法与原字节 SHA，不把修订当成编码表恢复。','']
     return '\n'.join(lines)
 
 def preview(root,src,data):
@@ -87,6 +87,10 @@ const query=document.getElementById('query'),entries=[...document.querySelectorA
 function filter(){const q=query.value.trim().toLowerCase();let visible=0;for(const entry of entries){entry.hidden=!!q&&!entry.dataset.search.toLowerCase().includes(q);if(!entry.hidden)visible++}document.getElementById('count').textContent=`显示 ${visible} / ${entries.length} 个初始化槽`}
 query.addEventListener('input',filter);filter();
 </script></html>'''
+    all_rows=''.join(f'<tr><td>{r["token"]:04X}</td><td><img class="glyph" loading="lazy" src="../{glyphs[r["token"]]["image"]}"></td><td>{html.escape(r["unicode"] or "□")}</td><td>{html.escape(r["status"])}</td><td>{html.escape(r["note"])}</td></tr>' for r in reviews['glyph_reviews'])
+    review_section=f'<details id="glyph-reviews"><summary>逐字原像素与视觉转录（{len(reviews["glyph_reviews"])}）</summary><p>仅为视觉转录，未恢复原 Unicode 表，尚未独立人工复核。</p><table><tr><th>令牌</th><th>原像素</th><th>转录</th><th>状态</th><th>复核说明</th></tr>{all_rows}</table></details>'
+    page=page.replace('</table><script>','</table>'+review_section+'<script>',1)
+    if not pending:page=page.replace('<h2>待核对字形</h2>','<h2>待核对字形</h2><p>本轮初始化姓名字形没有待核对项；完整字库范围与编码表仍待研究。</p>',1)
     target=src/'character-names';target.mkdir(parents=True,exist_ok=True);(target/'index.html').write_text(page,encoding='utf-8');(target/'manifest.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 
 def main():

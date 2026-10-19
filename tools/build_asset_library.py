@@ -94,7 +94,7 @@ def library_readme(root, registry, index):
 
 - [汉化文本池与字形候选](TEXT-POOL.md) · [原令牌、指针与展开证据](text-pool.json)。4,425 个池内字符串和 2,337 个字形候选；区外指针、控制语义及完整字库边界待查。
 
-- [姓名与人物素材检索](CHARACTER-NAMES.md) · [逐槽关联](character-names.json) · [逐字视觉转录审核](name-transcriptions.json)。28 个完整视觉转录、5 个部分转录；保留不确定字形，未恢复完整 Unicode 表。
+- [姓名与人物素材检索](CHARACTER-NAMES.md) · [逐槽关联](character-names.json) · [逐字视觉转录审核](name-transcriptions.json)。33 个初始化槽、58 个姓名字形已完成视觉转录；保留逐字原像素，尚未独立人工复核，未恢复完整 Unicode 表。
 
 - [初始化姓名原字形](NAME-GLYPHS.md) · [字形地址、格式与原展开验证](name-glyphs.json)。已还原 33 个槽的姓名图片；完整字库范围与 Unicode 转录待查。
 

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "source_sha256": "b32718dbc3e51b4958a5e8262e70d58616360c7fcc61fb0f9dc27029a77f01a7",
-  "review_date": "2026-10-19",
-  "reviewer": "Codex visual inspection",
+  "review_date": "2026-10-20",
+  "reviewer": "Codex direct pixel review; second pass of all 58 initial-name glyphs",
   "contract": {
     "method": "direct_visual_review_of_extracted_glyph_pixels",
     "original_unicode_table_recovered": false,
@@ -68,12 +68,10 @@
     {
       "token": 281,
       "raw_sha256": "2c024520d130437a9f7ad234f2c2a4f67c33e39077b0102dbea89d4d00f19075",
-      "status": "needs_review",
-      "unicode": null,
-      "candidates": [
-        "茂"
-      ],
-      "note": "12×12 字形的部件容易混淆，保留候选，待结合更多原文或人工复核。"
+      "status": "visual_transcription",
+      "unicode": "茨",
+      "candidates": [],
+      "note": "重新直接观察 12×12 原字形的整数倍像素图：艹下为次，左侧点笔与右侧欠部可区分，不是茂的戊部。 仅为视觉转录，尚未独立人工复核，未恢复原 Unicode 表。"
     },
     {
       "token": 282,
@@ -246,13 +244,10 @@
     {
       "token": 304,
       "raw_sha256": "d575a99264fcd47c50552cd8cb896f6c2752a0d56e97306f6100800002d0da52",
-      "status": "needs_review",
-      "unicode": null,
-      "candidates": [
-        "列",
-        "刃"
-      ],
-      "note": "12×12 字形的部件容易混淆，保留候选，待结合更多原文或人工复核。"
+      "status": "visual_transcription",
+      "unicode": "列",
+      "candidates": [],
+      "note": "重新直接观察 12×12 原字形的整数倍像素图：左歹右刂，右侧一短一长竖笔清楚，不是刃。 仅为视觉转录，尚未独立人工复核，未恢复原 Unicode 表。"
     },
     {
       "token": 305,
@@ -337,24 +332,18 @@
     {
       "token": 315,
       "raw_sha256": "d443175bca62d887c86e38065d9714f1095e9e7097dcfa91b7ab1f74f1bddfed",
-      "status": "needs_review",
-      "unicode": null,
-      "candidates": [
-        "薄",
-        "博"
-      ],
-      "note": "12×12 字形的部件容易混淆，保留候选，待结合更多原文或人工复核。"
+      "status": "visual_transcription",
+      "unicode": "溥",
+      "candidates": [],
+      "note": "重新直接观察 12×12 原字形的整数倍像素图：左氵右尃，右上为中竖与点笔；没有薄的艹，也不是博的十旁。 仅为视觉转录，尚未独立人工复核，未恢复原 Unicode 表。"
     },
     {
       "token": 316,
       "raw_sha256": "1cb22426e21acbfa8e9d810041118e4890872d86c64da53d1c183242e3e710cd",
-      "status": "needs_review",
-      "unicode": null,
-      "candidates": [
-        "基",
-        "其"
-      ],
-      "note": "12×12 字形的部件容易混淆，保留候选，待结合更多原文或人工复核。"
+      "status": "visual_transcription",
+      "unicode": "琪",
+      "candidates": [],
+      "note": "重新直接观察 12×12 原字形的整数倍像素图：左王右其，左右结构清楚；与原令牌 0126 的基对照，不能省略王旁。 仅为视觉转录，尚未独立人工复核，未恢复原 Unicode 表。"
     },
     {
       "token": 317,
@@ -440,20 +429,17 @@
       "token": 327,
       "raw_sha256": "f6b78a29a5d123aa90a2c08fca44bd3f9f0cd0f948ddb5a8fff5225c6b9f3c1c",
       "status": "visual_transcription",
-      "unicode": "蒂",
+      "unicode": "养",
       "candidates": [],
-      "note": "直接观察提取字形；转录尚未经独立人工复核。"
+      "note": "重新直接观察 12×12 原字形的整数倍像素图：上部羊、下部介状笔画；原像素与旧转录蒂的艹/冖/巾结构不符。 仅为视觉转录，尚未独立人工复核，未恢复原 Unicode 表。"
     },
     {
       "token": 328,
       "raw_sha256": "225dc1c00cb2192211c136a004d4f2c7bd35a6ccf9159530fcee99cdbc4f00e9",
-      "status": "needs_review",
-      "unicode": null,
-      "candidates": [
-        "成",
-        "依"
-      ],
-      "note": "12×12 字形的部件容易混淆，保留候选，待结合更多原文或人工复核。"
+      "status": "visual_transcription",
+      "unicode": "依",
+      "candidates": [],
+      "note": "重新直接观察 12×12 原字形的整数倍像素图：左亻右衣，右上点笔与下部撇捺清楚；区别于成和伊。 仅为视觉转录，尚未独立人工复核，未恢复原 Unicode 表。"
     },
     {
       "token": 329,
@@ -486,6 +472,79 @@
       "unicode": "扎",
       "candidates": [],
       "note": "直接观察提取字形；转录尚未经独立人工复核。"
+    }
+  ],
+  "review_history": [
+    {
+      "date": "2026-10-20",
+      "previous_commit": "aaf02336ab541139d5e3bbc37e23b1f449cce1c1",
+      "method": "integer-scale display of original 2-bit pixels; no contextual name backfill",
+      "changes": [
+        {
+          "token": 281,
+          "previous_status": "needs_review",
+          "previous_unicode": null,
+          "previous_candidates": [
+            "茂"
+          ],
+          "new_unicode": "茨",
+          "raw_sha256": "2c024520d130437a9f7ad234f2c2a4f67c33e39077b0102dbea89d4d00f19075"
+        },
+        {
+          "token": 304,
+          "previous_status": "needs_review",
+          "previous_unicode": null,
+          "previous_candidates": [
+            "列",
+            "刃"
+          ],
+          "new_unicode": "列",
+          "raw_sha256": "d575a99264fcd47c50552cd8cb896f6c2752a0d56e97306f6100800002d0da52"
+        },
+        {
+          "token": 315,
+          "previous_status": "needs_review",
+          "previous_unicode": null,
+          "previous_candidates": [
+            "薄",
+            "博"
+          ],
+          "new_unicode": "溥",
+          "raw_sha256": "d443175bca62d887c86e38065d9714f1095e9e7097dcfa91b7ab1f74f1bddfed"
+        },
+        {
+          "token": 316,
+          "previous_status": "needs_review",
+          "previous_unicode": null,
+          "previous_candidates": [
+            "基",
+            "其"
+          ],
+          "new_unicode": "琪",
+          "raw_sha256": "1cb22426e21acbfa8e9d810041118e4890872d86c64da53d1c183242e3e710cd"
+        },
+        {
+          "token": 327,
+          "previous_status": "visual_transcription",
+          "previous_unicode": "蒂",
+          "previous_candidates": [],
+          "new_unicode": "养",
+          "raw_sha256": "f6b78a29a5d123aa90a2c08fca44bd3f9f0cd0f948ddb5a8fff5225c6b9f3c1c"
+        },
+        {
+          "token": 328,
+          "previous_status": "needs_review",
+          "previous_unicode": null,
+          "previous_candidates": [
+            "成",
+            "依"
+          ],
+          "new_unicode": "依",
+          "raw_sha256": "225dc1c00cb2192211c136a004d4f2c7bd35a6ccf9159530fcee99cdbc4f00e9"
+        }
+      ],
+      "previous_local_file_sha256": "91cf74aad735edd092dd0df85e9c3ef57a9bc6bd54e49603d760d5136c3289e9",
+      "previous_review_source_sha256": "58eac8adf105a41bfc06173a1f3f9a2838ad9e3a89dace8f127a140c3ad260f5"
     }
   ]
 }
