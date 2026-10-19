@@ -55,4 +55,13 @@ class TextDisplayTests(unittest.TestCase):
             data=copy.deepcopy(self.data);data['contract'][key]=True
             with self.assertRaisesRegex(ValueError,'unsupported display scope'):validate(ROOT,data)
 
+    def test_optional_presence_is_not_an_audio_or_object_validity_claim(self):
+        c=self.data['contract']
+        self.assertNotIn('audio_service_absent',c)
+        self.assertEqual(c['optional_service_global'],0x3000300)
+        self.assertFalse(c['optional_service_role_verified'])
+        self.assertEqual(self.data['optional_service_presence_cases'][1],dict(pointer=1,native_return=1))
+        data=copy.deepcopy(self.data);data['contract']['audio_service_absent']=True
+        with self.assertRaisesRegex(ValueError,'optional service identity or audio label'):validate(ROOT,data)
+
 if __name__=='__main__':unittest.main()

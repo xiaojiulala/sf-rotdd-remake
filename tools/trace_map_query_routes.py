@@ -67,14 +67,14 @@ def inputs(kind,s):
 
 
 def model(kind,s):
-    actors,w,h,raw,dynamic=inputs(kind,s);before=b''.join(actors);after=bytearray(before);e=dict(queries=[],world_requests=[],entity_requests=[],flags=[],writes=[],decisions=[])
+    actors,w,h,raw,dynamic=inputs(kind,s);before=b''.join(actors);after=bytearray(before);e=dict(queries=[],world_requests=[],entity_requests=[],service_requests=[],writes=[],decisions=[])
     def write(index,offset,value,pc):
         struct.pack_into('<I',after,index*512+offset,value);e['writes'].append(dict(actor_index=index,offset=offset,size=4,value=value,pc=pc))
     def query(x,y,flag,ret):
         value=bg0_value(raw,w,h,x,y,flag,dynamic);e['queries'].append(dict(x=x,y=y,dynamic_flag=flag,return_pc=0x8000000+ret,native_value=value));return value
     if kind=='motion':
         active=s['enabled'] and s['inside'];effect=active and s['selector']==0x91;motion=active and s['selector'] not in (0x91,0x95) and s['extra94'] and s['argument'] in (0,1,2,6,7);hit=active and s['selector'] not in (0x91,0x95) and not s['extra94']
-        if effect:e['flags'].append([0x3000408,0x4C,0]);write(0,0x88,0,0x80055EE)
+        if effect:e['service_requests'].append([0x3000408,0x4C,0]);write(0,0x88,0,0x80055EE)
         if motion:
             for offset,value,pc in [(0,1,0x800640C),(4,6,0x8006404),(0x70,6,0x80076F8),(0x78,7,0x80076FE),(0xC,1,0x8007700)]:write(0,offset,value,pc)
             if not s['field_b4']:
@@ -100,7 +100,7 @@ def model(kind,s):
         else:
             qxy={0:(32,32),2:(48,40),4:(32,56),6:(16,40)}[d];query(*qxy,0,NEIGHBOR_RETURNS[d]);target={0:[3,4],2:[4,5],4:[3,6],6:[2,5]}[d];e['entity_requests'].append(dict(world=WORLD,self_index=7,tile_xy=target,argument5=0xffffffff))
             hit=s['inside'] and s['enabled'] and s['selector'] in (0,0x9A);effect=s['inside'] and s['enabled'] and s['selector'] in (0x91,0x94)
-            if effect:e['flags'].append([0x3000408,0x4C,0]);write(0,0x88,0,0x80055EE)
+            if effect:e['service_requests'].append([0x3000408,0x4C,0]);write(0,0x88,0,0x80055EE)
             passed=not hit
     final_xy={0:[x,y-16],2:[x+24,y],4:[x,y+16],6:[x-24,y]}.get(d,[x,y]) if passed else [x,y]
     e['decisions'].append(dict(flag=int(passed),xy=final_xy));return before,bytes(after),e
@@ -116,7 +116,7 @@ class Probe:
             if address in (0x801C874,0x80080EC,0x8020F98):
                 cpu.reg_write(p.regs[0],{0x801C874:0x3000400,0x80080EC:0x3000404,0x8020F98:0x3000408}[address]);cpu.reg_write(p.pc,cpu.reg_read(p.lr))
             elif address==0x8021230:
-                self.e['flags'].append([cpu.reg_read(p.regs[i]) for i in range(3)]);cpu.reg_write(p.regs[0],0);cpu.reg_write(p.pc,cpu.reg_read(p.lr))
+                self.e['service_requests'].append([cpu.reg_read(p.regs[i]) for i in range(3)]);cpu.reg_write(p.regs[0],0);cpu.reg_write(p.pc,cpu.reg_read(p.lr))
             elif address==0x8008738:
                 self.e['world_requests'].append([cpu.reg_read(p.regs[i]) for i in range(3)])
                 if self.kind=='guard':cpu.reg_write(p.regs[0],self.spec['occupant']&0xffffffff);cpu.reg_write(p.pc,cpu.reg_read(p.lr))
@@ -141,7 +141,7 @@ class Probe:
         p.cpu.mem_write(CONTEXT,bytes(0x2000));p.cpu.mem_write(CONTEXT+0xC3C,struct.pack('<II',w*8,h*8));p.cpu.mem_write(CONTEXT+0xC5C,struct.pack('<I',ATTRS));p.cpu.mem_write(CONTEXT+0xE10,struct.pack('<I',GRID));p.cpu.mem_write(ATTRS,raw);p.cpu.mem_write(GRID,bytes([dynamic])*64);p.cpu.mem_write(0x3000400,struct.pack('<II',CONTEXT,WORLD))
         for address,blob in zip(ACTORS,actors):p.cpu.mem_write(address,blob)
         world_actors=ACTORS if kind=='connected' else [ACTORS[0]]*(3 if kind=='neighbor' else 8);p.cpu.mem_write(WORLD,struct.pack('<'+'I'*(1+len(world_actors)),len(world_actors),*world_actors))
-        self.e=dict(queries=[],world_requests=[],entity_requests=[],flags=[],writes=[],decisions=[])
+        self.e=dict(queries=[],world_requests=[],entity_requests=[],service_requests=[],writes=[],decisions=[])
         if kind=='motion':p.call(0x80077A8,[ACTORS[0],6 if s['inside'] else 9,8 if s['inside'] else 10,s['argument']])
         elif kind=='neighbor':p.call(0x8008738,[WORLD,1,s['direction']])
         else:p.call(0x80058F0,[ACTORS[7] if kind=='connected' else ACTORS[0],s['skip'] if kind=='guard' else 0,s['direction'],0])
@@ -167,7 +167,7 @@ def contract():return dict(guard_function=0x80058F0,neighbor_function=0x8008738,
 
 
 def summarize(data):return dict(native_cases=len(data['cases']),kinds=dict(sorted(Counter(c['kind'] for c in data['cases']).items())),queries=sum(len(c['queries']) for c in data['cases']),
-    actor_writes=sum(len(c['writes']) for c in data['cases']),flags=sum(len(c['flags']) for c in data['cases']),object_region_pairs=sum(c['snapshot_actor_count'] for c in data['cases']),snapshot_bytes=data['snapshots_bytes'])
+    actor_writes=sum(len(c['writes']) for c in data['cases']),service_requests=sum(len(c['service_requests']) for c in data['cases']),object_region_pairs=sum(c['snapshot_actor_count'] for c in data['cases']),snapshot_bytes=data['snapshots_bytes'])
 
 
 def validate(root,data):
@@ -192,12 +192,12 @@ def report(data):
 
 - guard 526 例：标识 0x9A、r1=0 时六点动态属性检查，覆盖全部非零半字节、方向、边界、动态格和外部返回。任一点非零提前结束；六点为零还需对象查询返回 -1。此组 8738 被隔离，未声称完整对象搜索。
 - neighbor 144 例：实际执行 8738 与原属性函数，四方向的属性 10 将最终搜索目标从一格换成五格；无效方向返回 -1。最终 86EC 被捕获并返回 42，此组不执行对象副作用。
-- connected 80 例：58F0→8738→86EC→77A8 全部执行，八个受控对象，四方向、五标识、启用和范围内外。每例七个原属性查询；0x91/0x94 可能清 +0x88 并发出标志请求，列表继续搜索。因此查询本身不是纯布尔判断。
+- connected 80 例：58F0→8738→86EC→77A8 全部执行，八个受控对象，四方向、五标识、启用和范围内外。每例七个原属性查询；0x91/0x94 可能清 +0x88 并发出外部服务请求，列表继续搜索。因此查询本身不是纯布尔判断。
 - motion 704 例：+0x94 非零时参数 0/1/2/6/7 可触发原动作字段写入，即使返回 -1。原 63F8/640C/76EC/55E0 实际执行；设置 state=1、action=6、目标图形格 (6,7)、类型 1，复制 +1C 到 +90。+B4=0 还初始化运动起终像素、进度和 +8，+B4=1 保留这些字段。未为状态赋正式剧情动作名称。
 
 ## 隔离边界
 
-原地图和世界 getter、外部标志管理器/写入服务由夹具提供。guard/connected 在 5BD8 保存 flag 与候选坐标后跳到原 epilogue，UI/人物/世界提交未执行，不称为完整移动成功。motion 的对象状态写入保留，真实后续动画未执行。完整移动入口 6448/6868、动态占用来源、镜头与出口仍待核对，Demo 未改。
+原地图和世界 getter、外部外部管理器/写入服务由夹具提供。guard/connected 在 5BD8 保存 flag 与候选坐标后跳到原 epilogue，UI/人物/世界提交未执行，不称为完整移动成功。motion 的对象状态写入保留，真实后续动画未执行。完整移动入口 6448/6868、动态占用来源、镜头与出口仍待核对，Demo 未改。
 
 机器记录：[map-query-routes.json](map-query-routes.json)。整理包 `map-query-routes/actor-snapshots.bin` 每例依次保存全部前态和全部后态，每个对象区域 512 字节；索引提供偏移、数量和 SHA。所有原查询保存坐标、动态标志、返回 PC 与返回值，所有写入保存目标偏移、原 PC、宽度和值。
 '''

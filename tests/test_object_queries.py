@@ -38,7 +38,7 @@ class ObjectQueryTests(unittest.TestCase):
         self.assertEqual(before[:512],after[:512])
 
     def test_omitted_side_effect_request_is_rejected(self):
-        def mutate(d):next(c for c in d['cases'] if c['flags'])['flags']=[]
+        def mutate(d):next(c for c in d['cases'] if c['service_requests'])['service_requests']=[]
         self.reject(mutate,'result/request/write')
 
     def test_modified_snapshot_is_rejected(self):

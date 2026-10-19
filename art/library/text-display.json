@@ -51,7 +51,10 @@
     "object_size": 128,
     "isolated_ui_getter": 134598664,
     "isolated_ui_interface_slot": 248,
-    "audio_service_absent": true,
+    "optional_service_absent": true,
+    "optional_service_check": 134467748,
+    "optional_service_global": 50332416,
+    "optional_service_role_verified": false,
     "controlled_initial_object": true,
     "full_state_machine_verified": false,
     "wait_input_semantics_verified": false,
@@ -59,7 +62,7 @@
     "gameplay_reachability_verified": false,
     "ui_request_effect_executed": false,
     "ordinary_character_advance_executed": false,
-    "scope": "one dispatch invocation and native row-limit helper; UI request service captured, audio service uninitialized"
+    "scope": "one dispatch invocation and native row-limit helper; UI request service captured, unnamed optional service pointer zero"
   },
   "code_sha256": [
     {
@@ -89,6 +92,28 @@
     "sha256": "95cd0c80bf84e74914c2079e581399e1362696076f5d0db58227baca09fb592a",
     "record_stride": 256
   },
+  "optional_service_presence_cases": [
+    {
+      "pointer": 0,
+      "native_return": 0
+    },
+    {
+      "pointer": 1,
+      "native_return": 1
+    },
+    {
+      "pointer": 33554432,
+      "native_return": 1
+    },
+    {
+      "pointer": 136249344,
+      "native_return": 1
+    },
+    {
+      "pointer": 4294967295,
+      "native_return": 1
+    }
+  ],
   "pool_references": [
     {
       "token": 0,
