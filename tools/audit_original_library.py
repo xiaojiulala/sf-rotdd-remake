@@ -213,6 +213,7 @@ def build(root, src):
         "initial_characters_sha256":digest(root/"art/library/initial-characters.json"),
         "name_glyphs_sha256":digest(root/"art/library/name-glyphs.json"),
         "character_names_sha256":digest(root/"art/library/character-names.json"),
+        "text_pool_sha256":digest(root/"art/library/text-pool.json"),
         "standalone_backgrounds":investigation["backgrounds"],"base_variant_warnings":investigation["base_variant_warnings"],
         "resource_scene_references":[{"id":key,"scene_selector_ids":sorted(value)} for key,value in sorted(reverse.items())],
         "duplicates":duplicates,"timing":{"unit":"raw_update_counter","seconds_verified":False,"preview_loop_is_original_behavior":False},
@@ -250,6 +251,8 @@ def validate(root,data):
         raise ValueError('stale name glyphs reference')
     if data['character_names_sha256'] != digest(root/'art/library/character-names.json'):
         raise ValueError('stale character names reference')
+    if data['text_pool_sha256'] != digest(root/'art/library/text-pool.json'):
+        raise ValueError('stale text pool reference')
     expected = {e["id"] for e in classified["entries"] if e["kind"]=="sprite"}
     if len(groups) != len(expected) or {g["id"] for g in groups} != expected:
         raise ValueError("audit sprite coverage mismatch")
@@ -302,7 +305,7 @@ def report(data):
         "3. 无基础加载入口不等于空白场景，可能沿用既有画面。",
         "4. 人物正式身份、动作用途和运行时场景关联仍待确认。人物外观与首批朝向核对见 SEMANTIC-REVIEW.md；图形选择器与界面见 PEOPLE-UI.md；战斗选表、回退及编号 70 条件两侧原图见 BATTLE-GRAPHICS.md。地图与头像相同编号不构成人物身份关联。",
         "5. 动画时长保留原始计数；预览速率与循环只是查看方式，不作为原版秒数和播放规则。",
-        "6. 音乐、音效、文本、对白与完整事件语义尚未清点；本轮仅追踪主事件文件中的地图指令。",
+        "6. 音乐、音效与完整事件语义尚未清点；汉化文本池和字形候选已单独建档，控制码、对白归属和完整文本覆盖待核对。",
         f"7. 未被已解析动画组引用的形态图 {s['unreferenced_forms']} 张，透明空帧 {s['empty_alpha_frames']} 张，均保留。",
         "", "## 下一轮工作", "", "35 个背景已查明；增量入口已有脚本坐标与状态预览，继续核实条件、事件执行顺序和未串通的分支。人物编号与界面分组已有独立核对页，继续关联正式姓名、战斗图形与动作用途；字体仍未定位。逐项范围与缺口见 PEOPLE-UI.md 的素材覆盖台账。复用关系只在证据充分时确认。", "",
         "## 未解释图形块", "", "| 资源 | 解码大小 | 已知原因 |", "|---|---:|---|"]
@@ -335,7 +338,9 @@ def package(root,src,target,data):
         raise ValueError('name glyph files differ from registered data')
     if digest(src/'character-names/manifest.json') != digest(root/'art/library/character-names.json'):
         raise ValueError('character name files differ from registered data')
-    for folder in ("resources","scenes","investigation","scene-states","people-ui","battle-graphics","battle-actions","battle-records","script-battles","regular-record-writer","initial-characters","name-glyphs","character-names"):
+    if digest(src/'text-pool/manifest.json') != digest(root/'art/library/text-pool.json'):
+        raise ValueError('text pool files differ from registered data')
+    for folder in ("resources","scenes","investigation","scene-states","people-ui","battle-graphics","battle-actions","battle-records","script-battles","regular-record-writer","initial-characters","name-glyphs","character-names","text-pool"):
         for path in sorted((src/folder).rglob("*")):
             if path.is_file():
                 relative = path.relative_to(src)
@@ -413,14 +418,14 @@ def package(root,src,target,data):
     classified["summary"]=summarize(classified["entries"])
     classified["audit_summary"] = data["summary"]
     text = (root/"tools/templates/original-classification.html").read_text(encoding="utf-8")
-    text=text.replace('<div id="summary"', '<p><a href="people-ui/index.html">人物加载编号与界面全形态核对</a> · <a href="battle-graphics/index.html">战斗图形与条件分支核对</a> · <a href="battle-actions/index.html">第二战斗入口与动作请求</a> · <a href="battle-records/index.html">记录与动画边界检查</a> · <a href="script-battles/index.html">原脚本演出记录</a> · <a href="character-names/index.html">姓名与人物素材检索</a> · <a href="name-glyphs/index.html">姓名原字形</a> · <a href="initial-characters/index.html">ROM 初始化角色与名称编码</a> · <a href="regular-record-writer/index.html">常规记录字段结构</a> · <a href="PEOPLE-UI.md">素材覆盖台账</a></p><div id="summary"')
+    text=text.replace('<div id="summary"', '<p><a href="people-ui/index.html">人物加载编号与界面全形态核对</a> · <a href="battle-graphics/index.html">战斗图形与条件分支核对</a> · <a href="battle-actions/index.html">第二战斗入口与动作请求</a> · <a href="battle-records/index.html">记录与动画边界检查</a> · <a href="script-battles/index.html">原脚本演出记录</a> · <a href="text-pool/index.html">汉化文本与字形候选</a> · <a href="character-names/index.html">姓名与人物素材检索</a> · <a href="name-glyphs/index.html">姓名原字形</a> · <a href="initial-characters/index.html">ROM 初始化角色与名称编码</a> · <a href="regular-record-writer/index.html">常规记录字段结构</a> · <a href="PEOPLE-UI.md">素材覆盖台账</a></p><div id="summary"')
     (target/"index.html").write_text(text.replace("__CLASSIFICATION_DATA__",json.dumps(classified,ensure_ascii=False).replace("<","\\u003c")),encoding="utf-8")
     (target/"audit.json").write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     (target/"AUDIT.md").write_text(report(data),encoding="utf-8")
-    (target/"README.txt").write_text("这是已提取图形资源整理包，不等于全游戏素材齐全。\n打开 index.html 浏览分类、全部形态与原始动画帧序。\n原 35 个无 FORM 图形块已确认为背景，图片保存在 investigation/backgrounds。25 个增量入口已有脚本主图、槽号与坐标关联，47 个单补丁状态提供前后和位置框对比；条件与累计事件顺序未验证。\n场景 001 的三组同槽配对图仅供预览，不代表已确认默认状态。动画秒数尚待确认。\n音乐、音效、文本与完整事件语义尚未清点；仅追踪主事件文件地图指令。\n",encoding="utf-8")
+    (target/"README.txt").write_text("这是已提取图形资源整理包，不等于全游戏素材齐全。\n打开 index.html 浏览分类、全部形态与原始动画帧序。\n原 35 个无 FORM 图形块已确认为背景，图片保存在 investigation/backgrounds。25 个增量入口已有脚本主图、槽号与坐标关联，47 个单补丁状态提供前后和位置框对比；条件与累计事件顺序未验证。\n场景 001 的三组同槽配对图仅供预览，不代表已确认默认状态。动画秒数尚待确认。\n音乐、音效与完整事件语义尚未清点；汉化文本池及字形候选已建档，控制码和完整文本覆盖待核对。\n",encoding="utf-8")
     for source,name in [(root/"art/library/INVESTIGATION.md","INVESTIGATION.md"),(root/"art/library/semantic-reviews.json","semantic-reviews.json"),(root/"art/library/SEMANTIC-REVIEW.md","SEMANTIC-REVIEW.md")]:
         shutil.copyfile(source,target/name);files.append(target/name)
-    for name in ("scene-events.json","SCENE-EVENTS.md","scene-states.json","SCENE-STATES.md","people-ui.json","PEOPLE-UI.md","battle-graphics.json","BATTLE-GRAPHICS.md","battle-actions.json","BATTLE-ACTIONS.md","battle-records.json","BATTLE-RECORDS.md","script-battles.json","SCRIPT-BATTLES.md","regular-record-writer.json","REGULAR-RECORD-WRITER.md","initial-characters.json","INITIAL-CHARACTERS.md","name-glyphs.json","NAME-GLYPHS.md","name-transcriptions.json","character-names.json","CHARACTER-NAMES.md"):
+    for name in ("scene-events.json","SCENE-EVENTS.md","scene-states.json","SCENE-STATES.md","people-ui.json","PEOPLE-UI.md","battle-graphics.json","BATTLE-GRAPHICS.md","battle-actions.json","BATTLE-ACTIONS.md","battle-records.json","BATTLE-RECORDS.md","script-battles.json","SCRIPT-BATTLES.md","regular-record-writer.json","REGULAR-RECORD-WRITER.md","initial-characters.json","INITIAL-CHARACTERS.md","name-glyphs.json","NAME-GLYPHS.md","name-transcriptions.json","character-names.json","CHARACTER-NAMES.md","text-pool.json","TEXT-POOL.md"):
         shutil.copyfile(root/"art/library"/name,target/name);files.append(target/name)
     files += [target/name for name in ("index.html","audit.json","AUDIT.md","README.txt")]
     checksums = [hashlib.sha256(p.read_bytes()).hexdigest()+"  "+p.relative_to(target).as_posix() for p in files]

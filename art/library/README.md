@@ -4,6 +4,8 @@
 
 ## 入口
 
+- [汉化文本池与字形候选](TEXT-POOL.md) · [原令牌、指针与展开证据](text-pool.json)。4,425 个池内字符串和 2,337 个字形候选；区外指针、控制语义及完整字库边界待查。
+
 - [姓名与人物素材检索](CHARACTER-NAMES.md) · [逐槽关联](character-names.json) · [逐字视觉转录审核](name-transcriptions.json)。28 个完整视觉转录、5 个部分转录；保留不确定字形，未恢复完整 Unicode 表。
 
 - [初始化姓名原字形](NAME-GLYPHS.md) · [字形地址、格式与原展开验证](name-glyphs.json)。已还原 33 个槽的姓名图片；完整字库范围与 Unicode 转录待查。
@@ -101,6 +103,7 @@ python tools/trace_regular_record_writer.py --rom rom/sf_rotdd.gba --src out/rot
 python tools/catalog_initial_characters.py --rom rom/sf_rotdd.gba --src out/rotdd-final
 python tools/catalog_name_glyphs.py --rom rom/sf_rotdd.gba --src out/rotdd-final
 python tools/review_character_names.py --src out/rotdd-final
+python tools/catalog_text_pool.py --rom rom/sf_rotdd.gba --src out/rotdd-final
 # 整理全部已提取图形，保留原始文件并生成逐帧/动画查看包
 python tools/audit_original_library.py --src out/rotdd-final --out build/original-library-organized
 python tools/audit_original_library.py --check
@@ -116,6 +119,7 @@ python tools/trace_regular_record_writer.py --check
 python tools/catalog_initial_characters.py --check
 python tools/catalog_name_glyphs.py --check
 python tools/review_character_names.py --check
+python tools/catalog_text_pool.py --check
 ```
 
 本地完整原素材查看页：`out/rotdd-final/catalog.html`。索引内 `extraction_relative_*` 路径相对于该解包目录，并非仓库中已提交的图片链接。
