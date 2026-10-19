@@ -4,6 +4,7 @@
 
 ## 入口
 
+- [原 BG1 / BG10 图块交换](LAYER-EXCHANGE.md) · [源地图、原写入与状态转换](layer-exchange.json)。19 张地图、304 组直接交换，角色遮挡语义仍待查。
 - [增量属性与单补丁变化](INCREMENTAL-ATTRIBUTES.md) · [227 个属性资源覆盖台账](incremental-attributes.json)。67 个增量源与 47 个独立单补丁状态；不推定通行或累计事件。
 - [原地图属性与读取边界](MAP-ATTRIBUTES.md) · [平面、缓冲区与原返回矩阵证据](map-attributes.json)。91 个基础场景、166 个属性平面；角色通行、动态占用及层交换效果仍待查。
 
@@ -118,6 +119,7 @@ python tools/trace_text_display.py --rom rom/sf_rotdd.gba --src out/rotdd-final
 python tools/catalog_character_classes.py --rom rom/sf_rotdd.gba --src out/rotdd-final
 python tools/catalog_map_attributes.py --rom rom/sf_rotdd.gba --src out/rotdd-final
 python tools/catalog_incremental_attributes.py --rom rom/sf_rotdd.gba --src out/rotdd-final
+python tools/catalog_layer_exchange.py --rom rom/sf_rotdd.gba --src out/rotdd-final
 # 整理全部已提取图形，保留原始文件并生成逐帧/动画查看包
 python tools/audit_original_library.py --src out/rotdd-final --out build/original-library-organized
 python tools/audit_original_library.py --check
@@ -139,6 +141,7 @@ python tools/trace_text_display.py --check
 python tools/catalog_character_classes.py --check
 python tools/catalog_map_attributes.py --check
 python tools/catalog_incremental_attributes.py --check
+python tools/catalog_layer_exchange.py --check
 ```
 
 本地完整原素材查看页：`out/rotdd-final/catalog.html`。索引内 `extraction_relative_*` 路径相对于该解包目录，并非仓库中已提交的图片链接。
