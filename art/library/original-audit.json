@@ -119642,6 +119642,7 @@
   "audio_sequences_sha256": "d34611a9f5df6fa25d28173610e05e4ca3b2c0f4d5b83ee0ea1d56eb18b79927",
   "audio_samples_sha256": "ba6b5a399e6480f84212df64a30a3f1034f8f27b5dc0edd2971e26bcec0c6a4d",
   "audio_defaults_sha256": "8021b613280107294be7810ee0fbcec073169bd05c090ff39893592b5d92cc90",
+  "audio_events_sha256": "f7e80e8192f75c713a98fb9fb8896399489021c02d2035647fec8520815d405b",
   "standalone_backgrounds": [
     {
       "id": "rom.resource.00321DF4.CHAR",
@@ -125724,7 +125725,8 @@
       "audio_driver_header_reads_and_controlled_track_setup",
       "bounded_audio_sequence_prefix_and_rom_descriptor_resolution",
       "bounded_audio_bank_candidates_and_original_sample_sources",
-      "initialized_ram_voice_without_program_selection"
+      "initialized_ram_voice_without_program_selection",
+      "main_event_script_audio_references_and_vm_forwarding"
     ],
     "not_audited": [
       "complete_audio_sequence_instrument_sample_coverage",

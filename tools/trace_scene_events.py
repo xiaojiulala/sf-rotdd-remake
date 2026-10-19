@@ -74,7 +74,7 @@ def source(item):
     return {k:item[k] for k in ('line','rom_offset','label','text','lexical_guards')}
 
 
-def trace_contexts(records,labels,conditional,after_true,limit=750000):
+def trace_contexts(records,labels,conditional,after_true,limit=750000,observed_opcodes=(37,)):
     """Track known loads across labels/calls without claiming runtime feasibility."""
     queue=deque();visited=set();contexts={};limits=Counter()
     for start in labels.values():queue.append((start,None,(),(),False,()))
@@ -96,7 +96,7 @@ def trace_contexts(records,labels,conditional,after_true,limit=750000):
             advance(newloads=loads+(pc,),newpath=path+(pc,));continue
         if op==38:
             advance(newloads=(),newpath=path+(pc,));continue
-        if op==37 and base is not None:
+        if op in observed_opcodes and base is not None:
             context_key=(base,loads,callback)
             contexts.setdefault(pc,{})[context_key]={'base_line_index':base,'auxiliary_line_indices':list(loads),
                 'evidence':'registration_context_candidate' if callback else 'script_control_flow_witness',
